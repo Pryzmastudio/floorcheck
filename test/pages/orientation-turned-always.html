@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  ORIENTATION, case "must stay silent".
+
+  A poster that lies on its side whichever way the device is held. Odd to read, but
+  nothing about it changes when the device is turned, so nothing is locked.
+
+  Expected: nothing from the orientation check.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: turned in both orientations</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .poster { transform: rotate(90deg); transform-origin: 140px 140px; width: 280px; }
+  </style>
+</head>
+<body>
+  <div class="poster"><main>
+    <h1>Waste collection</h1>
+    <p>Collection runs every week. Put your bins at the curb by seven in the morning on your collection day.</p>
+    <p>Blue box and green bin are collected every week. Garbage is collected every second week.</p>
+    <p><a href="#calendar">See the collection calendar</a></p>
+    <h2 id="calendar">Calendar</h2>
+    <p>Enter your address to find your collection day and to sign up for a reminder the evening before.</p>
+  </main></div>
+</body>
+</html>

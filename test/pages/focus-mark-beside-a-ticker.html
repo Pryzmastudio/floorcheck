@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  FOCUS MARKS on a page on which a line of text types itself all the time. The letter at its
+  end changes in a round of eleven, so two pictures of the window in a row never look the
+  same, however slow the computer is. What differs lies in that line alone.
+
+  - two links that show nothing: focus-indicator-missing for both;
+  - a link with a ring: nothing;
+  - three links that show nothing themselves, and a line high above them goes along
+    with the focus: for a person (focus-indicator-unconfirmed);
+  - two links beside a second line that types itself, in one tile with it. The tile gets a
+    bar on its left for the one and on its right for the other. Something moves right
+    there, so this is for a person as well;
+  - Markets: the link that opens the list is underlined as long as the focus is in there, and
+    that line lies right above the first of the two links. They show nothing themselves. A
+    picture further away moves on the first two times the second one takes the focus, and
+    then it is the last one: focus-indicator-missing for both.
+
+  Expected: focus-indicator-missing four times, focus-indicator-unconfirmed five times, and
+  questions about the lines that type themselves (auto-motion).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a line that types itself</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    p { margin: 8px 0; }
+    a { display: inline-block; min-height: 24px; color: #0b3d91; }
+    a:focus { outline: none; }
+    a.good:focus { outline: 3px solid #0b3d91; outline-offset: 2px; }
+    .typed { min-height: 24px; margin: 40px 0; }
+    .far { margin-top: 24px; }
+    .line { width: 60px; height: 4px; margin-bottom: 60px; background: #10233f; visibility: hidden; }
+    .days { display: flex; gap: 12px; }
+    .days a { width: 72px; }
+    .far:has(#today:focus) .line { visibility: visible; }
+    .far:has(#tonight:focus) .line { visibility: visible; margin-left: 84px; }
+    .far:has(#sunday:focus) .line { visibility: visible; margin-left: 168px; }
+    .tile { position: relative; margin-top: 60px; padding: 0 48px; width: 180px; height: 170px; }
+    .tile::before, .tile::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; background: #10233f; visibility: hidden; }
+    .tile::before { left: 0; }
+    .tile::after { right: 0; }
+    .tile:has(#north:focus)::before { visibility: visible; }
+    .tile:has(#south:focus)::after { visibility: visible; }
+    .tile a { display: block; margin-top: 36px; }
+    .list { position: relative; margin-top: 60px; }
+    .top { padding-bottom: 4px; border-bottom: 4px solid transparent; }
+    .top:focus { outline: 3px solid #0b3d91; outline-offset: 2px; }
+    .list:focus-within > .top { border-bottom-color: #0b3d91; }
+    .list ul { list-style: none; margin: 12px 0 0; padding: 0; }
+    .list li { margin-bottom: 12px; }
+    .picture { position: absolute; top: 0; right: 0; width: 64px; height: 64px; background: #c0392b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Library</h1>
+    <p><a class="bare" href="#hours">Opening hours</a></p>
+    <p><a class="bare" href="#cards">Library cards</a></p>
+    <p><a class="good" href="#rooms">Rooms to rent</a></p>
+    <p class="typed" data-says="#NorthfieldReadsTogether"></p>
+    <div class="far">
+      <div class="line"></div>
+      <div class="days"><a id="today" href="#d1">Today</a><a id="tonight" href="#d2">Tonight</a><a id="sunday" href="#d3">Sunday</a></div>
+    </div>
+    <div class="tile"><span class="typed" data-says="#OpenAllDay"></span>
+      <a id="north" href="#n">North branch</a>
+      <a id="south" href="#s">South branch</a>
+    </div>
+    <div class="list"><a class="top" href="#m">Markets</a>
+      <ul><li><a id="weekly" href="#m1">Weekly market</a></li><li><a id="night" href="#m2">Night market</a></li></ul>
+      <div class="picture"></div>
+    </div>
+    <p>The library is closed on Sunday.</p>
+  </main>
+  <script>
+    document.querySelectorAll('.typed').forEach(function (line) {
+      var says = line.getAttribute('data-says');
+      if (line.localName === 'p') says = says.repeat(Math.max(1, Math.floor(innerWidth / 300)));
+      var n = 3;
+      var turn = 0;
+      setInterval(function () { n = n < says.length ? n + 1 : 4; line.textContent = says.slice(0, n) + 'abcdefghijk'[turn++ % 11] + '|'; }, 90);
+    });
+    var pictures = ['#1f618d', '#b7950b'];
+    document.getElementById('night').addEventListener('focus', function () {
+      if (pictures.length) document.querySelector('.picture').style.background = pictures.shift();
+    });
+  </script>
+</body>
+</html>

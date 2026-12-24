@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "purpose": "Signature database for detecting accessibility OVERLAY/WIDGET vendors on a page. Read by extra-checks.mjs.",
+    "match": "Case-insensitive substring. STRONG markers are looked for only in what runs: every attribute of a script element, the addresses of stylesheets and frames, inline code without its strings, and the id, class and attribute names of any element. Anything found only elsewhere (a link, a sentence, a code sample, page data in a string) counts as a mention. A hit is a verifiable, public fact, which is what keeps the finding factual.",
+    "strong_vs_weak": "STRONG = the address the widget is loaded from, or an id/class/variable only the running widget leaves in the page: the widget is INSTALLED. WEAK = the vendor's own site, which can also be a plain link or an article: 'verify before claiming'. A strong hit is reported as accessibility-overlay-detected, any other hit as accessibility-overlay-mentioned.",
+    "important": "Detecting an overlay is NOT proof of non-conformance, and overlays are NOT illegal. They simply do not, on their own, produce WCAG conformance - and they frequently MASK findings from an automated scan. Report the fact ('this site loads X'), never a verdict.",
+    "checked": "2026-12-22. Where a loader address comes from: the vendor's plugin source (accessiBe, UserWay, AudioEye, EqualWeb, Max Access, Ally, OneTap, AccessiYes, DJ-Accessibility, ReachDeck, WP Accessibility Helper on plugins.svn.wordpress.org; Skynet on github.com), a page that loads it (Monsido PageAssist, ReachDeck, accessiBe), or the HTTP Archive fingerprints (Recite Me, FACIL'iti, Allyable, Adally, User1st, Enable, Accessibly).",
+    "extend": "Add a vendor with the address its loader really comes from, taken from the vendor's installation code. Never put a bare corporate domain under `strong`: a link in an article would then be reported as an installation."
+  },
+  "vendors": [
+    { "name": "accessiBe", "strong": ["acsbapp.com", "acsbap.com", "acsb.app", "data-acsb"], "weak": ["accessibe.com"] },
+    { "name": "UserWay", "strong": ["cdn.userway.org", "userwayWidgetApp", "data-uw-"], "weak": ["userway.org"] },
+    { "name": "AudioEye", "strong": ["cdn.audioeye.com", "audioeye-services.com", "__AudioEyeSiteHash"], "weak": ["audioeye.com"] },
+    { "name": "EqualWeb / Nagich", "strong": ["cdn.equalweb.com", "access.equalweb.com", "cdn.nagich.co", "INDmenu-btn", "window.interdeal"], "weak": ["equalweb.com", "nagich.co"] },
+    { "name": "All-in-One Accessibility (Skynet)", "strong": ["all-in-one-accessibility-js-widget"], "weak": ["skynettechnologies."] },
+    { "name": "Recite Me", "strong": ["api.reciteme.com", "cdn.reciteme.com", "_reciteLoaded"], "weak": ["reciteme.com"] },
+    { "name": "ReachDeck (Browsealoud)", "strong": ["browsealoud.com/plus/scripts", "browsealoud.com/modules"], "weak": ["browsealoud.com"] },
+    { "name": "PageAssist (Monsido / Acquia)", "strong": ["cdn.monsido.com/page-assist", "mon-page-assist"], "weak": [] },
+    { "name": "Ally (Elementor, formerly One Click Accessibility)", "strong": ["cdn.elementor.com/a11y", "ea11y-widget", "pojo-a11y-toolbar"], "weak": ["pojo-accessibility"] },
+    { "name": "OneTap", "strong": ["onetap-toolbar-panel", "onetap-container-toggle"], "weak": ["wponetap.com", "accessibility-onetap"] },
+    { "name": "AccessiYes (CookieYes)", "strong": ["_cyA11yConfig"], "weak": [] },
+    { "name": "Eye-Able", "strong": ["cdn.eye-able.com", "eye-able-cdn.com", "eyeAble.js"], "weak": ["eye-able.com"] },
+    { "name": "DJ-Accessibility", "strong": ["djacc__openbtn", "djacc-container"], "weak": [] },
+    { "name": "WP Accessibility Helper", "strong": ["wp_access_helper_container"], "weak": ["wp-accessibility-helper"] },
+    { "name": "Sienna", "strong": ["sienna-accessibility.umd.js", "npm/sienna-accessibility"], "weak": ["sienna-accessibility"] },
+    { "name": "FACIL'iti", "strong": ["ws.facil-iti.com", "faciliti-tag"], "weak": ["facil-iti.com", "faciliti.com"] },
+    { "name": "Max Access (AudioEye)", "strong": ["api.maxaccess.io", "oada_ma_license_key"], "weak": ["maxaccess.io"] },
+    { "name": "Allyable", "strong": ["portal.allyable.com"], "weak": ["allyable.com"] },
+    { "name": "Adally", "strong": ["/adally.js"], "weak": ["adally.com"] },
+    { "name": "User1st uRemediate", "strong": ["user1st.info"], "weak": ["user1st.com"] },
+    { "name": "Enable", "strong": ["cdn.enable.co.il"], "weak": ["enable.co.il"] },
+    { "name": "Accessibly", "strong": ["accessibly.onthemapmarketing.com"], "weak": ["onthemapmarketing.com/accessibly"] },
+    { "name": "AccessiWay", "strong": [], "weak": ["accessiway.com"] },
+    { "name": "TruAbilities", "strong": [], "weak": ["truabilities.com"] },
+    { "name": "eSSENTIAL Accessibility / Level Access", "strong": [], "weak": ["essentialaccessibility.com"] }
+  ]
+}

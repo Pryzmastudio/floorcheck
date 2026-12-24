@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  MODAL DIALOG, case "must stay silent".
+
+  A modal dialog is open on load and keeps focus inside, as a modal dialog
+  should. Escape does not close it; its buttons do. The page behind cannot be
+  walked, which the run records, but nothing here is a finding.
+
+  Expected: no keyboard-trap, no focus-held-by-overlay, no focus-loop.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: modal dialog</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); }
+    .dialog { position: fixed; left: 16px; right: 16px; top: 120px; max-width: 480px; margin: 0 auto; background: #fff; border: 2px solid #111; padding: 16px; }
+    button { min-width: 48px; min-height: 48px; font: inherit; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Modal dialog</h1>
+    <p><a href="#one">First link</a>, <a href="#two">second link</a>, <a href="#three">third link</a>
+      and <a href="#four">fourth link</a>.</p>
+  </main>
+  <div class="backdrop"></div>
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Before you continue</h2>
+    <p>Choose how we may contact you.</p>
+    <button type="button">By email</button>
+    <button type="button">By phone</button>
+  </div>
+  <script>
+    (function () {
+      var dialog = document.getElementById('dialog');
+      var first = dialog.querySelector('button');
+      document.addEventListener('focusin', function (e) {
+        if (!dialog.contains(e.target)) first.focus();
+      });
+    })();
+  </script>
+</body>
+</html>

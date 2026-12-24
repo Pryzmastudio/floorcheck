@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+  KEYBOARD, tab stops that look hidden to a script and are shown to whoever presses Tab.
+
+  - two boxes to tick are drawn on their labels, and the page turns its marks on at the
+    first Tab. Whoever sets the focus by script sees no mark;
+  - a panel stands far to the left until the link above it gets the focus, and goes back
+    when the focus leaves both. Its three links can be tabbed to all the time, and whoever
+    jumps to the third one finds the panel closed;
+  - two lists with a field that stands far to the left. The box in front gets a dark ring
+    a moment after the field has got the focus, and loses it a moment later;
+  - the last panel is the same as the first, and nothing opens it. Two links in it are
+    never seen.
+
+  Expected: tab-stop-hidden for #x and #y, nothing else.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: shown when Tab gets there</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a, button { color: #10233f; }
+    a:focus, button:focus { outline: 3px solid #b3005e; outline-offset: 2px; }
+    button { padding: 8px 16px; font: inherit; }
+    .has { margin: 32px 0 0; }
+    .has > a { display: inline-block; padding: 4px 0; }
+    .check { position: relative; display: block; padding: 6px 0 6px 36px; min-height: 28px; }
+    .check input { position: absolute; opacity: 0; left: 0; top: 6px; width: 24px; height: 24px; }
+    .check span::before { content: ""; position: absolute; left: 0; top: 6px; width: 20px; height: 20px; border: 2px solid #10233f; background: #fff; }
+    .check input:focus + span::before { outline: 3px solid #b3005e; outline-offset: 2px; }
+    body:not(.by-keys) .check input:focus + span::before { outline: none; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .has { position: relative; min-height: 170px; }
+    .panel { position: absolute; left: -9999px; top: 36px; width: 200px; background: #fff; border: 1px solid #555; padding: 8px; }
+    .open > .panel { left: 0; }
+    .panel a { display: block; padding: 6px; }
+    .choice { position: relative; width: 240px; margin: 0 0 16px; }
+    .choice span { display: block; height: 40px; line-height: 40px; padding: 0 12px; border: 1px solid #767676; }
+    .choice.active span { border-color: #10233f; box-shadow: 0 0 0 3px #10233f; }
+    .choice input { position: absolute; left: -9999px; top: 0; width: 200px; font: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Newsletter</h1>
+    <p><a href="#about">What we write about</a></p>
+    <form action="#send">
+      <label class="check"><input type="checkbox" name="news"><span>News</span></label>
+      <label class="check"><input type="checkbox" name="events"><span>Events</span></label>
+      <p id="t1">Topic</p>
+      <div class="choice"><span>Choose a topic</span><input type="text" aria-labelledby="t1" autocomplete="off"></div>
+      <p id="t2">Part of town</p>
+      <div class="choice"><span>Choose a part of town</span><input type="text" aria-labelledby="t2" autocomplete="off"></div>
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="has" id="one"><a href="#services">Services</a><ul class="panel"><li><a href="#waste">Waste</a></li><li><a href="#water">Water</a></li><li><a href="#parking">Parking</a></li></ul></div>
+    <div class="has"><a href="#council">Council</a><ul class="panel"><li><a id="x" href="#agendas">Agendas</a></li><li><a id="y" href="#members">Members</a></li></ul></div>
+    <p><a href="#news">All news</a></p>
+  </main>
+  <script>
+    (function () {
+      addEventListener('keydown', function (e) { if (e.key === 'Tab') document.body.classList.add('by-keys'); });
+      var one = document.getElementById('one');
+      one.firstElementChild.addEventListener('focus', function () { one.classList.add('open'); });
+      one.addEventListener('focusout', function (e) { if (!one.contains(e.relatedTarget)) one.classList.remove('open'); });
+      document.querySelectorAll('.choice').forEach(function (box) {
+        var timer;
+        var later = function (on) { return function () { clearTimeout(timer); timer = setTimeout(function () { box.classList.toggle('active', on); }, on ? 50 : 100); }; };
+        box.querySelector('input').addEventListener('focus', later(true));
+        box.querySelector('input').addEventListener('blur', later(false));
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<!--
+  MENUS THAT ARE PUT OUT OF SIGHT, AND NOT TAKEN AWAY.
+
+  display: none and visibility: hidden are two ways to close a menu, and many sites close
+  theirs in another one: off the page, see-through, folded to no height, squeezed flat or
+  clipped. Its links can take the focus all the same, and the menu comes when they do. Take
+  the focus away for a picture and the whole menu is gone. Whoever takes that for the mark
+  of the link passes every one of them.
+
+  - Homes (off the page), Shops (see-through), Council (no height), Visit (squeezed flat) and
+    News (clipped): two links each that show nothing when they have focus.
+    focus-indicator-missing for all ten;
+  - Trails, off the page, and nothing brings it in: its two links have focus and nobody can
+    see where it is (tab-stop-hidden);
+  - Parks and Rinks, off the page: the row turns dark, and a white ring. Nothing;
+  - "Skip to the page" comes in by itself when it has focus, and "Skip to the search" together
+    with the box it lies in. That they come is their mark: nothing;
+  - Fair and Market follow right after a menu that closes. The part they lie in is see-through until
+    somebody gets there and stays from then on. It is no menu, and a pale ring is a pale ring:
+    focus-mark-faint for both;
+  - Help stands in the corner, out of a box that has no height of its own. It is in sight all the
+    time and shows nothing when it has focus: focus-indicator-missing.
+
+  Expected: focus-indicator-missing for the eleven links, focus-mark-faint for two.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: menus put out of sight</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 48px 16px 16px; }
+    a { color: #10233f; }
+    .skip, .skips { position: absolute; top: 8px; left: -999em; }
+    .skip, .skips a { display: block; padding: 4px 8px; background: #fff; }
+    .skip:focus, .skips:focus-within { left: 16px; }
+    .skip:focus, .skips a:focus { outline: none; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .bar > li { position: relative; height: 80px; }
+    .bar > li > a { display: inline-block; width: 72px; padding: 4px; border: 1px solid #555; }
+    .bar > li > a:focus { outline: 3px solid #10233f; }
+    .panel { position: absolute; top: 0; left: 104px; width: 150px; background: #245681; }
+    .panel a { display: block; min-height: 24px; padding: 4px 12px; color: #fff; }
+    .panel a:focus { outline: none; }
+    #homes, #parks, #rinks, #trails { left: -999em; }
+    li:focus-within > #homes, li:focus-within > #parks, li:focus-within > #rinks { left: 104px; }
+    #shops { opacity: 0; }
+    li:focus-within > #shops { opacity: 1; }
+    #council { max-height: 0; overflow: hidden; }
+    li:focus-within > #council { max-height: 200px; }
+    #visit { transform: scaleY(0); }
+    li:focus-within > #visit { transform: none; }
+    #news { clip-path: inset(50%); }
+    li:focus-within > #news { clip-path: none; }
+    #parks li:focus-within { background: #0b2540; }
+    #rinks a:focus { outline: 2px solid #fff; outline-offset: -2px; }
+    #events { opacity: 0; }
+    #events.shown { opacity: 1; }
+    #events a { display: inline-block; min-width: 72px; min-height: 24px; }
+    #events a:focus { outline: 3px solid #d0d0d0; }
+    #help { position: absolute; top: 8px; right: 16px; min-height: 24px; }
+    #help:focus { outline: none; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#page">Skip to the page</a>
+  <div class="skips"><a href="#search">Skip to the search</a></div>
+  <nav aria-label="Main">
+    <ul class="bar">
+      <li><a href="#h">Homes</a><ul class="panel" id="homes"><li><a href="#waste">Waste</a></li><li><a href="#water">Water</a></li></ul></li>
+      <li><a href="#s">Shops</a><ul class="panel" id="shops"><li><a href="#signs">Signs</a></li><li><a href="#stalls">Stalls</a></li></ul></li>
+      <li><a href="#c">Council</a><ul class="panel" id="council"><li><a href="#agendas">Agendas</a></li><li><a href="#minutes">Minutes</a></li></ul></li>
+      <li><a href="#v">Visit</a><ul class="panel" id="visit"><li><a href="#hotels">Hotels</a></li><li><a href="#maps">Maps</a></li></ul></li>
+      <li><a href="#n">News</a><ul class="panel" id="news"><li><a href="#letters">Letters</a></li><li><a href="#jobs">Jobs</a></li></ul></li>
+      <li><a href="#t">Trails</a><ul class="panel" id="trails"><li><a href="#north">North trail</a></li><li><a href="#south">South trail</a></li></ul></li>
+      <li><a href="#p">Parks</a><ul class="panel" id="parks"><li><a href="#beach">Beach</a></li><li><a href="#dogs">Dogs</a></li></ul></li>
+      <li><a href="#r">Rinks</a><ul class="panel" id="rinks"><li><a href="#ice">Ice times</a></li><li><a href="#skates">Skates</a></li></ul></li>
+    </ul>
+  </nav>
+  <main id="page">
+    <h1>Town of Northfield</h1>
+    <p id="events"><a href="#fair">Fair</a> <a href="#market">Market</a></p>
+    <p>The office is open on weekdays.</p>
+    <form id="search" action="#"><p><label for="q">Search the site</label> <input id="q" name="q" type="search"></p></form>
+    <div><a id="help" href="#helpdesk">Help</a></div>
+  </main>
+  <script>
+    var events = document.getElementById('events');
+    events.addEventListener('focusin', function () { events.classList.add('shown'); });
+  </script>
+</body>
+</html>

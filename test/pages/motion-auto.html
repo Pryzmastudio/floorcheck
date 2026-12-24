@@ -1,0 +1,79 @@
+<!doctype html>
+<!--
+  MOTION THAT STARTS BY ITSELF, case "needs review".
+
+  - A banner that swaps its slide every 1.5 seconds and offers no way to stop.
+    The row of dots under it changes on the same beat. It is part of the same
+    banner and must not be listed a second time.
+  - A badge with an animation that never ends.
+  - A second banner that does offer a pause button. It is listed too, because
+    whether the button works is not something the scan decides; the note names
+    the button.
+
+  The paragraphs below stand still: without them the report would doubt a page with so
+  little text, and quote the slide that is shown at that moment.
+
+  Expected: auto-motion as a flag for #banner, #badge and #news. No violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: motion</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .slides { position: relative; height: 72px; border: 1px solid #555; margin-bottom: 16px; }
+    .slides p { position: absolute; inset: 0; margin: 0; padding: 8px; display: none; }
+    .slides p.on { display: block; }
+    .dots { list-style: none; display: flex; gap: 8px; margin: -8px 0 16px; padding: 0; }
+    .dots li { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #555; }
+    .dots li.on { background: #10233f; }
+    #badge { display: inline-block; padding: 8px 12px; background: #10233f; color: #fff; animation: nudge 1.2s ease-in-out infinite alternate; }
+    @keyframes nudge { from { transform: translateX(0); } to { transform: translateX(12px); } }
+    @media (prefers-reduced-motion: reduce) { #badge { animation: none; } }
+    button { font: inherit; padding: 6px 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>City news</h1>
+    <div id="rotator">
+      <div id="banner" class="slides">
+        <p class="on">Snow routes are in effect from Friday.</p>
+        <p>The library opens an hour earlier this month.</p>
+        <p>Budget meeting on Tuesday at six in the evening.</p>
+      </div>
+      <ul id="dots" class="dots" aria-hidden="true"><li class="on"></li><li></li><li></li></ul>
+    </div>
+    <p><span id="badge">New</span></p>
+    <section aria-label="Notices">
+      <div id="news" class="slides">
+        <p class="on">Water main work on King Street.</p>
+        <p>Transit detour on route four.</p>
+      </div>
+      <button type="button" id="hold">Pause notices</button>
+    </section>
+    <p>City hall is open from Monday to Friday, from half past eight in the morning to half past four in the afternoon.</p>
+    <p>Permits, taxes and marriage licences are dealt with at the counter on the ground floor. The council meets on the
+      second floor, on the first and the third Monday of the month, and everybody may come and listen.</p>
+    <p>The minutes of a meeting are published within two weeks. Older ones are kept in the library.</p>
+  </main>
+  <script>
+    function rotate(box, dots) {
+      var slides = box.querySelectorAll('p');
+      var marks = dots ? dots.querySelectorAll('li') : [];
+      var at = 0;
+      return setInterval(function () {
+        slides[at].classList.remove('on');
+        if (marks[at]) marks[at].classList.remove('on');
+        at = (at + 1) % slides.length;
+        slides[at].classList.add('on');
+        if (marks[at]) marks[at].classList.add('on');
+      }, 1500);
+    }
+    rotate(document.getElementById('banner'), document.getElementById('dots'));
+    var timer = rotate(document.getElementById('news'));
+    document.getElementById('hold').addEventListener('click', function () { clearInterval(timer); });
+  </script>
+</body>
+</html>

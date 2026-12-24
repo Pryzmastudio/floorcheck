@@ -1,0 +1,167 @@
+<!doctype html>
+<!--
+  KEYBOARD, case "must stay silent".
+
+  Every pattern here hides a focusable element at rest and is nonetheless fine
+  for a keyboard user. None of them may be reported:
+
+  - a skip link that slides in when focused;
+  - a custom checkbox: the real input is invisible, its label draws the ring;
+  - a menu opened by :focus-within, so its links show up as focus reaches them;
+  - a carousel whose off-screen slide scrolls into view when its link is focused;
+  - a clickable card whose link is the keyboard path;
+  - a picture that opens on click the page a link further down opens as well;
+  - a focus guard that hands focus on at once;
+  - a section that fades in a moment after it scrolls into view;
+  - a "back to top" button that slides in a moment after the page is scrolled;
+  - clickable things in a part that is hidden from screen readers and in one that
+    is inert: the first repeats what the links offer, nobody can use the second;
+  - a footer control shown by a scroll-direction script that ignores a jump
+    straight to the end of the document. Its fixed box sits inside a footer
+    with content-visibility:auto, so it is laid out against the footer.
+
+  The section, the button and the control are invisible when focus lands on them out of nowhere, which
+  is not how a keyboard user gets there: they arrive by moving down the page, and the first press on Tab
+  brings the section and the button in at once.
+
+  Expected: no tab-stop-hidden, no pointer-target-not-focusable.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: hidden at rest, fine on focus</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    header, main { padding: 16px; }
+    a { color: #0b3d91; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+
+    .skip { position: absolute; left: 8px; top: -60px; padding: 12px 16px; background: #111; color: #fff; }
+    .skip:focus { top: 8px; }
+
+    .check { position: relative; display: inline-block; padding: 12px 0 12px 36px; }
+    .check input { position: absolute; left: 0; top: 12px; width: 24px; height: 24px; margin: 0; opacity: 0; }
+    .check .box { position: absolute; left: 0; top: 12px; width: 20px; height: 20px; border: 2px solid #111; }
+    .check input:focus-visible + .box { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .check input:checked + .box { background: #111; }
+
+    .menu { position: relative; display: inline-block; }
+    .menu button { font: inherit; min-height: 44px; padding: 8px 16px; background: #fff; color: #111; border: 2px solid #111; }
+    .menu ul { list-style: none; margin: 0; padding: 8px 16px; position: absolute; left: 0; top: 100%;
+      background: #fff; border: 2px solid #111; opacity: 0; pointer-events: none; white-space: nowrap; }
+    .menu:focus-within ul { opacity: 1; pointer-events: auto; }
+    .menu li a { display: inline-block; padding: 10px 0; }
+
+    .carousel { width: 280px; overflow: hidden; margin: 80px 0 16px; border: 2px solid #111; }
+    .track { display: flex; width: 560px; }
+    .slide { width: 280px; height: 90px; box-sizing: border-box; padding: 16px; }
+    .slide a { display: inline-block; padding: 12px 0; }
+
+    .card { cursor: pointer; padding: 16px; border: 2px solid #111; max-width: 280px; }
+    .guard { position: fixed; width: 1px; height: 0; overflow: hidden; }
+
+    .spacer { height: 1800px; }
+    .reveal { opacity: 0; transition: opacity .3s; padding: 16px 0; }
+    .reveal.in { opacity: 1; }
+    .reveal a { display: inline-block; padding: 12px 0; }
+    .to-top { position: fixed; z-index: 1; right: 16px; bottom: -90px; transition: bottom .3s; font: inherit; min-height: 44px;
+      padding: 8px 16px; background: #111; color: #fff; border: 0; }
+    .to-top.in { bottom: 16px; }
+    .to-top:focus-visible { outline-color: #ffd166; outline-offset: -6px; }
+
+    .site-footer { position: relative; height: 320px; box-sizing: border-box; padding: 16px; background: #1d2e3a; color: #fff;
+      content-visibility: auto; contain-intrinsic-size: auto 320px; }
+    .site-footer a { color: #fff; display: inline-block; padding: 12px 0; }
+    .site-footer a:focus-visible, .site-footer button:focus-visible { outline-color: #ffd166; }
+    .footer-top { position: fixed; left: 16px; bottom: -80px; transition: bottom .3s; }
+    .footer-top button { font: inherit; min-height: 44px; padding: 8px 16px; background: #fff; color: #111; border: 0; }
+    html.moving-down .footer-top, html.moving-up:not(.at-top) .footer-top { bottom: 16px; }
+    html.by-key .reveal { opacity: 1; transition: none; }
+    html.by-key .to-top { bottom: 16px; transition: none; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header><h1>Hidden at rest, fine on focus</h1></header>
+  <main id="content">
+    <p>
+      <label class="check"><input type="checkbox" name="news"><span class="box"></span>Send me the newsletter</label>
+    </p>
+
+    <div class="menu">
+      <button type="button" aria-haspopup="true">Services</button>
+      <ul>
+        <li><a href="#waste">Waste collection</a></li>
+        <li><a href="#water">Water billing</a></li>
+      </ul>
+    </div>
+
+    <div class="carousel">
+      <div class="track">
+        <div class="slide"><a href="#one">First notice</a></div>
+        <div class="slide"><a href="#two">Second notice</a></div>
+      </div>
+    </div>
+
+    <div class="card" id="card">
+      <h2><a href="#news">Council news</a></h2>
+      <p>The whole card is clickable, the link is the keyboard path.</p>
+    </div>
+
+    <div class="guard" id="guard" tabindex="0"></div>
+    <p><a href="#last" id="last">Last link</a></p>
+
+    <div class="spacer"></div>
+    <section class="reveal" id="reveal" aria-label="Updates">
+      <h2>City updates</h2>
+      <p><a href="#signup">Sign up for updates</a></p>
+    </section>
+    <button type="button" class="to-top" id="to-top">Back to top</button>
+    <div class="card" onclick="location.href='keyboard-dialog-ok.html'">Winter programme at the arena</div>
+    <p><a href="keyboard-dialog-ok.html">Read the winter programme</a></p>
+    <div aria-hidden="true"><div class="card" onclick="location.hash = 'signup'">Updates</div></div>
+    <div inert><div class="card" onclick="location.hash = 'card'">Out of service</div></div>
+  </main>
+  <footer class="site-footer">
+    <p><a href="#contact">Contact the city</a></p>
+    <div class="footer-top"><button type="button" id="footer-top">Top of page</button></div>
+  </footer>
+  <script>
+    document.getElementById('card').addEventListener('click', function () { location.hash = 'news'; });
+    document.getElementById('guard').addEventListener('focus', function () { document.getElementById('last').focus(); });
+
+    // What there is to be seen in a walk with Tab must not depend on how fast the computer is.
+    window.addEventListener('keydown', function (e) { if (e.key === 'Tab') document.documentElement.classList.add('by-key'); });
+
+    // Both react to scrolling late, the way throttled scroll handlers do.
+    var pending = null;
+    window.addEventListener('scroll', function () {
+      clearTimeout(pending);
+      pending = setTimeout(function () {
+        var reveal = document.getElementById('reveal');
+        if (reveal.getBoundingClientRect().top < window.innerHeight * 0.8) reveal.classList.add('in');
+        document.getElementById('to-top').classList.toggle('in', window.scrollY > 300);
+      }, 450);
+    });
+
+    // Scroll direction, sampled four times a second. A position at the very
+    // end of the document is skipped, the way overscroll guards do it.
+    var moved = false;
+    var lastY = 0;
+    window.addEventListener('scroll', function () { moved = true; });
+    setInterval(function () {
+      if (!moved) return;
+      moved = false;
+      var root = document.documentElement;
+      var y = window.scrollY;
+      root.classList.toggle('at-top', y < 10);
+      if (y + window.innerHeight >= root.scrollHeight - 1) return;
+      if (Math.abs(y - lastY) <= 5) return;
+      root.classList.toggle('moving-down', y > lastY);
+      root.classList.toggle('moving-up', y < lastY);
+      lastY = y;
+    }, 250);
+  </script>
+</body>
+</html>

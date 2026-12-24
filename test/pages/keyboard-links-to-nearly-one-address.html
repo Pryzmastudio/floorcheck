@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  KEYBOARD, links that have no box of their own (display: contents), so that Tab passes them by, and a second link that
+  may lead to the same page. Only a person can say whether it does.
+
+  - #slash    a second link leads there without the slash at the end;
+  - #tagged   a second link leads there with a tag that counts visits;
+  - #same     a second link leads to the very same address: silent;
+  - #alone    no other link leads there.
+
+  Expected: link-not-focusable, a violation, for #alone, and control-not-focusable for review for #slash and #tagged.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: links to nearly the same address</title>
+  <style>
+    body { font: 16px/1.6 Arial, sans-serif; color: #111; background: #fff; margin: 16px; }
+    a { color: #0b3d91; }
+    a:focus { outline: 3px solid #b3005e; }
+    .bare { display: contents; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Services of the town</h1>
+    <p>Most papers can be asked for by post as well. The counter is open from Monday to Friday, and on the first Saturday of the month until noon. Bring something that shows your address.</p>
+    <p><a class="bare" id="slash" href="https://example.org/parking/">Where to park</a></p>
+    <p><a class="bare" id="tagged" href="https://example.org/skating">When the rink is open</a></p>
+    <p><a class="bare" id="same" href="https://example.org/permits">How to get a permit</a></p>
+    <p><a class="bare" id="alone" href="https://example.org/library">What the library lends</a></p>
+    <ul>
+      <li><a href="https://example.org/parking">Parking</a></li>
+      <li><a href="https://example.org/skating?utm_source=menu">Skating</a></li>
+      <li><a href="https://example.org/permits">Permits</a></li>
+    </ul>
+  </main>
+</body>
+</html>

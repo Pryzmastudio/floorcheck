@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  A DIALOG IN A COMPONENT. A consent tool keeps its dialog in a shadow tree and fills it through a slot, and the browser
+  holds it open: the page behind cannot be reached, and a dark sheet lies over all of it. axe-core does not know that and
+  reads the page as if nothing were there. So the sheet must not decide about its colours, and the report has to say that
+  the page was out of reach.
+
+  - #all   white on green, 3.5:1: a violation, the sheet or no sheet;
+  - #more  the same over a gradient, where only the picture tells: a violation as well;
+  - #dates white on a dark gradient: cleared.
+
+  The words of the dialog stand in the page and are drawn in the dialog: they do not lie behind it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a dialog in a component</title>
+  <style>
+    body { font: 16px/1.6 Arial, sans-serif; margin: 0; padding: 16px; color: #111; background: #fff; }
+    main a { display: inline-block; padding: 12px 20px; color: #fff; background: #4b9a15; }
+    #more { background: linear-gradient(#4b9a15, #4a9815); }
+    #dates { background: linear-gradient(#10233f, #1c3a66); }
+    button { font: inherit; min-height: 44px; padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Riverton news</h1>
+    <p>The library opens on Sundays from March on. The rooms on the first floor stay closed until the lift is repaired. The pool is closed for a week, and season tickets are made longer by the same time.</p>
+    <p><a id="all" href="#all">View all the news</a></p>
+    <p><a id="more" href="#more">Season tickets for the pool</a></p>
+    <p><a id="dates" href="#dates">Dates of the closure</a></p>
+  </main>
+  <town-consent>
+    <h2>Your choice about cookies</h2>
+    <p>This site counts how often a page is read and by nobody in particular. You can change your mind at any time.</p>
+    <button type="button">Agree</button>
+  </town-consent>
+  <script>
+    const shell = document.querySelector('town-consent').attachShadow({ mode: 'open' });
+    shell.innerHTML = '<style>dialog { width: 260px; border: 0; padding: 16px; } dialog::backdrop { background: rgba(0, 0, 0, .5); }</style><dialog aria-label="Cookies"><slot></slot></dialog>';
+    shell.querySelector('dialog').showModal();
+  </script>
+</body>
+</html>

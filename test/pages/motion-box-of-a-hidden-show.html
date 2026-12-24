@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  MOTION, case "must stay silent": a show that nobody can see.
+
+  The page has its slides twice, as many a site has: once for wide windows, where they stand
+  still, and once for phones. The second one runs, and at this width it is not shown at all
+  (display: none around it). What cannot be seen does not move.
+
+  Expected: nothing about motion at 1280 px.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a show for phones only</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+    main { max-width: 70ch; }
+    .phone { display: none; }
+    @media (max-width: 600px) { .phone { display: block; } .wide { display: none; } }
+    .slides p { display: none; margin: 0; padding: 8px; }
+    .slides p.on { display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hotel by the lake</h1>
+    <div class="wide"><p>Twelve rooms, breakfast until noon. A boat for our guests. The terrace has forty seats.</p></div>
+    <section id="news">
+      <h2>News of the house</h2>
+      <div class="phone"><div class="slides"><p class="on">Twelve rooms, breakfast until noon.</p><p>A boat for our guests.</p><p>The terrace has forty seats.</p></div></div>
+    <p>Bring a proof of address when you come for a parking permit, a dog licence or a library card. Most of the papers can also be sent in by post, and the answer comes within ten working days. Water and tax bills are sent out twice a year, in March and in September.</p>
+    <p>The council meets on the first Monday of the month at seven in the evening. The meetings are open to everybody, and the papers for them are on the shelf by the door of the town hall from the Thursday before.</p>
+    </section>
+  </main>
+  <script>
+    var slides = document.querySelectorAll('.slides p'), at = 0;
+    setInterval(function () {
+      slides[at].classList.remove('on');
+      at = (at + 1) % slides.length;
+      slides[at].classList.add('on');
+    }, 2500);
+  </script>
+</body>
+</html>

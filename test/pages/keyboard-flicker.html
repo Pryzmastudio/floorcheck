@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  KEYBOARD, case "must be reported".
+
+  A speck of 4 x 4 pixels goes through fifteen shades of white all the time, and nobody
+  can see it. Two captures of this page are hardly ever the same byte by byte, and yet
+  it holds still: what is missing here is missing for certain, and nothing is left to
+  a person.
+
+  - two links that show nothing when they have focus: focus-indicator-missing;
+  - two links in a panel that is not to be seen, and one more far down the page, where
+    the window has moved on: tab-stop-hidden;
+  - a link with a ring, and two boxes to tick that are not to be seen themselves and whose
+    labels show the ring: nothing.
+
+  Expected: focus-indicator-missing twice, tab-stop-hidden three times, no question about either,
+  and one about the speck itself (auto-motion): it never stops, and nothing stops it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a flicker that nobody sees</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; display: inline-block; min-height: 24px; }
+    a:focus { outline: 3px solid #0b3d91; outline-offset: 2px; }
+    a.bare:focus { outline: none; }
+    .panel { opacity: 0; }
+    .far { margin-top: 1400px; }
+    .own { position: absolute; width: 24px; height: 24px; margin: 0; opacity: 0; }
+    .own + label { display: inline-block; min-height: 24px; padding: 0 8px; border: 1px solid #555; }
+    .own:focus + label { outline: 3px solid #0b3d91; outline-offset: 2px; }
+    #speck { position: fixed; right: 8px; top: 8px; width: 4px; height: 4px; }
+  </style>
+</head>
+<body>
+  <div id="speck"></div>
+  <main>
+    <h1>Library</h1>
+    <p><a href="#hours">Opening hours</a></p>
+    <p><a class="bare" href="#cards">Library cards</a></p>
+    <p><a class="bare" href="#rooms">Rooms to rent</a></p>
+    <div class="panel"><a href="#news">News</a> <a href="#events">Events</a></div>
+    <p><input class="own" type="checkbox" id="mail"><label for="mail">Send me the list by mail</label></p>
+    <p><input class="own" type="checkbox" id="post"><label for="post">Send me the list by post</label></p>
+    <p>The library is closed on Sunday.</p>
+    <div class="panel far"><a href="#lost">Lost property</a></div>
+  </main>
+  <script>
+    var shade = 0;
+    setInterval(function () {
+      shade = (shade + 1) % 15;
+      document.getElementById('speck').style.background = 'rgb(' + [240, 240, 240].map(function (v) { return v + shade; }) + ')';
+    }, 20);
+  </script>
+</body>
+</html>

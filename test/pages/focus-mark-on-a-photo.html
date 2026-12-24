@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  FOCUS MARKS on a photo that lies under the element and is not around it, as the photo
+  of a slide lies under its arrows. Every link here gets the same blue ring. It can be
+  made out on white and on the light half of the photos, and not on the dark half.
+
+  So the link on white does not speak for those on the photos, and one on the light half
+  does not speak for one on the dark half:
+  - #back and #next, on the dark half of a picture and of a background: focus-mark-faint;
+  - #all, #pause and #more: nothing;
+  - #card lies on a white card on top of the photo. It is like the link on white, which
+    has been measured, so it is not measured again.
+
+  Expected: focus-mark-faint twice.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: arrows on a photo</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 24px; }
+    a { color: #111; }
+    a:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px; }
+    .slide { position: relative; width: 260px; height: 190px; margin: 24px 0; }
+    .photo { position: absolute; top: 0; left: 0; width: 260px; height: 190px; }
+    #second .photo { background-image: linear-gradient(90deg, #20262b 50%, #e8ecef 50%); }
+    .slide > a { position: absolute; top: 20px; width: 40px; height: 40px; }
+    .slide > .dark { left: 40px; }
+    .slide > .light { left: 180px; }
+    .slide svg { display: block; width: 40px; height: 40px; }
+    .card { position: absolute; left: 20px; bottom: 16px; width: 200px; padding: 8px; background: #fff; }
+    .card p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>News of the town</h1>
+    <p><a id="all" href="#news">All the news</a></p>
+    <div class="slide" id="first">
+      <img class="photo" alt="The harbour in winter" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='190'%3E%3Crect width='130' height='190' fill='%2320262b'/%3E%3Crect x='130' width='130' height='190' fill='%23e8ecef'/%3E%3C/svg%3E">
+      <a id="pause" class="light" href="#pause-slides" aria-label="Pause the slides"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 10v20M26 10v20" stroke="#111" stroke-width="4"/></svg></a>
+      <a id="back" class="dark" href="#slide-3" aria-label="Previous slide"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25 10 15 20l10 10" fill="none" stroke="#fff" stroke-width="4"/></svg></a>
+      <div class="card"><p>The ferry runs again. <a id="card" href="#ferry">Times of the ferry</a></p></div>
+    </div>
+    <div class="slide" id="second">
+      <div class="photo"></div>
+      <a id="more" class="light" href="#more-slides" aria-label="More slides"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 20h20M20 10v20" stroke="#111" stroke-width="4"/></svg></a>
+      <a id="next" class="dark" href="#slide-2" aria-label="Next slide"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 10l10 10-10 10" fill="none" stroke="#fff" stroke-width="4"/></svg></a>
+    </div>
+  </main>
+</body>
+</html>

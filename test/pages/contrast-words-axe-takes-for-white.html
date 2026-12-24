@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+  CONTRAST OF WORDS THAT PASS OVER A BOARD WHICH STAYS, where axe-core reads the wrong ground. As the page opens the board
+  is still further down, and the words seem to stand on white.
+
+  - #weak     dark grey on the dark board, 2.4:1. On white it would be 5.5:1;
+  - #strong   the same grey in a white box of its own on the board.
+
+  Expected: color-contrast, a violation, for #weak and nothing for #strong.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: words that seem to stand on white</title>
+  <style>
+    body { font: 20px/30px Arial, sans-serif; margin: 0; color: #111; background: #fff; }
+    main > p, h1 { margin: 16px; }
+    .story { position: relative; height: 320vh; }
+    .board { position: sticky; top: 0; height: 100vh; background: #20303a; }
+    .words { position: absolute; inset: 0; }
+    .words p { position: absolute; left: 0; margin: 0; padding: 0 16px; width: 280px; box-sizing: border-box; color: #5a6b73; }
+    #weak { top: 180vh; }
+    #strong { top: 240vh; background: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>How the mill was built</h1>
+    <p>The mill has stood on the river since 1874. This page tells how it was built and by whom. Most of the old papers were lost in a fire, so much of what stands here was told by those who had worked there.</p>
+    <div class="story">
+      <div class="board"></div>
+      <div class="words">
+        <p id="weak">The last flour was ground in 1961</p>
+        <p id="strong">Ten years later it opened again</p>
+      </div>
+    </div>
+    <p>Tickets are sold at the gate.</p>
+  </main>
+</body>
+</html>

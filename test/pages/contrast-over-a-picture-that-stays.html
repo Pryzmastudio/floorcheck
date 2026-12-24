@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  CONTRAST OF WORDS THAT MOVE OVER A PICTURE WHICH STAYS IN THE WINDOW. The picture is dark at its upper edge and in the
+  middle, and bright below: how well white words can be read depends on how far the page is scrolled.
+
+  - #band     white words right on a picture with background-attachment: fixed;
+  - #photo    white words right on an img that is fixed behind the page;
+  - #panel    white words on a panel of one dark colour over the same img;
+  - #dark     white words on a fixed picture that is dark everywhere.
+
+  Expected: color-contrast for review at #band and #photo, cleared at #dark, nothing at #panel.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: words over a picture that stays in the window</title>
+  <style>
+    html { background: #fff; }
+    body { font: 20px/30px Arial, sans-serif; color: #111; margin: 0; }
+    .solid { background: #fff; padding: 40px 16px; }
+    .bg { position: fixed; inset: 0; z-index: -1; }
+    .bg img { display: block; width: 100%; height: 100%; }
+    .band, .night, .free { color: #fff; padding: 120px 16px; }
+    .band { background: linear-gradient(#0f2027 0 62%, #dfe8ec 70% 100%) fixed; }
+    .night { background: linear-gradient(#0f2027, #20303a) fixed; }
+    #panel { background: #0f2027; padding: 16px; }
+    .solid p { max-width: 40ch; }
+    .first { min-height: 100vh; box-sizing: border-box; }
+    .last { min-height: 60vh; }
+  </style>
+</head>
+<body>
+  <div class="bg"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none'%3E%3Crect width='100' height='100' fill='%23dfe8ec'/%3E%3Crect width='100' height='64' fill='%230f2027'/%3E%3C/svg%3E"></div>
+  <main>
+    <div class="solid first"><h1>A walk around the lake</h1><p>The path is four miles long and even. Most people need two hours, and there is a bench at every half mile. Dogs are welcome on a lead.</p></div>
+    <div class="band"><p id="band">The boats leave at ten in the morning</p></div>
+    <div class="solid"><h2>The way</h2><p>Start at the mill and keep the water on your left. The bridge is closed when the river is high, and then a sign shows the other way.</p></div>
+    <div class="free"><p id="photo">The mill was built on the old wall</p></div>
+    <div class="solid"><h2>What to bring</h2><p>Good shoes and something to drink. The kiosk is open from May to September, on weekends only, and there is no other shop on the way.</p></div>
+    <div class="free"><p id="panel">Tickets are sold at the gate</p></div>
+    <div class="solid"><h2>How to get here</h2><p>The bus stops at the mill every hour. Cars can be left behind the church, where the first two hours are free of charge.</p></div>
+    <div class="night"><p id="dark">The lights are on until eleven</p></div>
+    <div class="solid last"><h2>Questions</h2><p>The office by the gate answers them on every working day before noon.</p></div>
+  </main>
+</body>
+</html>

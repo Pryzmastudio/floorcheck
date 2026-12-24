@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  CONTRAST OF SIGNS THAT ARE NO WORDS. 1.4.3 is about words. A star, a tick or the mark between two links is a sign:
+  where it tells something it needs 3:1 (1.4.11), and where it is there for its looks alone it needs nothing.
+
+  - #tick     green on white, 3.3:1;
+  - #stars    amber on white, 2.1:1;
+  - #between  the mark between two links, 2.8:1;
+  - #strong   a dark green tick, 5:1: enough even for a word;
+  - #back     a button whose value is a sign, 2.8:1;
+  - #page-two a number is no sign, 2.3:1;
+  - #next     an arrow that pales under the pointer: not asked about, and neither is #go, whose value is one;
+  - #more     words that pale under the pointer in the same way. All three look alike, and one is measured for all: it has
+              to be the one with the words.
+
+  Expected: a question for #tick, #stars, #between and #back, a violation for #page-two, and state-contrast for #more
+  alone.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: the contrast of signs</title>
+  <style>
+    body { font: 18px/27px Arial, sans-serif; margin: 0; padding: 16px; color: #222; background: #fff; }
+    a { color: #1a4d8f; }
+    #tick { color: #16a34a; }
+    #stars { color: #f59e0b; }
+    #between { color: #999; }
+    #strong { color: #15803d; }
+    #page-two { display: inline-block; min-width: 44px; padding: 8px 0; text-align: center; color: #aaa; }
+    button, input { min-width: 44px; min-height: 44px; font: inherit; border: 1px solid #767676; background: #fff; color: #222; }
+    :is(button, input):hover { color: #bbb; }
+    #back { color: #999; }
+    #next { border-radius: 50%; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>What a package holds</h1>
+    <p><a href="#one">Packages</a> <span id="between">»</span> <a href="#two">Large</a></p>
+    <p id="one"><span id="tick">✓</span> Five pages with your words and pictures</p>
+    <p id="two"><span id="strong">✓</span> A form that sends you a letter</p>
+    <p><span id="stars">★★★★★</span> 4.9 out of 5, from 48 reviews</p>
+    <p>Page 1 of 2: <a id="page-two" href="#top">2</a></p>
+    <p><input id="back" type="button" value="«" aria-label="The picture before"> <button id="next" type="button" aria-label="The next picture">→</button>
+      <input id="go" type="button" value="»" aria-label="The last picture"> <button id="more" type="button">Show more</button></p>
+  </main>
+</body>
+</html>

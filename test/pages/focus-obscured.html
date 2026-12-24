@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  FOCUS UNDER A FIXED BAR, case "report".
+
+  A fixed header and a fixed bar at the bottom, both opaque. The page reserves
+  room for the header at the very top but sets no scroll-padding, so links that
+  take focus near either edge of the window lie entirely under a bar: under the
+  bottom one when moving forward with Tab, under the header when moving back
+  with Shift+Tab.
+
+  Expected: focus-obscured (2.4.11), a conformance violation. Which links are
+  hit depends on the height of the window; at least one is at every size.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus under a fixed bar</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 96px 16px 16px; }
+    a { color: #0b3d91; }
+    a:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .top { position: fixed; left: 0; right: 0; top: 0; height: 80px; background: #10233f; color: #fff; padding: 0 16px; line-height: 80px; }
+    .bottom { position: fixed; left: 0; right: 0; bottom: 0; height: 72px; background: #10233f; color: #fff; padding: 0 16px; line-height: 72px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { height: 36px; line-height: 36px; }
+  </style>
+</head>
+<body>
+  <div class="top">Fixed header</div>
+  <main>
+    <h1>Focus under a fixed bar</h1>
+    <ul>
+      <li><a href="#s1">Section 1</a></li><li><a href="#s2">Section 2</a></li><li><a href="#s3">Section 3</a></li>
+      <li><a href="#s4">Section 4</a></li><li><a href="#s5">Section 5</a></li><li><a href="#s6">Section 6</a></li>
+      <li><a href="#s7">Section 7</a></li><li><a href="#s8">Section 8</a></li><li><a href="#s9">Section 9</a></li>
+      <li><a href="#s10">Section 10</a></li><li><a href="#s11">Section 11</a></li><li><a href="#s12">Section 12</a></li>
+      <li><a href="#s13">Section 13</a></li><li><a href="#s14">Section 14</a></li><li><a href="#s15">Section 15</a></li>
+      <li><a href="#s16">Section 16</a></li><li><a href="#s17">Section 17</a></li><li><a href="#s18">Section 18</a></li>
+      <li><a href="#s19">Section 19</a></li><li><a href="#s20">Section 20</a></li><li><a href="#s21">Section 21</a></li>
+      <li><a href="#s22">Section 22</a></li><li><a href="#s23">Section 23</a></li><li><a href="#s24">Section 24</a></li>
+      <li><a href="#s25">Section 25</a></li><li><a href="#s26">Section 26</a></li><li><a href="#s27">Section 27</a></li>
+      <li><a href="#s28">Section 28</a></li><li><a href="#s29">Section 29</a></li><li><a href="#s30">Section 30</a></li>
+      <li><a href="#s31">Section 31</a></li><li><a href="#s32">Section 32</a></li><li><a href="#s33">Section 33</a></li>
+      <li><a href="#s34">Section 34</a></li><li><a href="#s35">Section 35</a></li><li><a href="#s36">Section 36</a></li>
+      <li><a href="#s37">Section 37</a></li><li><a href="#s38">Section 38</a></li><li><a href="#s39">Section 39</a></li>
+      <li><a href="#s40">Section 40</a></li><li><a href="#s41">Section 41</a></li><li><a href="#s42">Section 42</a></li>
+      <li><a href="#s43">Section 43</a></li><li><a href="#s44">Section 44</a></li><li><a href="#s45">Section 45</a></li>
+      <li><a href="#s46">Section 46</a></li><li><a href="#s47">Section 47</a></li><li><a href="#s48">Section 48</a></li>
+    </ul>
+    <p style="padding-bottom: 80px">End of the list.</p>
+  </main>
+  <div class="bottom">Fixed bar</div>
+</body>
+</html>

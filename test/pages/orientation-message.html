@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  ORIENTATION, case "needs review".
+
+  In landscape a layer with a message covers the whole viewport and the page
+  under it is no longer shown. Nothing is rotated, so the scan cannot call it a
+  lock by itself: a person confirms what the layer says.
+
+  Expected: orientation-content-replaced as a flag, no violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: orientation message</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .turn { display: none; }
+    @media (orientation: landscape) and (max-height: 600px) {
+      .turn { display: flex; position: fixed; inset: 0; align-items: center; justify-content: center; background: #10233f; color: #fff; }
+      main { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="turn"><p>Please turn your device upright.</p></div>
+  <main>
+    <h1>Recreation programs</h1>
+    <p>Registration for winter programs opens on the first Monday of December at nine in the morning.</p>
+    <p>Swimming lessons, skating, fitness classes and day camps are listed in the program guide.</p>
+    <p><a href="#guide">Open the program guide</a></p>
+    <h2 id="guide">Program guide</h2>
+    <p>Pick a category, then an age group. Each program shows its dates, its price and the places left.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: a keyboard trap at the first tab stop</title>
+<style>body { font: 16px/1.5 Arial, sans-serif; margin: 24px; color: #111; background: #fff } a { color: #003a8c; display: inline-block; min-height: 24px } textarea { display: block; width: 320px; max-width: 100%; box-sizing: border-box; height: 80px }</style>
+</head>
+<body>
+<!-- Must report keyboard-trap. The editor is the first thing on the page that takes focus, so nothing has been
+     focused before it: a walk that only looks for elements left behind calls this page complete. -->
+<main>
+<h1>Leave a note</h1>
+<label for="editor">Note</label>
+<textarea id="editor"></textarea>
+<p><a href="#a">Opening hours</a></p>
+<p><a href="#b">Contact the office</a></p>
+<p><a href="#c">Accessibility</a></p>
+</main>
+<script>
+document.getElementById('editor').addEventListener('keydown', function (e) {
+  if (e.key === 'Tab') { e.preventDefault(); this.setRangeText('\t', this.selectionStart, this.selectionEnd, 'end'); }
+});
+</script>
+</body>
+</html>

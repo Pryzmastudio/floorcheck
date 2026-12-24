@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  ORIENTATION, case "needs review".
+
+  In landscape the page is replaced by one line in the normal flow. No layer
+  covers anything; nearly all the text is simply no longer there.
+
+  Expected: orientation-content-replaced as a flag, no violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: content gone in landscape</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .turn { display: none; }
+    @media (orientation: landscape) and (max-height: 600px) {
+      .turn { display: block; }
+      main { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="turn">Turn your device.</p>
+  <main>
+    <h1>Waste collection</h1>
+    <p>Collection runs every week. Put your bins at the curb by seven in the morning on your collection day.</p>
+    <p>Blue box and green bin are collected every week. Garbage is collected every second week.</p>
+    <p><a href="#calendar">See the collection calendar</a></p>
+    <h2 id="calendar">Calendar</h2>
+    <p>Enter your address to find your collection day and to sign up for a reminder the evening before.</p>
+  </main>
+</body>
+</html>

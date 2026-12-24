@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: a dialog with more words than the page behind it</title>
+<style>
+body { font: 16px/1.6 Arial, sans-serif; margin: 0; padding: 16px; color: #111; background: #fff }
+.go { display: inline-block; background: #4b9a15; color: #fff; padding: 12px 20px }
+dialog { max-width: 640px; border: 0; padding: 20px; background: #fff; color: #111 } dialog::backdrop { background: rgba(0, 0, 0, .5) }
+button { font: inherit; min-height: 44px; padding: 8px 16px }
+</style>
+</head>
+<body>
+<!-- Nothing behind the dialog can be reached, and none of it was checked: that has to be said however long the dialog is. The link behind it is white on green, 3.54:1. Where axe-core reads it all the same, the sheet of the browser must not make it pass. -->
+<main>
+<h1>Riverton news</h1>
+<p>The library opens on Sundays from March on. The rooms on the first floor stay closed until the lift is repaired. The pool is closed for a week, and season tickets are made longer by the same time.</p>
+<p><a class="go" href="#all">View all the news</a></p>
+<p>Everything else is open as usual, from nine in the morning until six in the evening.</p>
+</main>
+<dialog aria-labelledby="t">
+<h2 id="t">Your choice about cookies</h2>
+<p>We and our partners store information on your device and read it from there, for example cookies, and we process data such as an address of your device and what you look at. With your consent we may use it to count visits, to measure how well a page is read, and to show notices that fit the part of the town you live in.</p>
+<p>You can accept, reject, or choose for each purpose below. Your choice counts for this site only. You can change it at any time with the link at the foot of every page.</p>
+<button type="button">Accept all</button> <button type="button">Reject all</button>
+</dialog>
+<script>document.querySelector('dialog').showModal()</script>
+</body>
+</html>

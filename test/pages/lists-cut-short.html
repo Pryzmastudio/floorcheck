@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  MORE PLACES THAN A LIST HOLDS. A check lists the first of them and says how many
+  there are. Whoever repairs what is listed would believe to be done otherwise.
+
+  - nine pictures whose alternative text is "image" (eight are listed);
+  - sixteen rooms in boxes that cut their text with wider spacing (fifteen);
+  - thirteen rows that run past the edge of a narrow window (twelve);
+  - sixteen links with a tabindex above 0 (fifteen).
+
+  Expected: each of the four entries says "The first N of M are listed".
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: lists that are cut short</title>
+  <style>
+    body { margin: 0; padding: 8px; font: 16px/1.5 Arial, sans-serif; color: #222; background: #fff; }
+    a { color: #0b3d91; }
+    a:focus-visible { outline: 3px solid #0b3d91; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .rooms li { width: 126px; overflow: hidden; white-space: nowrap; }
+    .rows li { width: 460px; }
+    .links a { display: inline-block; margin: 4px; padding: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Town hall</h1>
+    <p>The town hall is open from Monday to Friday between nine and five. Bring a proof of address when you come for a parking permit, a dog licence or a library card. Most of the papers can also be sent in by post, and the answer comes within ten working days. Water and tax bills are sent out twice a year, in March and in September.</p>
+    <h2>Pictures</h2>
+    <p id="pictures"></p>
+    <h2>Rooms</h2>
+    <ul class="rooms" id="rooms"></ul>
+    <h2>Fees</h2>
+    <ul class="rows" id="rows"></ul>
+    <h2>Departments</h2>
+    <p class="links" id="links"></p>
+  </main>
+  <script>
+    var many = function (n, make) { return Array.from({ length: n }, function (_, i) { return make(i + 1); }).join(' '); };
+    var fill = function (id, html) { document.getElementById(id).innerHTML = html; };
+    fill('pictures', many(9, function () { return '<img alt="image" width="48" height="32" src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'48\' height=\'32\'%3E%3Crect width=\'48\' height=\'32\' fill=\'%23246\'/%3E%3C/svg%3E">'; }));
+    fill('rooms', many(16, function (i) { return '<li>Meeting room ' + (i + 10) + '</li>'; }));
+    fill('rows', many(13, function (i) { return '<li>Fee ' + (i + 10) + ': the rate for this year has been set by the council</li>'; }));
+    fill('links', many(16, function (i) { return '<a href="#d' + i + '" tabindex="' + i + '">Office ' + i + '</a>'; }));
+  </script>
+</body>
+</html>

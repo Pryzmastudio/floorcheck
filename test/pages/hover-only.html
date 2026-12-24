@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: content that only a mouse pointer brings up</title>
+<style>
+body { font: 16px/1.5 Arial, sans-serif; margin: 24px; color: #111; background: #fff }
+a { color: #003a8c; display: inline-block; min-height: 24px }
+nav ul { list-style: none; margin: 0; padding: 0 } nav > ul > li { display: inline-block; position: relative; padding: 8px 16px 8px 0 }
+nav li ul { display: none; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #333; padding: 8px; width: 220px; z-index: 2 }
+nav li:hover > ul { display: block }
+.space { height: 1100px }
+.card { position: relative; max-width: 300px; border: 1px solid #333; padding: 16px }
+.card .more { visibility: hidden } .card:hover .more { visibility: visible }
+</style>
+</head>
+<body>
+<!-- Must list three under hover-only-content: two submenus (the button of the second is left out of the Tab order), and the text on the card further down the page. -->
+<header><nav aria-label="Main"><ul>
+<li><a href="#services">Services</a><ul><li><a href="#water">Water and sewer</a></li><li><a href="#waste">Garbage and recycling</a></li></ul></li>
+<li><a href="#council">Council</a> <button type="button" tabindex="-1" aria-expanded="false" aria-label="Open the Council menu">+</button><ul><li><a href="#mayor">The mayor</a></li><li><a href="#budget">The budget</a></li></ul></li>
+<li><a href="#contact">Contact</a></li>
+</ul></nav></header>
+<main>
+<h1>City services</h1>
+<script>document.querySelector('nav li:nth-child(2)').addEventListener('keydown', (e) => { if (e.key === 'Escape') e.currentTarget.classList.remove('open'); });</script>
+<div class="space"><p>Text at the top of the page.</p></div>
+<div class="card"><h2>Swimming pool</h2><p class="more">Closed from 24 December to 2 January, open again on 3 January.</p></div>
+</main>
+</body>
+</html>

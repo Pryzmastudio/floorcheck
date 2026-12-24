@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  WORDS IN A DRAWING. The letters of an SVG are painted with `fill` and not with `color`, at the scale of the drawing,
+  and what they lie on is no background of theirs. So all of them are read off the screen.
+
+  Must be a violation: #jan, a pale grey on white, 2.8:1; #sum, a dark one that is let through at 40%, 2.6:1; #dim, a blue
+  that would do on the white of the page, on a column of a darker blue, 2:1.
+  Must be cleared: #feb and #two, which are dark on white and white on a blue column; #mar, black, whose `color` is the
+  pale grey; #one and #more, two lines so close that they touch; #big, 3.5:1, but drawn 33 px high.
+  To look at: #low, which has the colour of the column it lies on; #run, filled with a gradient; #line, large and of a pale
+  grey, whose dark stroke may well do.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: words in a drawing</title>
+  <style>
+    body { font: 16px/1.5 Arial, sans-serif; margin: 0; padding: 16px; color: #111; background: #fff; }
+    svg { display: block; margin: 0 0 16px; font-size: 14px; }
+    #jan { fill: #9a9a9a; }
+    #sum { fill: #111; fill-opacity: .4; }
+    #mar { color: #9a9a9a; }
+    #low { fill: #0b3d91; }
+    #two { fill: #fff; }
+    #run { fill: url(#shade); }
+    #dim { fill: #3d6cc0; }
+    #line { fill: #aaa; stroke: #333; stroke-width: .8px; font-size: 24px; font-weight: 700; }
+    #big { fill: #888; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Visitors of the library</h1>
+    <p>Everybody who comes in through the main door between nine and six is counted.</p>
+    <svg width="280" height="264" viewBox="0 0 280 264" role="group" aria-label="Visitors by month">
+      <linearGradient id="shade"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#bbb"/></linearGradient>
+      <rect x="10" y="20" width="70" height="100" fill="#0b3d91"/><rect x="100" y="20" width="70" height="100" fill="#0b3d91"/>
+      <text id="low" x="16" y="70">1 204 in all</text><text id="two" x="106" y="70">2 417</text><text id="dim" x="106" y="100">a month</text>
+      <text id="jan" x="10" y="140">January</text><text id="feb" x="100" y="140">February</text><text id="mar" x="190" y="140">March</text>
+      <text id="sum" x="10" y="170">3 621 together</text><text id="run" x="150" y="170">More every year</text>
+      <text id="one" x="10" y="200">Counted by the staff</text><text id="more" x="10" y="211">and not by a machine</text>
+      <text id="line" x="10" y="250">Closed in August</text>
+    </svg>
+    <svg width="270" height="60" viewBox="0 0 90 20" role="group" aria-label="This year"><text id="big" x="2" y="14">41 230</text></svg>
+  </main>
+</body>
+</html>

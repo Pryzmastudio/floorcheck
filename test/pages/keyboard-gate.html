@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  A QUESTION BEFORE THE PAGE, case "needs review".
+
+  The question about age lies over the whole page and keeps Tab among its two
+  buttons until one of them is pressed. It says nothing of being a dialog and is
+  not fixed, only laid over the page. A button that closes it is a way out, so this
+  is no trap that pressing Tab and Escape could prove.
+
+  Expected: focus-held-by-overlay as a flag, never keyboard-trap.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a question before the page</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    main { padding: 16px; }
+    a { color: #0b3d91; }
+    .gate { position: absolute; inset: 0; background: #10233f; color: #fff; padding: 16px; text-align: center; }
+    .gate button { font: inherit; min-height: 48px; padding: 10px 24px; margin: 8px; background: #fff; color: #10233f; border: 0; }
+    a:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .gate button:focus-visible { outline: 3px solid #ffb000; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <div class="gate" id="gate">
+    <h2>Are you 19 or older?</h2>
+    <button type="button" id="yes">Yes, let me in</button>
+    <button type="button" id="no">No</button>
+  </div>
+  <main id="page">
+    <h1>Brewery on Main Street</h1>
+    <p><a href="#beers">Our beers</a></p>
+    <p><a href="#visit">Visit us</a></p>
+    <p><a href="#shop">Shop</a></p>
+    <p><a href="#jobs">Jobs</a></p>
+  </main>
+  <script>
+    (function () {
+      var gate = document.getElementById('gate');
+      var yes = document.getElementById('yes');
+      var no = document.getElementById('no');
+      gate.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        e.preventDefault();
+        (document.activeElement === yes ? no : yes).focus();
+      });
+      yes.addEventListener('click', function () { gate.remove(); document.querySelector('main a').focus(); });
+      yes.focus();
+    })();
+  </script>
+</body>
+</html>

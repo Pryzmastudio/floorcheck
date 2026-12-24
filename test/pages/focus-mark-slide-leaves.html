@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  FOCUS MARKS (2.4.7), case "must not be a violation".
+
+  Both links have the ring the browser draws. As soon as the focus goes from one of
+  them its slide leaves the window, the way a slideshow moves on. Nobody has a
+  picture of the link without its ring: what differs between the two pictures that
+  there are is the slide, and no mark.
+
+  In a low window each slide has the window to itself, and neither mark is measured.
+  In a high one the second link is asked again: the focus scrolls its slide back into
+  sight, and there its ring can be seen with the focus and without.
+
+  Expected: no focus-indicator-missing.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a slide that leaves with its link</title>
+  <style>
+    body { font: 18px/1.5 Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+    .show { position: relative; height: 220px; overflow: hidden; background: #123c4a; margin: 0 0 16px; }
+    .slide { position: absolute; inset: 0; padding: 24px; color: #fff; background: #123c4a; }
+    .slide.off { transform: translateX(100%); }
+    .slide h2 { margin: 0 0 12px; }
+    .slide a { display: inline-block; padding: 10px 24px; background: #fff; color: #123c4a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>The pool</h1>
+    <div class="show"><div class="slide"><h2>Lessons for every age</h2><a id="lessons" href="#lessons-page">See the lessons</a></div></div>
+    <div class="show"><div class="slide"><h2>Open late on Fridays</h2><a id="hours" href="#hours-page">See the hours</a></div></div>
+    <p>The pool has a warm basin for small children and a sports basin with eight lanes. Lockers take a coin that you get back, and there is a cafe on the first floor.</p>
+    <p>Groups book by telephone. We answer from Monday to Friday between eight and four, and on Saturday until noon.</p>
+  </main>
+  <script>
+    document.querySelectorAll('.slide').forEach(function (slide) {
+      slide.querySelector('a').addEventListener('blur', function () { slide.classList.add('off'); }, { once: true });
+    });
+  </script>
+</body>
+</html>

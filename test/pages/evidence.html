@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  THE EVIDENCE A FINDING CARRIES, not about any one rule.
+
+  Every own finding here must name an element that its selector finds again, and that element alone, must show the code
+  as the page has it, and may name it once:
+  - class names with : [ ] / . as utility frameworks write them;
+  - two alike blocks deeper than five steps, so that a short path finds the wrong one;
+  - a skip link parked far to the left, which does not make the page scroll;
+  - one link whose address changes at every load, reported at several widths: one element, not three;
+  - a form with fields called "id" and "children", which stand in for the properties of the form in every script.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: the evidence a finding carries</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #111; background: #fff; }
+    .skip { position: absolute; left: -10000px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+    main { padding: 16px; }
+    a { color: #00408a; }
+    .wide { width: 640px; background: #eee; }
+    .sm\:row { margin: 700px 0 0; }
+    .z-\[60\] { position: fixed; left: 0; right: 0; bottom: 0; height: 180px; background: #fff; border-top: 2px solid #111; z-index: 60; }
+    .bare:focus, .bare:focus-visible { outline: none; }
+    .far { margin: 900px 0; }
+    input, button { font: inherit; min-height: 32px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <h1>The evidence a finding carries</h1>
+    <p class="wide">A line of text that is wider than a phone and makes the page scroll sideways at 320.</p>
+    <section><div class="sm:row"><div><div><ul><li><a class="hover:text-ink/80 w-1/2" href="/one">First long link</a></li></ul></div></div></div></section>
+    <section><div class="sm:row"><div><div><ul><li><a class="hover:text-ink/80 w-1/2" href="/two">Second long link</a></li></ul></div></div></div></section>
+    <p class="far"><a class="bare" id="" href="/three">A link without a ring</a></p>
+    <div>
+      <form action="#">
+        <p><label>Permit <input name="id"></label></p>
+        <p><label>Children <input name="children"></label></p>
+        <p><button class="bare" type="button">Check the form</button></p>
+      </form>
+      <form action="#">
+        <p><label>Plate <input name="plate"></label></p>
+        <p><button class="bare" type="button">Check the plate</button></p>
+      </form>
+    </div>
+  </main>
+  <div class="fixed inset-x-3 z-[60]" role="region" aria-label="Notice"><p>A notice that stays.</p></div>
+  <script>document.querySelector('.bare').href = `/three?_gl=${Math.random().toString(36).slice(2)}`;</script>
+</body>
+</html>

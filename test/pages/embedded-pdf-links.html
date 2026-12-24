@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  A PDF WITH MORE LINKS THAN THE WALK WAITS FOR.
+
+  Thirty presses of Tab in a row leave focus in the same PDF, because there are
+  forty-five links in it. That may be a long run of links or a trap, and from
+  outside nobody can tell. Never a verdict, whichever way focus came out in the end.
+
+  Expected: focus-stuck-in-embedded-content and embedded-pdf as flags, no
+  violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: PDF with many links</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    object { display: block; border: 1px solid #555; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Council minutes</h1>
+    <p><a href="#older">Older minutes</a></p>
+    <object data="minutes.pdf" type="application/pdf" width="280" height="320" aria-label="Minutes of the last meeting"><p>Your browser cannot show PDF files.</p></object>
+    <p id="older">Older minutes are kept at the library, where they can be read without an appointment. They list who was present, what was decided, and how each member voted. A copy of a page costs ten cents, and the staff will help to find the right volume. Minutes from before the war were lost in the fire of the old city hall.</p>
+    <p><a href="#top">Back to the top</a></p>
+  </main>
+</body>
+</html>

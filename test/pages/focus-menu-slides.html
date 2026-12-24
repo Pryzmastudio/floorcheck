@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  MENUS THAT A SCRIPT SLIDES OPEN AND SHUT, STEP BY STEP.
+
+  A transition of the style can be sent to its end. What a script moves a little with every
+  frame cannot, and there is no telling when it will be over. A picture taken in the middle
+  shows a menu half open, and what is missing in the other one passes for the mark. Some of
+  these menus wait a moment first, before they open or before they close.
+
+  - Homes shuts as soon as the focus leaves, Shops a fifth of a second later, and Council opens only
+    a third of a second after the focus has come to the link above it. Two links each
+    that show nothing when they have focus: focus-indicator-missing for all six;
+  - News stays open until another menu opens. Its two links show nothing either:
+    focus-indicator-missing for both;
+  - Parks and Rinks: the row turns dark, and a white ring. Nothing;
+  - Boats is built of boxes and is no list. Its two links show nothing: focus-indicator-missing
+    for both.
+
+  Expected: focus-indicator-missing for the ten links.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: menus that slide</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #10233f; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .item { position: relative; height: 112px; }
+    .item > a { display: inline-block; width: 72px; padding: 4px; border: 1px solid #555; }
+    .item > a:focus { outline: 3px solid #10233f; }
+    .panel { display: none; position: absolute; top: 0; left: 104px; width: 150px; background: #245681; overflow: hidden; }
+    .panel h2 { font-size: 16px; margin: 0; padding: 4px 12px; color: #fff; }
+    .panel a { display: block; min-height: 24px; padding: 4px 12px; color: #fff; }
+    .panel a:focus { outline: none; }
+    #parks li:focus-within { background: #0b2540; }
+    #rinks a:focus { outline: 2px solid #fff; outline-offset: -2px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <ul class="bar">
+      <li class="item"><a href="#h">Homes</a><ul class="panel" id="homes"><li><h2>At home</h2></li><li><a href="#waste">Waste</a></li><li><a href="#water">Water</a></li></ul></li>
+      <li class="item" data-shuts="200"><a href="#s">Shops</a><ul class="panel" id="shops"><li><h2>In town</h2></li><li><a href="#signs">Signs</a></li><li><a href="#stalls">Stalls</a></li></ul></li>
+      <li class="item" data-opens="333"><a href="#c">Council</a><ul class="panel" id="council"><li><h2>Meetings</h2></li><li><a href="#agendas">Agendas</a></li><li><a href="#minutes">Minutes</a></li></ul></li>
+      <li class="item" data-stays><a href="#n">News</a><ul class="panel" id="news"><li><h2>This week</h2></li><li><a href="#letters">Letters</a></li><li><a href="#jobs">Jobs</a></li></ul></li>
+      <li class="item"><a href="#p">Parks</a><ul class="panel" id="parks"><li><h2>Outside</h2></li><li><a href="#beach">Beach</a></li><li><a href="#dogs">Dogs</a></li></ul></li>
+      <li class="item" data-shuts="200"><a href="#r">Rinks</a><ul class="panel" id="rinks"><li><h2>On ice</h2></li><li><a href="#ice">Ice times</a></li><li><a href="#skates">Skates</a></li></ul></li>
+    </ul>
+    <div class="item"><a href="#b">Boats</a><div class="panel" id="boats"><h2>On the lake</h2><div><a href="#canoes">Canoes</a></div><div><a href="#ferry">Ferry</a></div></div></div>
+  </nav>
+  <main>
+    <h1>Town of Northfield</h1>
+    <p>The office is open on weekdays.</p>
+  </main>
+  <script>
+    function slide(panel, open) {
+      cancelAnimationFrame(panel.step);
+      var from = performance.now();
+      var start = panel.style.display === 'block' ? panel.offsetHeight : 0;
+      panel.style.display = 'block';
+      panel.style.height = 'auto';
+      var end = open ? panel.scrollHeight : 0;
+      panel.style.height = start + 'px';
+      (function step() {
+        var part = Math.min(1, (performance.now() - from) / 400);
+        panel.style.height = start + (end - start) * part + 'px';
+        if (part < 1) panel.step = requestAnimationFrame(step);
+        else if (open) panel.style.height = 'auto';
+        else panel.style.display = 'none';
+      })();
+    }
+    var items = Array.from(document.querySelectorAll('.item'));
+    items.forEach(function (item) {
+      var panel = item.querySelector('.panel');
+      var isOpen = false;
+      var soon = null;
+      item.shut = function () { if (isOpen) { isOpen = false; slide(panel, false); } };
+      function show() { if (!isOpen) { isOpen = true; slide(panel, true); } }
+      item.addEventListener('focusin', function () {
+        clearTimeout(soon);
+        items.forEach(function (other) { if (other !== item && 'stays' in other.dataset) other.shut(); });
+        if (item.dataset.opens) soon = setTimeout(show, +item.dataset.opens); else show();
+      });
+      item.addEventListener('focusout', function (event) {
+        if ('stays' in item.dataset || item.contains(event.relatedTarget)) return;
+        clearTimeout(soon);
+        soon = setTimeout(item.shut, +(item.dataset.shuts || 0));
+      });
+    });
+  </script>
+</body>
+</html>

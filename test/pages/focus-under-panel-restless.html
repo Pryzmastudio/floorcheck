@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+  FOCUS UNDER A PANEL, where something does not come to rest.
+
+  A panel about cookies lies over the lower part of the window. In one of the cards under
+  it a script moves a stripe without a pause, so no two pictures of the card are the same,
+  and whether the panel alone hides it cannot be measured. The cards around it are still.
+
+  Expected: focus-obscured (2.4.11) for the still cards that take focus under the panel.
+  Nothing is said about the restless one but that it was not settled: the report counts it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: something moves under a panel</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px 16px 340px; }
+    .card { display: block; position: relative; overflow: hidden; height: 60px; margin: 0 0 14px; padding: 10px 14px; box-sizing: border-box; color: #0b3d91; border: 1px solid #555; }
+    .card:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .card i { position: absolute; bottom: 0; left: 0; width: 60px; height: 12px; background: #0b3d91; }
+    .cookies { position: fixed; left: 0; right: 0; top: 200px; bottom: 0; padding: 18px; background: #fff; border-top: 1px solid #555; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Harbour of the town</h1>
+    <a class="card" href="#moorings">Moorings and fees</a>
+    <a class="card" href="#tides">Tide tables for the week</a>
+    <a class="card" href="#ferry">Where the ferry is now <i></i></a>
+    <a class="card" href="#lost">Lost property</a>
+  </main>
+  <div class="cookies"><p>This site counts its visitors with a cookie.</p></div>
+  <script>
+    // It is in the same place again only after six seconds, however slow the computer is.
+    let at = 0;
+    const ferry = document.querySelector('.card i');
+    setInterval(() => { at = (at + 37) % 211; ferry.style.left = `${at}px`; }, 30);
+  </script>
+</body>
+</html>

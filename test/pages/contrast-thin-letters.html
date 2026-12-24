@@ -1,0 +1,42 @@
+<!doctype html>
+<!--
+  LETTERS THAT COME OUT PALER THAN THEIR COLOUR. On the screen a stroke thinner than
+  a pixel is a mix of its colour and the ground, and so is a stroke under a
+  see-through layer. Only the second one is harder to read than its colours say.
+
+  - .tiny     letters of 6 pixels, dark on nearly white: cleared;
+  - .veiled   the same under a layer that lets three fifths through;
+  - .ordinary letters of 16 pixels under that layer: the words are as pale as these.
+  - #hint     tiny grey words in an empty field, half see-through by their own style:
+              3.2:1, and that is no veil;
+  - svg text  the same tiny words in a drawing that is shown at half its size: cleared.
+
+  Expected: .tiny and the drawing cleared, .veiled and .ordinary for review, a
+  violation for #hint.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: thin letters and veiled ones</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    main p { position: relative; max-width: 280px; margin: 0 0 16px; padding: 12px; box-sizing: border-box; color: #222; background: linear-gradient(90deg, #fff, #fbfbfb); }
+    main .tiny, main .veiled { font-size: 6px; }
+    p i { position: absolute; inset: 0; background: rgba(255, 255, 255, .4); pointer-events: none; }
+    #hint { font: 6px/1.5 Arial, Helvetica, sans-serif; width: 200px; padding: 10px; border: 1px solid #555; color: #111; background: linear-gradient(90deg, #fff, #fbfbfb); }
+    #hint::placeholder { color: #222; opacity: .5; }
+    svg { display: block; background: linear-gradient(90deg, #fff, #fbfbfb); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Opening hours</h1>
+    <p class="tiny">Doors open at half past six and close at ten.</p>
+    <p class="veiled">Doors open at half past six and close at ten.<i aria-hidden="true"></i></p>
+    <p class="ordinary">Doors open at half past six.<i aria-hidden="true"></i></p>
+    <p><label for="hint">Your name</label><br><input id="hint" type="text" placeholder="First name and last name"></p>
+    <svg width="280" height="40" viewBox="0 0 560 80" role="img" aria-label="Doors open at half past six and close at ten."><text x="10" y="40" font-size="12" fill="#222">Doors open at half past six and close at ten.</text></svg>
+  </main>
+</body>
+</html>

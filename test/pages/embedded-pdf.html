@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  A PDF SHOWN INSIDE THE PAGE.
+
+  The browser puts a viewer of its own around it. The buttons of the viewer are no
+  part of the site: neither what axe-core finds in them nor the many presses of Tab
+  they take may be held against it. What the PDF itself is like nobody here has
+  looked at, and that has to be said.
+
+  Expected: embedded-pdf as a flag for each. No keyboard-trap, nothing about the
+  viewer.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: PDFs shown inside the page</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    iframe, object { display: block; border: 1px solid #555; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Council agenda</h1>
+    <p>The agenda is published on the Thursday before the meeting. It can be read below, printed from there, or picked up at the counter on the ground floor of city hall during opening hours. Large print is sent by mail on request.</p>
+    <p><a href="#minutes">Minutes of the last meeting</a></p>
+    <iframe src="agenda.pdf" title="Agenda" width="280" height="320"></iframe>
+    <p id="minutes">Minutes are published within two weeks. They list who was present, what was decided, and how each member voted. Older minutes are kept at the library, where they can be read without an appointment.</p>
+    <object data="agenda.pdf" type="application/pdf" width="280" height="320" aria-label="Agenda with maps"><p>Your browser cannot show PDF files.</p></object>
+    <p><a href="#top">Back to the top</a></p>
+  </main>
+</body>
+</html>

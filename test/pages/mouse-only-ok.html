@@ -1,0 +1,12 @@
+<!doctype html>
+<!--
+  MOUSE ONLY, case "must stay silent".
+  1. A card whose picture and title may be clicked too: both go where the link in the card goes.
+  2. A real button.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>floorcheck fixture: a mouse may click it too</title>
+<style>body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 16px; } .card { max-width: 320px; border: 1px solid #767676; padding: 12px; } .picture { height: 80px; background: #e8eefc; cursor: pointer; } h2 { cursor: pointer; } a { color: #0645ad; } button { font: inherit; padding: 10px 16px; }</style></head>
+<body><main><h1>Town services</h1>
+<div class="card"><div class="picture" onclick="location.href='rooms.html'"></div><h2 onclick="location.href='rooms.html'">Meeting rooms</h2><p>Five rooms for up to 40 people.</p><p><a href="rooms.html">Read about the meeting rooms</a></p></div>
+<p><button type="button" onclick="this.textContent = 'Asked'">Ask for a call</button></p>
+</main></body></html>

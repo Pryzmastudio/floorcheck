@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  CONTRAST OF TEXT THAT SHARES ITS PLACE with other text, or lies under something see-through.
+  What lies behind all of it is a gradient, so the rules leave it undecided and it is measured in the picture.
+
+  - a green note lies on the first link, and the mouse goes through it. White on that green is 3.54:1. That is the
+    note's own violation, and says nothing about the link, of which nothing is to be seen: a question;
+  - a dark note lies on the second link. White on that passes, and the link is a question all the same;
+  - cards with a link stretched over the whole of each: the grey words under it are 3.18:1, a violation, and the dark
+    ones pass;
+  - far down the page two lines, white on grey, 4.1:1, a violation for both. The second lies under a strip at the
+    bottom of the window that darkens what is under it: through the strip it would be 4.9:1.
+
+  Expected: color-contrast a violation for #green, .date (twice), #open-line and #darkened, cleared for .place (twice),
+  a question for #first and #second.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: two texts in one place</title>
+  <style>
+    body { margin: 0; font: 20px/28px Arial, sans-serif; color: #111; background: #fff; }
+    main { display: block; height: 420vh; position: relative; padding: 0 16px; }
+    .hero { position: relative; background: linear-gradient(#112233, #223344); margin: 0 0 16px; height: 28px; padding: 8px 16px; }
+    .hero a { color: #fff; }
+    .note { position: absolute; left: 16px; top: 8px; width: 270px; color: #fff; pointer-events: none; }
+    #green { background: #4b9a14; }
+    #dark { background: #0b3d0b; }
+    .card { position: relative; background: linear-gradient(#ffffff, #fbfbfb); border: 1px solid #555; margin: 0 0 16px; padding: 8px 16px; }
+    .card h2 { font-size: 22px; margin: 0; }
+    .card a::after { content: ""; position: absolute; inset: 0; }
+    .card p { margin: 0; }
+    .date { color: #8f8f8f; }
+    .grey { position: absolute; left: 0; right: 0; top: 280vh; height: 110vh; background: linear-gradient(#7d7d7d, #7b7b7b); color: #fff; }
+    .grey p { position: absolute; left: 16px; margin: 0; }
+    #open-line { top: 20vh; }
+    #darkened { top: 85vh; }
+    .strip { position: fixed; left: 0; right: 0; bottom: 0; height: 32vh; background: rgba(0, 0, 0, .1); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Garden shop</h1>
+    <div class="hero"><a href="#news" id="first">Write to the shop</a><span class="note" id="green">Open until eight today</span></div>
+    <div class="hero"><a href="#talks" id="second">See what is in bloom</a><span class="note" id="dark">Closed on Monday</span></div>
+    <article class="card" id="news"><h2><a href="#place">Seeds for the spring</a></h2><p class="date">4 March</p><p class="place">In the glass house</p></article>
+    <article class="card" id="talks"><h2><a href="#green">A talk on roses</a></h2><p class="date">11 March</p><p class="place">In the big hall</p></article>
+    <div class="grey" id="place"><p id="open-line">Ten steps from the station</p><p id="darkened">Park behind the house</p></div>
+  </main>
+  <div class="strip"></div>
+</body>
+</html>

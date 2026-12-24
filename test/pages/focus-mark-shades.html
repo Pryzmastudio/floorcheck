@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  SHADES. Nobody sees a dark button turn darker by a shade, and what was dark before the
+  focus came is no part of its mark.
+
+  - #a, #b, #c: a pale dashed ring, 2.1:1 on the yellow page. Beside them stands a dark
+    round icon that turns by ten steps of 255 while the focus is among them;
+  - #d and #e: a soft glow around a link in a dark bar with a pale page above and below.
+    It reaches 2.5:1 at its best, and only the bar was dark enough before;
+  - #f: a dark button that turns by ten steps and does nothing else.
+
+  Expected: focus-mark-faint for #a, #b and #c. A question about the mark of #d, #e and #f.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: shades that are no mark</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #222; background: #ffe073; }
+    main, header { padding: 16px; }
+    .alerts { display: flex; gap: 14px; align-items: center; margin: 0 0 24px; }
+    .alerts button { width: 44px; height: 44px; border: 0; padding: 0; background: none; color: #222; font: inherit; }
+    .alerts button:focus-visible { outline: 2px dashed #19a9d7; }
+    .icon { width: 30px; height: 30px; border-radius: 50%; background: #0a4a7b; }
+    .alerts:focus-within .icon { background: #14547f; }
+    nav { background: #222; }
+    nav a { display: inline-block; padding: 13px 18px; color: #fff; text-decoration: none; }
+    nav a:focus { outline: none; box-shadow: 0 0 5px 0 #2cc4ff; }
+    #f { font: inherit; border: 0; padding: 14px 22px; background: #0a4a7b; color: #fff; }
+    #f:focus { outline: none; background: #14547f; }
+  </style>
+</head>
+<body>
+  <header><p>Alerts of the city</p></header>
+  <nav aria-label="Main"><a id="d" href="#books">Roads</a><a id="e" href="#hours">Weather</a></nav>
+  <main>
+    <h1>Three alerts for today</h1>
+    <p>The ring road is closed between the station and the river until Thursday. Buses go through the old town and stop in front of the library. Snow is expected in the night, and the ploughs start at four in the morning. Please leave the car in the yard and not at the side of the street, so that they can get through.</p>
+    <div class="alerts"><span class="icon"></span><button id="a" type="button" aria-label="Show alert 1">1</button><button id="b" type="button" aria-label="Show alert 2">2</button><button id="c" type="button" aria-label="Show alert 3">3</button></div>
+    <button id="f" type="button">Send me the alerts</button>
+  </main>
+</body>
+</html>

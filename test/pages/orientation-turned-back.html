@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  ORIENTATION, case "must stay silent".
+
+  Scrolling sideways with nothing but CSS, on wide windows only: the box around the
+  page is turned by a quarter, and every panel in it is turned back. The words stand
+  upright however the device is held, so nothing is locked.
+
+  Expected: nothing from the orientation check.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a page that scrolls sideways</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 16px/1.4 Arial, Helvetica, sans-serif; margin: 0; background: #fff; color: #111; }
+    .panel { padding: 16px; }
+    a { color: #10233f; }
+    @media (min-width: 700px) and (max-height: 600px) {
+      body { overflow: hidden; }
+      .row { width: 100vh; height: 100vw; overflow: hidden auto; transform: rotate(-90deg) translateY(-100vh); transform-origin: right top; }
+      .panel { width: 100vh; height: 100vh; transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+  <main class="row">
+    <section class="panel"><h1>Work of ten years</h1><p>We build schools and small theatres, and we stay until the lights are on. Ask for the list of places you can visit near you.</p><p><a href="#theatre">The theatre in Elm</a></p></section>
+    <section class="panel" id="theatre"><h2>The theatre in Elm</h2><p>Two hundred seats and no step from the street to the stage. The old mill next door holds the workshops and the dressing rooms.</p></section>
+    <section class="panel"><h2>The school at the river</h2><p>Twelve rooms under one roof and no corridors: the children asked for a street with doors, and that is what they got.</p></section>
+  </main>
+</body>
+</html>

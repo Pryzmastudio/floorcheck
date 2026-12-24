@@ -1,0 +1,14 @@
+<!doctype html>
+<!--
+  MOUSE ONLY, case "must fire" (flag, 2.1.1), with the proof from the click handlers.
+  1. A div that opens a menu: its own click handler, no way in from the keyboard.
+  2. A picture that goes to an address no link on the page goes to.
+  3. A heading with a pointer cursor and no handler: stays, and says that no handler was found.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>floorcheck fixture: mouse only</title>
+<style>body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 16px; } .want { display: inline-block; padding: 12px 20px; background: #0b3d91; color: #fff; cursor: pointer; } .tile { width: 160px; height: 80px; background: #e8eefc; border: 1px solid #0b3d91; cursor: pointer; padding: 8px; } h2 { cursor: pointer; } a { color: #0645ad; }</style></head>
+<body><main><h1>Town services</h1>
+<div class="want" id="want">I want to</div><p id="menu" hidden>Pay a bill, report a problem, book a room</p>
+<div class="tile" onclick="location.href='rooms.html'">Book a room</div>
+<h2>Useful pages</h2><p><a href="bills.html">Pay a bill</a></p>
+</main><script>document.getElementById('want').addEventListener('click', () => { document.getElementById('menu').hidden = !document.getElementById('menu').hidden; });</script></body></html>

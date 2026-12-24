@@ -1,0 +1,105 @@
+<!doctype html>
+<!--
+  TEXT SPACING, case "report" and case "must stay silent" on one page.
+
+  Reported: a row of fixed-height tiles with overflow hidden. Their labels fit
+  on one line as designed; with the spacing of 1.4.12 applied they wrap to a
+  second line, which the tile hides. And a one-line label of fixed width that
+  loses its last word.
+
+  Needs review, not a violation: two one-line summaries that end in an ellipsis.
+  They fit before and are truncated after, which is a failure only if the rest of
+  the text cannot be reached another way.
+
+  Needs review as well: a list that opens with "Show more" and a strip of topics with
+  arrows. Both cut off a part of their text as they are, and a line or a topic more
+  with the spacing.
+
+  Reported all the same: a tile with an icon whose text lies far to the left, out of
+  the tile. That is no reason why its label should lose its second line.
+
+  Needs review, not a violation: a slide whose height a script writes into the
+  style attribute once, from the height of its content, the way a carousel
+  with adaptive height does. It cuts the text now, and would stop cutting it
+  the next time the script ran. The same for a one-line ticker: its item got
+  its width from a script, the label beside it grows with the spacing, and the
+  strip that holds the item, now narrower than the item, cuts it.
+
+  Not reported:
+  - a tile of the same size whose height is a minimum, so it grows;
+  - a teaser that is already clamped before any spacing is applied;
+  - a visually hidden label, which is clipped by design;
+  - a panel that scrolls, where nothing is lost, also inside a box that cuts;
+  - a collapsed panel, whose text was never visible.
+
+  Expected: text-spacing-clipped (1.4.12) for .tile.fixed, .tile.icon and .tag,
+  text-spacing-truncated as a flag for both .summary, #rules and #topics,
+  text-spacing-clipped-unconfirmed as a flag for #slide and #ticker,
+  nothing else.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: text spacing</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.2; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 12px; }
+    .tile { box-sizing: border-box; width: 190px; padding: 8px; border: 1px solid #555; }
+    .tile.fixed { height: 36px; overflow: hidden; }
+    .tile.grows { min-height: 36px; overflow: hidden; }
+    .tag { display: block; width: 200px; white-space: nowrap; overflow: hidden; border: 1px solid #555; margin-top: 16px; }
+    .summary { display: block; width: 290px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 16px; }
+    .teaser { width: 190px; height: 38px; overflow: hidden; margin-top: 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .scrolls { width: 190px; height: 40px; overflow: auto; margin-top: 16px; border: 1px solid #555; }
+    .frame { width: 192px; height: 42px; overflow: hidden; margin-top: 16px; }
+    .frame .scrolls { margin: 0; }
+    .collapsed { height: 0; overflow: hidden; }
+    #slide { width: 190px; overflow: hidden; margin-top: 16px; border: 1px solid #555; }
+    #slide p { margin: 0; padding: 8px; }
+    .news { display: flex; gap: 12px; width: 280px; margin-top: 16px; }
+    .news strong { white-space: nowrap; }
+    #ticker { flex: 1; min-width: 0; overflow: hidden; }
+    #item { white-space: nowrap; }
+    .away { float: right; width: 20px; height: 18px; background: #0b3d91; text-indent: -9999px; }
+    button { font: inherit; padding: 6px 12px; }
+    #rules { width: 280px; height: 95px; overflow: hidden; margin-top: 16px; }
+    #rules p { margin: 0 0 8px; }
+    #topics { display: flex; gap: 8px; width: 270px; overflow: hidden; margin-top: 16px; }
+    #topics a { flex: none; padding: 4px 8px; border: 1px solid #555; color: #0b3d91; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Text spacing</h1>
+    <div class="tiles">
+      <div class="tile fixed">Garbage and recycling</div>
+      <div class="tile fixed">Parking and by-laws</div>
+      <div class="tile grows">Garbage and recycling</div>
+      <div class="tile fixed icon"><a class="away" href="#print">Print</a>Permits and licences</div>
+    </div>
+    <span class="tag">Open today until 4:30 pm</span>
+    <span class="summary">Road work on Main Street this week</span>
+    <span class="summary">Story hour is on Saturday at ten</span>
+
+    <div id="rules"><p>Shower before you go in.</p><p>Children come with an adult.</p><p>Walk, do not run.</p><p>Ask the guard before you dive.</p><p>Towels are for rent.</p></div>
+    <button type="button" aria-expanded="false" aria-controls="rules">Show more</button>
+    <div id="topics"><a href="#council">Council</a><a href="#roads">Roads</a><a href="#water">Water</a><a href="#parks">Parks</a><a href="#library">Library</a></div>
+    <button type="button" aria-label="More topics">&#8250;</button>
+
+    <p class="teaser">Council meets on the second and fourth Monday of every month in the council chambers at city hall, and the public is welcome.</p>
+    <p><span class="sr-only">Opens in a new window</span>Visible text next to a hidden label.</p>
+    <div class="scrolls" tabindex="0" role="region" aria-label="Road closures">Road closures this week: Main Street, King Street, Queen Street.</div>
+    <div class="frame"><div class="scrolls" tabindex="0" role="region" aria-label="Detours">Detour this week: Harbour Street, both ways.</div></div>
+    <div class="collapsed"><p>Hidden until the panel is opened.</p></div>
+    <div id="slide"><p>Winter parking rules start on the first of December and stay in place until the end of March.</p></div>
+    <div class="news"><strong>Latest news</strong><div id="ticker"><div id="item">Budget talks on Monday</div></div></div>
+  </main>
+  <script>
+    var slide = document.getElementById('slide');
+    slide.style.height = slide.firstElementChild.offsetHeight + 'px';
+    document.getElementById('item').style.width = document.getElementById('ticker').clientWidth + 'px';
+  </script>
+</body>
+</html>

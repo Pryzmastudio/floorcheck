@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  HOVER (2.1.1), case "must fire": menus that take their time to close.
+
+  The pointer opens three panels, and each stays for 0.8 seconds after it has left, so
+  that a hand that shakes does not lose it. The keyboard opens none of them. A check
+  that asks for the keyboard while the panel is still there takes it for open.
+
+  Expected: hover-only-content on all three.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: menus only the pointer opens, slow to close</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; background: #fff; color: #111; }
+    header { position: relative; padding: 16px; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 8px 32px; list-style: none; margin: 0; padding: 0; }
+    a { display: inline-block; min-height: 24px; color: #003a8c; }
+    .panel { display: none; position: absolute; left: 0; right: 0; top: 100%; padding: 16px; background: #24527a; z-index: 5; }
+    .panel a { color: #fff; }
+    .panel.open { display: block; }
+    main { padding: 160px 16px 16px; max-width: 60ch; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <ul>
+        <li class="item"><a href="#living">Living here</a><div class="panel"><ul><li><a href="#waste">Garbage</a></li><li><a href="#parking">Parking</a></li><li><a href="#water">Water</a></li></ul></div></li>
+        <li class="item"><a href="#hall">Town hall</a><div class="panel"><ul><li><a href="#council">Council</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#budget">Budget</a></li></ul></div></li>
+        <li class="item"><a href="#business">Business</a><div class="panel"><ul><li><a href="#permits">Permits</a></li><li><a href="#tenders">Tenders</a></li><li><a href="#rooms">Rooms to rent</a></li></ul></div></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Town of Riverton</h1>
+    <p>Riverton lies on both banks of the river, thirty minutes from the coast. The town hall is open from eight to four, and most things can be done without coming in person.</p>
+  </main>
+  <script>
+    document.querySelectorAll('.item').forEach(function (item) {
+      var panel = item.querySelector('.panel'), timer;
+      function show() {
+        clearTimeout(timer);
+        document.querySelectorAll('.panel.open').forEach(function (p) { if (p !== panel) p.classList.remove('open'); });
+        panel.classList.add('open');
+      }
+      function hide() { clearTimeout(timer); timer = setTimeout(function () { panel.classList.remove('open'); }, 800); }
+      item.addEventListener('mouseenter', show);
+      item.addEventListener('mouseleave', hide);
+    });
+  </script>
+</body>
+</html>

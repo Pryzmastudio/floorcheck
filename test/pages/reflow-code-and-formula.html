@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>floorcheck fixture: code and a formula wider than the window</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; color: #111; background: #fff; }
+  main { padding: 16px; }
+  pre { margin: 16px 0; }
+</style>
+</head>
+<body>
+<!--
+The page scrolls sideways at 320 px because of a line of code and a formula. Where
+a line of code breaks can matter, and a formula has a layout of its own, so WCAG
+1.4.10 may let them be wider. A person decides. Expected at 320 px:
+reflow-horizontal-overflow, for review, on #command and #sum, each named once
+though it is made of many parts, and no violation.
+-->
+<main>
+<h1>Asking for a berth</h1>
+<p>The harbour office answers questions about berths, fees and the opening hours of the slipway. It is open from Monday to Friday, and on Saturday morning in summer.</p>
+<pre id="command"><code><span>curl</span> <span>--silent</span> <span>--fail</span> <span>--retry</span> <span>3</span> <span>--header</span> <span>"Accept: application/json"</span> <span>https://harbour.example/berths</span></code></pre>
+<p>The harbour office answers questions about berths, fees and the opening hours of the slipway. It is open from Monday to Friday, and on Saturday morning in summer.</p>
+<math id="sum" display="block"><mi>f</mi><mo>=</mo><mi>length</mi><mo>+</mo><mi>width</mi><mo>+</mo><mi>season</mi><mo>+</mo><mi>nights</mi><mo>+</mo><mi>electricity</mi><mo>+</mo><mi>water</mi><mo>+</mo><mi>waste</mi></math>
+<p>The harbour office answers questions about berths, fees and the opening hours of the slipway. It is open from Monday to Friday, and on Saturday morning in summer.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  TEXT AXE-CORE PASSES OVER, case "must stay silent".
+
+  - #a  the hint is dark enough;
+  - #b  a field that cannot be used;
+  - #c, #g  a hint that is hidden until the label moves away;
+  - #d  the line runs out of its box, over a page on which it can be read as well;
+  - #e  the line is longer than its box, and the box cuts it off: a fault, but not
+        one of contrast (text-cut-off names it in a narrow window);
+  - #f  the line leaves its box and stays within the dark band around it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: text that can be read, whatever axe-core looks at</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 24px; background: #fff; color: #111; }
+    input { font: inherit; width: 260px; padding: 10px; border: 1px solid #555; color: #111; }
+    ::placeholder { color: #595959; opacity: 1; }
+    #b::placeholder { color: #b5b5b5; }
+    #c::placeholder { color: transparent; }
+    #g::placeholder { opacity: 0; }
+    .box { width: 150px; height: 48px; box-sizing: border-box; padding: 10px; white-space: nowrap; margin: 0 0 16px; }
+    .pale { background: #dbe9f4; }
+    .blue { background: #015590; color: #fff; }
+    .cut { overflow: hidden; }
+    .band { background: #0b1f26; padding: 10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Recreation guide</h1>
+    <p>Programs for the winter start on the second Monday in January, and places are given in the order of registration.</p>
+    <p><label for="a">Find a program</label><br><input id="a" type="text" placeholder="Swimming, skating"></p>
+    <p><label for="b">Card number</label><br><input id="b" type="text" placeholder="Not needed" disabled></p>
+    <p><label for="c">Street</label><br><input id="c" type="text" placeholder="Street and number"></p>
+    <p><label for="g">Town</label><br><input id="g" type="text" placeholder="Town or village"></p>
+    <div class="box pale"><span id="d">Programs for everyone</span></div>
+    <div class="box blue cut"><span id="e">Programs for everyone</span></div>
+    <div class="band"><div class="box blue"><span id="f">Programs for everyone</span></div></div>
+  </main>
+</body>
+</html>

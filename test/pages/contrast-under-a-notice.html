@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  CONTRAST OF TEXT THAT LIES UNDER A NOTICE when it is looked at.
+
+  Two blocks far down the page, each with two lines that are looked at in one go. The
+  second line of each then lies under the notice at the bottom of the window, and the
+  button and the words of the notice stand right on top of it.
+
+  - in the dark block both lines are plain to read. White on the green of the button
+    is 3.54:1, and that says nothing about them;
+  - in the orange block both lines are white on orange, 2.67:1. White on the dark
+    ground of the notice would pass, and says nothing about them either.
+
+  Expected: color-contrast cleared for #a and #b, a violation for #c and #d.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: lines under a notice</title>
+  <style>
+    body { margin: 0; font: 20px/24px Arial, sans-serif; color: #111; background: #fff; }
+    main { display: block; height: 900vh; position: relative; }
+    h1 { margin: 0; padding: 16px 24px; }
+    .block { position: absolute; left: 0; right: 0; height: 110vh; }
+    .dark { top: 280vh; background: linear-gradient(#0b1220, #1c2a3c); }
+    .orange { top: 580vh; background: #e08a3c; }
+    .block p { position: absolute; left: 24px; margin: 0; color: #fff; white-space: nowrap; }
+    #a, #c { top: 20vh; }
+    #b, #d { top: 85vh; }
+    .notice { position: fixed; left: 0; right: 0; bottom: 0; height: 32vh; background: #111; color: #fff; }
+    .notice p { position: absolute; left: 24px; top: 2vh; margin: 0; }
+    .notice button { position: absolute; left: 16px; top: calc(14.5vh - 24px); width: 270px; height: 48px; border: 0; padding: 0;
+      background: #4b9a14; color: #fff; font: 700 24px/48px Arial, sans-serif; text-align: left; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Opening hours</h1>
+    <div class="block dark"><p id="a">Monday to Friday</p><p id="b">From nine to five</p></div>
+    <div class="block orange"><p id="c">Saturday and Sunday</p><p id="d">From ten until noon</p></div>
+  </main>
+  <div class="notice" role="region" aria-label="Cookies"><p>This site keeps cookies.</p><button type="button">Accept all cookies</button></div>
+</body>
+</html>

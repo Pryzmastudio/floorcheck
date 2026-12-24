@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  CONTRAST RE-VERIFICATION of text that fades as one scrolls. It counts as it is
+  where one reads it, not half gone: what the page opens with is measured before
+  anything is scrolled, the rest also where it comes into the window.
+
+  Expected:
+  - .lead    in the banner the page opens with, which fades with the first turns
+             of the wheel: cleared, although its neighbour .next is further down;
+  - .next    just below the first screen: cleared;
+  - .passes  turns pale on its way up the window, clear where it comes in: cleared;
+  - .always  as pale at every place in the window: a violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: text that fades with the scrolling</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    p { margin: 0; padding: 16px; font-size: 16px; max-width: 280px; color: #1b1b1b; }
+    #banner { height: 88vh; padding-top: 1px; background: linear-gradient(90deg, #ffffff, #dfeaf2); }
+    #banner .lead { margin-top: 55vh; }
+    .next, .passes, .always { background: linear-gradient(90deg, #ffffff, #eef4f8); }
+    .always { opacity: 0.4; }
+    .space { height: 130vh; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="banner">
+      <h1>Swimming pool</h1>
+      <p class="lead">Open every day from six in the morning.</p>
+    </div>
+    <p class="next">Tickets are sold at the desk and online.</p>
+    <div class="space"></div>
+    <p class="passes">Children under six swim free of charge.</p>
+    <div class="space"></div>
+    <p class="always">The sauna is closed in July.</p>
+    <div class="space"></div>
+  </main>
+  <script>
+    const banner = document.getElementById('banner');
+    const passes = document.querySelector('.passes');
+    const fade = () => {
+      banner.style.opacity = Math.max(0, 1 - scrollY / (innerHeight * 0.6));
+      passes.style.opacity = Math.min(1, Math.max(0, passes.getBoundingClientRect().top / (innerHeight * 0.8)));
+    };
+    addEventListener('scroll', fade, { passive: true });
+    fade();
+  </script>
+</body>
+</html>

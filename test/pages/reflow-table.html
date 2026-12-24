@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  REFLOW, case "needs review, never a violation".
+
+  At 390 and 320 pixels the page is wider than the window, yet nobody has to go
+  sideways to read a sentence or to reach a field:
+
+  - two timetables with column headers are wider than the window. A data table may
+    be (the exception for two-dimensional layout), and the text around it wraps;
+  - a login box that has not been opened (its wrapper has opacity 0) reaches
+    past the edge. Nobody can see it;
+  - a skip link is parked off the left edge, which widens nothing.
+
+  Expected: reflow-horizontal-overflow for review, on both tables. No violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a data table wider than the screen</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #555; padding: 8px 16px; white-space: nowrap; }
+    .popup { position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; }
+    .popup div { width: 440px; padding: 16px; background: #eee; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <main id="main">
+    <h1>Bus route four</h1>
+    <p>Buses leave the terminal on weekdays at the times below. The last bus waits for the train from the city.</p>
+    <table>
+      <tr><th scope="col">Stop</th><th scope="col">Morning</th><th scope="col">Midday</th><th scope="col">Evening</th></tr>
+      <tr><th scope="row">Terminal</th><td>7:10 am</td><td>12:10 pm</td><td>6:10 pm</td></tr>
+      <tr><th scope="row">Harbour Street</th><td>7:22 am</td><td>12:22 pm</td><td>6:22 pm</td></tr>
+    </table>
+    <p>On public holidays the Sunday timetable applies.</p>
+    <table>
+      <tr><th scope="col">On Sunday</th><th scope="col">Morning</th><th scope="col">Midday</th><th scope="col">Evening</th></tr>
+      <tr><th scope="row">Terminal</th><td>9:10 am</td><td>1:10 pm</td><td>5:10 pm</td></tr>
+    </table>
+  </main>
+  <div class="popup" aria-hidden="true"><div>Sign in to see your saved stops and your fare card.</div></div>
+</body>
+</html>

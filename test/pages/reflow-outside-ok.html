@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  REFLOW, case "needs review, never a violation".
+
+  At 320 pixels the page can be scrolled sideways, and nobody has to do so to read it:
+  - a panel with a filter is parked outside by its position until it is opened;
+  - the second slide of a row stands outside because the row has been moved;
+  - an embedded page is wider than the window.
+
+  Expected: reflow-horizontal-overflow for review, on the panel, the slide and the
+  embedded page. No violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: what is parked outside a narrow window</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .panel { position: absolute; left: 340px; width: 300px; background: #eee; }
+    .slide { transform: translateX(400px); width: 240px; }
+    iframe { display: block; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Events</h1>
+    <p>The hall is open to all. Tickets are sold at the door from an hour before the start, and children pay half. Coats are kept at the entrance, free of charge, and the bar is open during the interval.</p>
+    <p>The seats in the first two rows are kept for people who use a wheelchair and for those who come with them.</p>
+    <div class="slide" id="next"><p>On Sunday the choir sings.</p></div>
+    <iframe id="queue" title="Seats left" width="600" height="80" srcdoc="&lt;!doctype html&gt;&lt;html lang='en'&gt;&lt;title&gt;Seats&lt;/title&gt;&lt;main&gt;&lt;h1&gt;Forty seats are left&lt;/h1&gt;&lt;/main&gt;"></iframe>
+  </main>
+  <div class="panel" id="filter"><p>Filter by date, by place and by the kind of event.</p></div>
+</body>
+</html>

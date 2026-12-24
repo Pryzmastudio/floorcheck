@@ -1,0 +1,42 @@
+<!doctype html>
+<!--
+  A LINK UNDER A PANEL WITH ROUND CORNERS, case "report".
+
+  The browser puts the link into the middle of the window. The panel begins two pixels above it,
+  so the whole link lies under it. The upper side of its focus ring sticks out, and one corner of
+  the ring shows where the panel is round: beside the panel, and yet inside its box.
+
+  Expected: focus-obscured (2.4.11) for the link. The ring is no part of it (Understanding 2.4.11),
+  and nothing comes through the panel.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: under a panel with round corners</title>
+  <style>
+    body { margin: 0; font: 16px/24px Arial, sans-serif; color: #1a1a1a; background: #faf7f2; }
+    main { padding: 20px; }
+    h1 { margin: 0; font-size: 24px; line-height: 32px; }
+    a { display: inline-block; font-size: 14px; line-height: 16px; color: #7a3d00; }
+    a:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px; }
+    .room { height: 120vh; }
+    .panel { position: fixed; left: 12px; right: 12px; top: calc(50% - 10px); bottom: 12px; box-sizing: border-box; padding: 20px;
+      background: #fffdfb; border: 1px solid #767676; border-radius: 16px; }
+    .panel p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Our customers</h1>
+    <p>For eleven years we have looked after the pages of libraries, museums and theatres. Below is one of them. It opened
+      its new page in the spring, and its readers now renew their books at home.</p>
+    <p>We drew the pages, wrote them anew together with the staff, moved the catalogue, and trained four people who now keep
+      everything up to date on their own.</p>
+    <div class="room"></div>
+    <p><a href="#library">Millbrook Library</a></p>
+    <div class="room"></div>
+  </main>
+  <div class="panel" role="region" aria-label="Cookies"><p>We count visits with cookies. Nothing is sent before you agree.</p></div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+  WEB COMPONENTS, open and closed.
+
+  A closed shadow root hides its content from the scripts of the page, not from
+  the people who use it. Its content has to be checked like any other.
+
+  Expected: the picture and the field in the closed component and the button in
+  the open one are reported.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: web components</title>
+  <style>body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }</style>
+</head>
+<body>
+  <main>
+    <h1>Report a problem</h1>
+    <report-form></report-form>
+    <site-search></site-search>
+  </main>
+  <script>
+    customElements.define('report-form', class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'closed' }).innerHTML = `
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40'/%3E%3C/svg%3E" width="40" height="40">
+          <p><input type="text" name="street"></p>`;
+      }
+    });
+    customElements.define('site-search', class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = '<p><button style="width: 48px; height: 48px"></button></p>';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  FOCUS MARK, case "must fire".
+
+  Every link here gains an outline or a shadow on focus, so a check that reads
+  computed styles calls it marked. None of the marks can be made out:
+  - #a a ring of 2.3:1 on white;
+  - #b the translucent blue shadow of a well known framework, 1.9:1;
+  - #c a dark ring on a dark panel, 1.5:1;
+  - #d and #o a ring that the parent cuts off (overflow: hidden), #o the ring of the browser itself;
+  - #e a ring in the colour of the page;
+  - #f and #k a thin line above a wide link of which a box leaves the last few pixels;
+  - #g a pale ring that a pseudo-element draws: the style of the link itself says nothing;
+  - #h a pale ring on a picture: whatever lies under it, no part of it stands out;
+  - #i a link on a picture that turns a shade darker: what it lies next to is
+    white here and blue there, so a person has to say;
+  - #j an item of a menu that turns pale grey. Its words are dark, and were so before;
+  - #l a speck of 4 x 4 pixels in a grey next to white: nobody sees that;
+  - #m and #n a pale ground and a dark line under a very short word: the line is all
+    that can be made out, and whether it is enough a person has to say.
+
+  Expected: focus-mark-faint for a, b, c, g, h and j, focus-indicator-missing for d,
+  e, l and o, focus-mark-cut for f and k, focus-mark-faint-unconfirmed for i, m and n.
+  The style sheet takes the outline of every link away. That is named as the cause for l
+  alone: d, e and o have an outline, and nobody can see it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus marks that cannot be made out</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 24px; }
+    p { margin: 28px 0; }
+    a { color: #0b3d91; padding: 6px 10px; display: inline-block; outline: none; }
+    #a:focus-visible { outline: 2px dashed #ff8900; outline-offset: 2px; }
+    #b:focus-visible { box-shadow: 0 0 0 3px rgba(0, 123, 255, .5); }
+    .panel { background: #0a1c21; padding: 20px; }
+    .panel a { color: #fff; }
+    #c:focus-visible { outline: 2px solid #0f4655; outline-offset: 3px; }
+    .clip { overflow: hidden; height: 40px; width: 240px; }
+    .clip a { display: block; box-sizing: border-box; height: 40px; width: 240px; padding: 9px 10px; }
+    #d:focus-visible { outline: 3px solid #b3005e; }
+    #e, #o { outline: none; }
+    #e:focus-visible { outline: 3px solid #fff; }
+    #o:focus-visible { outline: revert; outline-offset: 4px; }
+    .slit { overflow: hidden; width: 5px; height: 30px; }
+    .slit a { display: block; width: 240px; height: 30px; padding: 0; color: transparent; box-sizing: border-box; border-top: 2px solid transparent; }
+    #f:focus-visible, #k:focus-visible { border-top-color: #b3005e; }
+    #g { position: relative; }
+    #g:focus-visible::after { content: ""; position: absolute; inset: -4px; border: 2px solid #ffb84d; }
+    .photo { padding: 30px; background: repeating-linear-gradient(90deg, #dfe9f5 0 40px, #fff 40px 80px); }
+    #h, #i { background: #fff; }
+    #h:focus-visible { outline: 3px solid #cfd8e6; outline-offset: 3px; }
+    #i:focus-visible { background: #dde6ef; }
+    #j { padding: 2px 3px; font-size: 17px; }
+    #j:focus-visible { background: #ececec; }
+    .short { padding: 14px 24px; text-decoration: none; }
+    .short:focus-visible { background: #eef2f8; text-decoration: underline; }
+    #l:focus-visible { background: linear-gradient(#f0f0f0 0 0) 0 0 / 4px 4px no-repeat; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>City services</h1>
+    <p><a id="j" href="#ten">Mayor, council and committees</a></p>
+    <p><a id="a" href="#one">Pay a parking ticket</a></p>
+    <p><a id="b" href="#two">Book a facility</a></p>
+    <div class="panel"><a id="c" href="#three">Report a problem</a></div>
+    <div class="clip"><a id="d" href="#four">Council meets on Monday</a></div>
+    <div class="clip"><a id="o" href="#fifteen">Agendas and reports</a></div>
+    <p><a id="e" href="#five">Garbage collection calendar</a></p>
+    <div class="slit"><a id="f" href="#six">Budget</a></div>
+    <div class="slit"><a id="k" href="#eleven">Annual report</a></div>
+    <p><a id="g" href="#seven">Swimming lessons</a></p>
+    <p><a id="l" href="#twelve">Council minutes</a></p>
+    <p><a id="m" class="short" href="#thirteen">FAQ</a> <a id="n" class="short" href="#fourteen">Map</a></p>
+    <div class="photo"><a id="h" href="#eight">Photographs of the harbour</a> <a id="i" href="#nine">Films</a></div>
+  </main>
+</body>
+</html>

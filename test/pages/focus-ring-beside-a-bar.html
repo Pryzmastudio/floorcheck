@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  A STRIP BESIDE A BAR, cases "report", "flag" and "ok".
+
+  Rows of four links, and a bar for each column that hides one row: the second below the
+  middle of the window. The list begins below the first window, so the browser puts the
+  first link into the middle of it, and all the others stand at known places.
+
+    first column   the bar covers the link, and the upper side of its focus ring sticks out
+    second column  the same with a ring drawn as a shadow
+    third column   a dark card with three pixels of the card itself sticking out, and further
+        down links without a card whose ring lies inside them: neither is hidden
+    fourth column  a pale card with three pixels of it sticking out. Its ring lies further
+        in, under the bar. Further down links without a card, and a pale line that belongs to
+        the link stands a little above its box
+
+  The bars begin in the middle of a pixel.
+
+  Expected: focus-obscured (2.4.11) for the links in the first two columns that take focus
+  under their bar: the ring is no part of the element (Understanding 2.4.11).
+  focus-obscured-unconfirmed for those in the fourth. Nothing about the third.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a strip beside a bar</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    main { padding: 12px 0 100vh; }
+    h1 { font-size: 22px; margin: 0 8px; }
+    p { margin: 8px 8px 100vh; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); height: 93px; align-items: center; }
+    .row li { padding: 0 6px; }
+    .row a { display: block; height: 28px; line-height: 28px; color: #10233f; font-size: 14px; font-weight: 700; }
+    .row a:focus-visible { outline: 3px solid #10233f; outline-offset: 2px; }
+    .row li:nth-child(2) a:focus-visible { outline: none; box-shadow: 0 0 0 5px #10233f; }
+    .row li:nth-child(n + 3) a { height: 40px; line-height: 40px; }
+    .row li:nth-child(3) a { background: #10233f; color: #fff; }
+    .row:nth-of-type(n + 5) li:nth-child(3) a { background: none; color: #10233f; }
+    .row:nth-of-type(n + 5) li:nth-child(3) a:focus-visible { outline-offset: -3px; }
+    .row li:nth-child(4) a { background: #e2e6ec; }
+    .row li:nth-child(4) a:focus-visible { outline-offset: -9px; }
+    .row:nth-of-type(n + 5) li:nth-child(4) a { position: relative; height: 28px; line-height: 28px; background: none; }
+    .row:nth-of-type(n + 5) li:nth-child(4) a::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 10px; background: #e2e6ec; }
+    .bar { position: fixed; width: 25%; height: 44px; top: calc(50% + 168.6px); background: #fff; border-bottom: 1px solid #767676; }
+    .bar:nth-of-type(1) { left: 0; }
+    .bar:nth-of-type(2) { left: 25%; }
+    .bar:nth-of-type(3) { left: 50%; }
+    .bar:nth-of-type(4) { left: 75%; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Services of the town</h1>
+    <p>Every row holds four of them, from the most asked for to the one that is asked for least.</p>
+  </main>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <script>
+    var names = ['Taxes', 'Roads', 'Parks', 'Pools', 'Buses', 'Rooms', 'Dogs', 'Snow', 'Trees', 'Clubs', 'Water', 'Maps', 'Jobs', 'Bins', 'Fees', 'Halls'];
+    for (var r = 0; r < 12; r++) {
+      var row = document.createElement('ul');
+      row.className = 'row';
+      row.innerHTML = [0, 1, 2, 3].map(function (c) { return '<li><a href="#' + r + c + '">' + names[(r * 4 + c) % 16] + ' ' + (r + 1) + '</a></li>'; }).join('');
+      document.querySelector('main').append(row);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  A MENU THAT CLOSES A MOMENT AFTER FOCUS HAS LEFT IT, on a page on which a line of text
+  types itself all the time. That line has to be told apart from the menu: the line
+  changes with every look, the menu goes away once.
+
+  - Homes: the link that opens the menu is underlined all the while, and the three links in
+    the menu have a ring in the colour of the panel: focus-indicator-missing for all three.
+    The line lies right above the first of them and is not its mark;
+  - Shops: the same, and the two links have no ring at all: focus-indicator-missing for both;
+  - Council: two more links with the ring of Homes. That one of them looked marked before
+    is no reason to leave these out: focus-indicator-missing for both;
+  - Visit: the same menu with a white ring: nothing;
+  - the last two links of the page turn pale grey when they have focus. The first lies on a
+    strip that moves, where that cannot be measured: focus-indicator-unconfirmed. That is no
+    reason to leave out the second: focus-mark-faint-unconfirmed for it.
+
+  Expected: focus-indicator-missing seven times, focus-indicator-unconfirmed and
+  focus-mark-faint-unconfirmed once each, and questions about the line and the strip
+  (auto-motion).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a menu that closes late</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .bar { display: flex; align-items: flex-start; gap: 12px; height: 170px; }
+    .bar > li { position: relative; }
+    .bar > li > a { display: block; padding: 4px 2px; color: #10233f; text-decoration: none; border-bottom: 4px solid transparent; }
+    .bar > li:focus-within > a { border-bottom-color: #10233f; }
+    .bar > li > a:focus { outline: 3px solid #10233f; }
+    .panel { display: none; position: absolute; left: 0; top: 100%; width: 130px; background: #245681; }
+    .open .panel { display: block; }
+    .bar > li:nth-child(n + 3) .panel { left: auto; right: 0; }
+    .panel a { display: block; min-height: 24px; padding: 4px 12px; color: #fff; }
+    #homes a:focus, #council a:focus { outline: 2px dashed #24567f; outline-offset: -2px; }
+    #shops a:focus { outline: none; }
+    #visit a:focus { outline: 2px solid #fff; outline-offset: -2px; }
+    .typed { min-height: 24px; margin: 24px 0; }
+    .strip { position: relative; width: round(down, 100% - 16px, 32px); height: 48px; margin-left: 16px; overflow: hidden; }
+    .strip i { position: absolute; inset: 0 auto 0 0; width: 9000px; }
+    .pale { display: inline-block; min-height: 24px; padding: 4px 8px; color: #0b3d91; background: #fff; }
+    .pale:focus { outline: none; background: #f0f0f0; }
+    .strip .pale { position: absolute; left: 24px; top: 8px; }
+    .rest { margin-top: 72px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <ul class="bar">
+      <li><a href="#h">Homes</a>
+        <ul class="panel" id="homes"><li><a href="#waste">Waste</a></li><li><a href="#water">Water</a></li><li><a href="#roads">Roads</a></li></ul>
+      </li>
+      <li><a href="#s">Shops</a>
+        <ul class="panel" id="shops"><li><a href="#signs">Signs</a></li><li><a href="#stalls">Stalls</a></li></ul>
+      </li>
+      <li><a href="#c">Council</a>
+        <ul class="panel" id="council"><li><a href="#agendas">Agendas</a></li><li><a href="#minutes">Minutes</a></li></ul>
+      </li>
+      <li><a href="#v">Visit</a>
+        <ul class="panel" id="visit"><li><a href="#trails">Trails</a></li><li><a href="#beach">Beach</a></li><li><a href="#hotels">Hotels</a></li></ul>
+      </li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Town of Northfield</h1>
+    <p class="typed">Open</p>
+    <div class="strip"><i></i><a class="pale" id="on-the-strip" href="#n1">Notices</a></div>
+    <p class="rest"><a class="pale" id="at-rest" href="#n2">Older notices</a></p>
+    <p>The office is open on weekdays.</p>
+  </main>
+  <script>
+    document.querySelectorAll('.bar > li').forEach(function (item) {
+      var timer = null;
+      item.addEventListener('focusin', function () { clearTimeout(timer); item.classList.add('open'); });
+      item.addEventListener('focusout', function (e) {
+        if (!item.contains(e.relatedTarget)) timer = setTimeout(function () { item.classList.remove('open'); }, 500);
+      });
+    });
+    var says = '#WelcomeToTheTownByTheRiver';
+    // It moves on with every frame, and its stripes are narrow and of many widths: no part of it ever looks the same twice.
+    var stripes = [];
+    for (var x = 0, i = 0, n = 1; x < 9000; i++) {
+      n = (n * 75 + 74) % 65537;
+      var wide = 5 + n % 8;
+      stripes.push((i % 2 ? '#dfe8ee ' : '#ffffff ') + x + 'px ' + (x + wide) + 'px');
+      x += wide;
+    }
+    var wave = document.querySelector('.strip i');
+    wave.style.background = 'linear-gradient(90deg, ' + stripes.join(', ') + ')';
+    // The line has the number of the frame behind it for the same reason.
+    var frame = 0;
+    (function run() {
+      frame++;
+      document.querySelector('.typed').textContent = says.slice(0, 4 + Math.floor(frame / 6) % (says.length - 3)) + '|' + frame;
+      wave.style.left = -(frame * 2 % 8000) + 'px';
+      requestAnimationFrame(run);
+    })();
+  </script>
+</body>
+</html>

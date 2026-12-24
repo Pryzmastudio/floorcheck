@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+  COLOURS UNDER THE POINTER AND WITH FOCUS, case "must fire".
+
+  At rest every text here passes. The words get lost:
+  - #a  the button turns white and its words stay white: nothing is left to read;
+  - #b  the rule for the pointer sits on the list item, not on the link;
+  - #c  a pseudo-element slides in behind the words, and their colour does not follow;
+  - #d  only the keyboard brings it about;
+  - #e  a gradient gets light behind white words;
+  - #f  the words stand in a heading inside the link, and only the link changes;
+  - #g  the whole link fades, in 0.3 s;
+  - #h  a see-through sheet lies over the link: the pointer never gets onto it;
+  - #i  an empty box comes up behind the words, and no style of the link says so;
+  - #j  a gradient comes that is too light under one half of the words;
+  - #k  the words get a grey shadow, and beside it the red of the letters is weak. The
+        note has to say that it is their own shadow.
+  Three links of the kind of #b stand for the count.
+
+  Expected: state-contrast for a to g and i, state-contrast-unconfirmed for h, j and k.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: words that fade under the pointer</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 24px; background: #fff; color: #111; }
+    section { margin: 0 0 28px; }
+    a, button { font: 16px Arial, Helvetica, sans-serif; }
+    #a { background: #0b1f26; color: #fff; border: 0; padding: 12px 20px; }
+    #a:hover { background: #fff; }
+    ul { list-style: none; padding: 0; }
+    li a { color: #0b1f26; padding: 6px 10px; display: inline-block; }
+    li:hover > a { color: #d8d8d8; }
+    #c { position: relative; display: inline-block; padding: 12px 20px; background: #0b1f26; color: #fff; overflow: hidden; z-index: 0; text-decoration: none; }
+    #c::before { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transition: transform .4s; z-index: -1; }
+    #c:hover::before { transform: scaleX(1); }
+    #d { display: inline-block; padding: 12px 20px; background: #e6f0f2; color: #0b1f26; }
+    #d:focus-visible { outline: 3px solid #0b1f26; color: #fff; }
+    #e { display: inline-block; padding: 12px 20px; background: linear-gradient(90deg, #0b1f26, #1d4a5a); color: #fff; }
+    #e:hover { background: linear-gradient(90deg, #cfe6ec, #e9f4f7); }
+    #f { display: block; padding: 16px; background: #f4f4f4; text-decoration: none; }
+    #f h2 { margin: 0; color: #333; font-size: 18px; }
+    #f:hover { background: #222; }
+    #g { color: #111; transition: opacity .3s; }
+    #g:hover { opacity: .4; }
+    #i { position: relative; display: inline-block; padding: 12px 20px; background: #0078ae; color: #fff; z-index: 0; }
+    #i span { position: absolute; inset: 0; z-index: -1; background: #29a3d5; opacity: 0; transition: opacity .2s; }
+    #i:hover span { opacity: 1; }
+    #j { display: inline-block; padding: 12px 0; background: #0b1f26; color: #fff; }
+    #j:hover { background: linear-gradient(90deg, #0b1f26 45%, #a9d3df 55%); }
+    #k { display: inline-block; padding: 12px 0; color: #111; }
+    #k:hover { color: #bf1722; text-shadow: #bbb 1px 1px 1px; }
+    .under { position: relative; }
+    .under i { position: absolute; inset: 0; }
+    #h { color: #0b1f26; }
+    .under:hover #h { color: #ccc; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>City services</h1>
+    <section><button id="a" type="button">Get a quote</button></section>
+    <section><ul><li><a id="b" href="#b">Garbage and recycling</a></li><li><a href="#b2">Parking</a></li><li><a href="#b3">Water</a></li></ul></section>
+    <section><a id="c" href="#c">Read the report</a></section>
+    <section><a id="d" href="#d">Register online</a></section>
+    <section><a id="e" href="#e">Pay a ticket</a></section>
+    <section><a id="f" href="#f"><h2>Council meeting</h2></a></section>
+    <section><a id="g" href="#g">Contact the city</a></section>
+    <section><a id="i" href="#i"><span></span>View the activities guide</a></section>
+    <section><a id="j" href="#j">Recreation and culture</a></section>
+    <section><a id="k" href="#k">Rooms for rent in the old town hall</a></section>
+    <section class="under"><a id="h" href="#h">Budget of this year</a><i></i></section>
+  </main>
+</body>
+</html>

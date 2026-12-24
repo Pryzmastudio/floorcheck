@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  Everything the other pages do wrong, done right. Whatever is reported here is a false alarm.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community centre</title>
+  <style>
+    :root { color-scheme: light dark; }
+    html { scroll-padding: 120px 0 24px; }
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; padding: 120px 16px 16px; background: #fff; color: #111; }
+    .bar { position: fixed; top: 0; left: 0; right: 0; height: 100px; background: #10233f; color: #fff; padding: 0 16px; }
+    a { color: #0b3d91; display: inline-block; min-height: 24px; }
+    a:focus-visible, button:focus-visible, textarea:focus-visible, .scrolls:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .banner { max-width: 280px; padding: 16px; box-sizing: border-box; color: #1b1b1b; background: linear-gradient(90deg, #fff, #dfeaf2); }
+    .button { padding: 10px 16px; background: #0b3d91; color: #fff; }
+    .button:hover { background: #062a66; }
+    .scrolls { overflow-x: auto; border: 1px solid #555; }
+    table { border-collapse: collapse; width: 620px; }
+    th, td { text-align: left; padding: 8px; }
+    .tile { box-sizing: border-box; width: 190px; min-height: 38px; padding: 8px; border: 1px solid #555; }
+    .far { height: 1400px; }
+    textarea { display: block; box-sizing: border-box; width: 280px; height: 80px; font: inherit; border: 1px solid #555; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #121212; color: #eee; }
+      a { color: #9cc4ff; }
+      a.button { color: #fff; }
+      a:focus-visible, button:focus-visible, textarea:focus-visible, .scrolls:focus-visible { outline-color: #ffb3d9; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">Community centre</header>
+  <main>
+    <h1>Community centre</h1>
+    <p class="banner">The hall can be booked from the first of the month.</p>
+    <p><a href="#prices">Prices of the hall</a></p>
+    <p><a class="button" href="#book">Book the hall</a></p>
+    <div class="scrolls" tabindex="0" role="region" aria-label="Courses">
+      <table>
+        <tr><th scope="col">Course</th><th scope="col">Day</th><th scope="col">Room</th><th scope="col">Teacher</th></tr>
+        <tr><td>Pottery</td><td>Monday</td><td>Workshop</td><td>Not named yet</td></tr>
+      </table>
+    </div>
+    <div class="tile">Lost and found, open on Fridays</div>
+    <div class="far"></div>
+    <p><a href="#way">Way to the centre</a></p>
+    <label for="note">Leave a note</label>
+    <textarea id="note"></textarea>
+    <p><button type="button">Send the note</button></p>
+  </main>
+</body>
+</html>

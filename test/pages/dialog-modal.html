@@ -1,0 +1,34 @@
+<!doctype html>
+<!--
+  A DIALOG THE BROWSER HOLDS OPEN, with nothing drawn over the page behind it but
+  the browser's own backdrop. The page behind cannot be reached: axe-core says nothing
+  about it, and whatever it holds back stays held back.
+
+  Expected: nothing about the link in the hidden slide, about a first heading or a main
+  part, and the report asks to look at the page first, because a dialog is open.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a modal dialog</title>
+  <style>
+    body { font: 16px/1.6 Arial, sans-serif; margin: 0; color: #111; background: #fff; }
+    a { color: #003a8c; display: inline-block; min-height: 24px; }
+    button { min-height: 28px; padding: 4px 12px; }
+    section { padding: 24px; }
+    .slide { border: 1px solid #333; padding: 16px; min-height: 180px; }
+    dialog { max-width: 260px; border: 1px solid #333; padding: 8px 24px; }
+  </style>
+</head>
+<body>
+  <section aria-label="News">
+    <h2>Riverton news</h2>
+    <div class="slide"><p>The library opens on Sundays from March on. The rooms on the first floor stay closed until the lift is repaired.</p></div>
+    <div class="slide" aria-hidden="true"><p>The pool is closed for a week. <a href="#pool">Dates of the closure</a></p></div>
+    <p>Everything else is open as usual, from nine in the morning until six in the evening, and on Saturdays until noon.</p>
+  </section>
+  <dialog aria-label="Cookies"><p>This site keeps one cookie.</p><button type="button">Agree</button></dialog>
+  <script>document.querySelector('dialog').showModal();</script>
+</body>
+</html>

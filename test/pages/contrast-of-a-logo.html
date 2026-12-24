@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  CONTRAST OF THE NAME IN A LOGO (1.4.3). The criterion sets no limit for it, and a program cannot be sure what a logo is.
+  All of the words below are drawn in one orange on white, 2.1:1.
+
+  - #home   a drawing in the link to the first page;
+  - #sign   a drawing in a box of the class "site-logo";
+  - #sale   words in a chart. No logo, and too weak;
+  - #skip   a drawing in a link to a part of this page. That is no way home.
+
+  Expected: color-contrast for review at #home and #sign, a violation at #sale and #skip.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: the name in a logo</title>
+  <style>
+    body { font: 16px/1.6 Arial, sans-serif; color: #222; background: #fff; margin: 0; padding: 16px; }
+    svg { display: block; margin: 0 0 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" aria-label="Marigold, first page"><svg width="200" height="48" viewBox="0 0 200 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#f0a020"/><text id="home" x="50" y="31" font-family="Georgia, serif" font-size="22" fill="#f0a020">Marigold</text></svg></a>
+    <div class="site-logo"><svg width="200" height="48" viewBox="0 0 200 48" role="img" aria-label="Marigold"><text id="sign" x="4" y="31" font-family="Georgia, serif" font-size="22" fill="#f0a020">Marigold</text></svg></div>
+  </header>
+  <main id="main">
+    <h1>Flowers for the house</h1>
+    <p>We bring flowers to your door on every working day before noon, and we take the old ones away with us if you like. All that we sell was grown within an hour of the city, and in winter it comes out of the glass houses by the lake.</p>
+    <svg width="280" height="120" viewBox="0 0 280 120" role="img" aria-label="Flowers sold in spring">
+      <rect x="10" y="30" width="40" height="70" fill="#1d5fa8"/><rect x="70" y="50" width="40" height="50" fill="#1d5fa8"/>
+      <text id="sale" x="130" y="60" font-size="16" fill="#f0a020">Tulips and roses</text>
+    </svg>
+    <a href="#main" aria-label="To the top"><svg width="200" height="40" viewBox="0 0 200 40" aria-hidden="true"><text id="skip" x="4" y="26" font-size="16" fill="#f0a020">To the top</text></svg></a>
+  </main>
+</body>
+</html>

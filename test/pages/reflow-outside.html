@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  REFLOW (1.4.10), case "must be reported".
+
+  At 320 CSS px nothing runs over the edge of the window, and the page still has to
+  be scrolled sideways to be read: what does not fit stands wholly outside it.
+
+  - the hours of two offices, beside a day that keeps its width;
+  - the last two entries of a menu that does not wrap;
+  - two links that are only a picture, at the end of a row that does not wrap;
+  - a notice that a component holds in a shadow root of its own.
+
+  A panel is parked outside by its position. It is closed, and must not be named.
+
+  Expected: reflow-horizontal-overflow on the two hours, the two entries, the two
+  links and the notice.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: content wholly outside a narrow window</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .row { display: flex; }
+    .row b { flex: 0 0 320px; }
+    .row span { white-space: nowrap; }
+    ul { display: flex; list-style: none; margin: 16px 0; padding: 0; }
+    .menu li { flex: 0 0 168px; }
+    .social li { flex: 0 0 108px; }
+    .social a { display: block; width: 44px; height: 44px; background: #0b3d91; }
+    .panel { position: absolute; left: 340px; width: 300px; background: #eee; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a href="#permits">Permits</a></li>
+      <li><a href="#council">Council</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Town hall</h1>
+    <p>Both offices are closed on public holidays. Bring the letter you were sent and a document with a photograph.</p>
+    <div class="row"><b>Counter for permits</b><span id="permits-hours">9 to 16</span></div>
+    <div class="row"><b>Counter for taxes</b><span id="taxes-hours">10 to 18</span></div>
+    <town-notice><template shadowrootmode="open"><style>div { margin-left: 340px; width: 200px }</style><div>On Friday the lift does not run.</div></template></town-notice>
+    <ul class="social">
+      <li><a href="#one" aria-label="Photographs"></a></li>
+      <li><a href="#two" aria-label="Films"></a></li>
+      <li><a href="#three" aria-label="Letters"></a></li>
+      <li><a href="#four" aria-label="Calendar"></a></li>
+      <li><a href="#five" aria-label="Map"></a></li>
+    </ul>
+  </main>
+  <div class="panel"><p>Filter by date, by place and by the kind of event.</p></div>
+</body>
+</html>

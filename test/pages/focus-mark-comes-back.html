@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  FOCUS THAT COMES BACK when it is taken away.
+
+  A cookie dialog, open when the page is. When the focus leaves it for nothing, a
+  script puts it back on the element that had it. So there is no picture of the
+  dialog without focus, and the elements are held against each other.
+
+  Silent: the two buttons, each with a dark ring.
+  Reported: the two links, which have none.
+
+  Expected: focus-indicator-missing for #more and #list, nothing for the buttons.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a dialog that holds on to the focus</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    main a:focus-visible, button:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .box { position: fixed; left: 8px; right: 8px; bottom: 8px; background: #fff; border: 2px solid #111; padding: 12px; }
+    .box button { font: inherit; min-height: 44px; padding: 8px 16px; margin-right: 32px; }
+    .box a { outline: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Garden shop</h1>
+    <p><a href="#seeds">Seeds</a></p>
+    <p><a href="#tools">Tools</a></p>
+  </main>
+  <div class="box" id="box" role="dialog" aria-modal="true" aria-labelledby="title">
+    <h2 id="title">Cookies</h2>
+    <p><button type="button">Accept</button><button type="button">Refuse</button></p>
+    <p><a id="more" href="#policy">What we count</a></p>
+    <p><a id="list" href="#partners">Who counts with us</a></p>
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('box');
+      var stops = [].slice.call(box.querySelectorAll('button, a'));
+      box.addEventListener('focusout', function (e) {
+        requestAnimationFrame(function () { if (!box.hidden && !box.contains(document.activeElement)) e.target.focus(); });
+      });
+      box.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        e.preventDefault();
+        stops[(stops.indexOf(document.activeElement) + (e.shiftKey ? stops.length - 1 : 1)) % stops.length].focus();
+      });
+      box.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { box.hidden = true; }); });
+      stops[0].focus();
+    })();
+  </script>
+</body>
+</html>

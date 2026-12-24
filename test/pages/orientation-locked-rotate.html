@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  ORIENTATION, case "report".
+
+  The same lock as in orientation-locked.html, written with the property `rotate`
+  and put on a wrapper that holds the page.
+
+  Expected: orientation-locked (1.3.4) for .page at the portrait viewports.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: orientation locked with the rotate property</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    @media (orientation: landscape) and (max-height: 600px) {
+      .page { rotate: -90deg; width: 100vh; height: 100vw; overflow: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page"><main>
+    <h1>Waste collection</h1>
+    <p>Collection runs every week. Put your bins at the curb by seven in the morning on your collection day.</p>
+    <p>Blue box and green bin are collected every week. Garbage is collected every second week.</p>
+    <p><a href="#calendar">See the collection calendar</a></p>
+    <h2 id="calendar">Calendar</h2>
+    <p>Enter your address to find your collection day and to sign up for a reminder the evening before.</p>
+  </main></div>
+</body>
+</html>

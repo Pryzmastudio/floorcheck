@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  A HEADER THAT SHRINKS LATE. It takes up more than half of the window while the page is at
+  its top and becomes a narrow line a second after the page has moved. The browser puts what
+  gets the focus into the middle of the window, and for that second #a and #b lie under the
+  header. Whoever waits a moment sees both. #c lies under it while the page stands still at
+  its top, and there it stays.
+
+  Expected: focus-obscured for #c only.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a header that shrinks late</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #222; background: #fff; }
+    a { color: #0b3d91; display: inline-block; padding: 8px; }
+    a:focus-visible { outline: 3px solid #222; outline-offset: 2px; }
+    header { position: fixed; top: 0; left: 0; right: 0; height: 62vh; padding: 12px 16px; background: #0b3d91; color: #fff; }
+    header.small { height: 48px; overflow: hidden; }
+    header p { margin: 0; }
+    #c { position: absolute; left: 16px; top: 20vh; }
+    main { padding: 66vh 16px 0; }
+    .long { height: 1600px; }
+    .end { height: 100vh; }
+  </style>
+</head>
+<body>
+  <a id="c" href="#prices">Prices of the season</a>
+  <header><p>Open air pool</p></header>
+  <main>
+    <h1>The season starts in May</h1>
+    <p>The pool opens on the first Saturday of the month, and the water has eighteen degrees by then. Tickets are sold at the door. Children under six swim for free when somebody comes with them. Towels can be borrowed, and there is a kiosk with soup and coffee. When it rains for longer than a day the pool stays closed and the sign at the gate says so.</p>
+    <div class="long"></div>
+    <p><a id="a" href="#lessons">Lessons for beginners</a></p>
+    <div class="long"></div>
+    <p><a id="b" href="#lockers">Lockers by the month</a></p>
+    <div class="end"></div>
+  </main>
+  <script>
+    const header = document.querySelector('header');
+    let later;
+    addEventListener('scroll', () => { clearTimeout(later); later = setTimeout(() => { header.className = scrollY > 0 ? 'small' : ''; }, 1000); });
+  </script>
+</body>
+</html>

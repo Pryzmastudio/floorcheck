@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  CONTRAST BEHIND A SHEET THAT THE PAGE ITSELF DRAWS. While the question about cookies is open, a dark sheet lies over
+  the page. It is no element: body::after draws it. The ground of the whole page is drawn the same way, by
+  body::before, and that one is no sheet. The question stands in the middle, so that whatever is brought there to be
+  looked at lies under both.
+
+  - #order  white on green, 3.13:1. Under the sheet it seems to pass;
+  - #hours  nearly black on nearly white, over a gradient, 15.2:1. Under the sheet it seems to fail;
+  - #where  white on the ground of the page, 13:1. Its line is longer than its box, and on a narrow screen that is a
+            fault of its own;
+  - #small  a grey on the same ground, 4.1:1. The styles know of a white page only, where it would be 3.2:1. Both are
+            too low, and the report has to name the ground that can be seen;
+  - #why    a grey on the sheet itself, 7.2:1. That sheet lies under it and not over it, and stays: without it the words
+            would be measured on the ground of the page, 5.3:1.
+
+  Expected: a violation for #order and #small, #hours, #where and #why cleared, and text-cut-off for #where at 390 and 320.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: text behind a sheet the page draws</title>
+  <style>
+    body { font: 18px/27px Arial, sans-serif; margin: 0; padding: 16px; color: #fff; background: #fff; }
+    body::before { content: ""; position: fixed; inset: 0; background: #16324a; z-index: -1; }
+    body::after { content: ""; position: fixed; inset: 0; background: rgba(0, 0, 0, .5); z-index: 5; }
+    main { max-width: 720px; height: 320vh; }
+    main p { margin: 0 0 16px; padding: 16px; }
+    #order { background: #28a745; color: #fff; margin-top: 110vh; }
+    #hours { background: linear-gradient(#fff, #f4f6f8); color: #222; }
+    #where { width: 200px; padding: 0; white-space: nowrap; overflow: hidden; }
+    #small { color: #8491a0; }
+    .ask { position: fixed; left: 8px; right: 8px; top: 22vh; height: 60vh; z-index: 6; box-sizing: border-box; background: #fff; color: #111; padding: 12px; }
+    .ask p { margin: 0 0 8px; }
+    #why { position: fixed; left: 8px; bottom: 8px; z-index: 7; margin: 0; color: #9aa6b3; }
+    .ask button { font: inherit; min-height: 44px; padding: 4px 16px; background: #003a70; color: #fff; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Oak workshop</h1>
+    <p id="order">Order a table from us</p>
+    <p id="hours">Open on Saturday as well</p>
+    <p id="where">The workshop stands behind the old mill, and the way to it leads over the little bridge and along the river to the very end of the village street</p>
+    <p id="small">Dogs are welcome</p>
+  </main>
+  <div class="ask" role="dialog" aria-label="Cookies"><p>May we count visits?</p><button type="button">Yes</button></div>
+  <p id="why">The page goes on after your answer</p>
+</body>
+</html>

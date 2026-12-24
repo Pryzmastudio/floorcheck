@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  WHAT REPEATS FROM PAGE TO PAGE, case "needs review": help in another order.
+
+  Read together with consistency-help-b.html. Both pages offer the same two ways to
+  get help in the footer, the other way round.
+
+  Expected: help-placement-differs (3.2.6) as a flag, and nothing else from the
+  comparison.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: order of help, page A</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    a { color: #10233f; }
+    nav a, footer a { display: inline-block; padding: 6px 4px; }
+    footer { margin-top: 32px; border-top: 1px solid #555; padding-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <p>City of Example</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="consistency-help-a.html">Services</a></li>
+        <li><a href="consistency-help-b.html">Council</a></li>
+        <li><a href="keyboard-ok.html">Recreation</a></li>
+        <li><a href="negative-control.html">Library</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Services</h1>
+    <p>Waste collection, water, roads and permits are looked after by the city.</p>
+  </main>
+  <footer>
+    <p><a href="tel:+15555550100">Call the clerk</a> <a href="content-ok.html?help">Help with forms</a></p>
+  </footer>
+</body>
+</html>

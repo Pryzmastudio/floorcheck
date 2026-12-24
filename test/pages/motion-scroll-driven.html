@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  MOTION, case "must stay silent".
+
+  - Blocks that fade in as they scroll into view, driven by a view timeline. The
+    browser reports such an animation as running for as long as the page is
+    open; it stands still until the user scrolls.
+  - Pictures that load late: a script gives each one its address and then a class
+    that says it has arrived. Two late changes, no motion.
+
+  Expected: nothing from the motion check.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: motion bound to scrolling</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @supports (animation-timeline: view()) {
+      .reveal { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    }
+    img { display: block; width: 240px; height: 120px; background: #dfe6ee; margin: 0 0 16px; }
+    section { min-height: 360px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Services</h1>
+    <img class="lazy" alt="A plough on a snow-covered street" data-src="1">
+    <img class="lazy" alt="The library entrance" data-src="2">
+    <section class="reveal"><h2>Permits</h2><p>Apply for a building permit online.</p></section>
+    <section class="reveal"><h2>Taxes</h2><p>Pay your property tax bill online.</p></section>
+    <section class="reveal"><h2>Waste</h2><p>Look up the collection day for your street.</p></section>
+  </main>
+  <script>
+    var picture = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120"><rect width="240" height="120" fill="%231a4d8f"/></svg>';
+    Array.prototype.forEach.call(document.querySelectorAll('img.lazy'), function (img, i) {
+      setTimeout(function () { img.className = 'lazy loading'; }, 2200 + i * 300);
+      setTimeout(function () { img.src = picture; }, 3400 + i * 300);
+      img.addEventListener('load', function () { img.className = 'lazy loaded'; });
+    });
+  </script>
+</body>
+</html>

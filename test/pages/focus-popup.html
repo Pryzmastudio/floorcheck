@@ -1,0 +1,27 @@
+<!doctype html>
+<!--
+  A NEW WINDOW THAT OPENS ON FOCUS (3.2.1), next to a link that only changes its colour.
+  Expected: focus-changes-context as a violation for #news, nothing for #plain.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: window on focus</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>News</h1>
+    <p><a id="plain" href="#a">Council meetings</a></p>
+    <p><a id="news" href="#b">Newsletter</a></p>
+    <p><a id="after" href="#c">Archive</a></p>
+  </main>
+  <script>
+    document.getElementById('news').addEventListener('focus', function () { window.open('about:blank', 'news', 'width=300,height=200'); });
+  </script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 //
 // Procedures reported:
 //   - every axe-core rule that axe itself maps to an ACT rule (axe's actIds),
-//     run exactly as floorcheck runs axe;
+//     with the answer axe gives, before floorcheck looks a second time;
 //   - floorcheck's own focus check (focus-no-visible-change), mapped to ACT
 //     rule oj04fd. It only ever says cantTell or passed: it compares the
 //     element's own painted style, so it cannot prove a failure on its own.
@@ -17,8 +17,8 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { engineInfo, launchBrowser } from '../src/browser.mjs';
-import { injectAxe } from '../src/axe.mjs';
+import { putAxe } from '../src/lib/axe.mjs';
+import { closeBrowser, engineInfo, launchBrowser } from '../src/lib/browser.mjs';
 import { packageVersion } from '../src/scan.mjs';
 
 const require = createRequire(import.meta.url);
@@ -69,7 +69,7 @@ for (const [name, p] of Object.entries(OWN)) for (const id of p.actIds) ownByAct
 
 const data = await loadTestcases(args.testcases);
 const cases = data.testcases.filter((t) => axeByAct.has(t.ruleId) || ownByAct.has(t.ruleId));
-const injected = await readFile(path.join(here, '..', 'src', 'injected-checks.js'), 'utf8');
+const injected = await readFile(path.join(here, '..', 'src', 'lib', 'injected-checks.js'), 'utf8');
 
 const engine = engineInfo();
 const { browser } = await launchBrowser(engine.chromium);
@@ -92,7 +92,6 @@ async function runCase(tc) {
     process.stderr.write(`  timeout ${tc.ruleId} ${tc.testcaseId}\n`);
     context.close().catch(() => {});
   }, 60000);
-  await injectAxe(context, engine.axePath);
   const page = await context.newPage();
   // Some test cases redirect themselves (meta refresh). A real browser would
   // leave, so holding it on the page would test something no user ever sees.
@@ -115,6 +114,7 @@ async function runCase(tc) {
         assertions.push(assertion(tc, r.id, criteriaOf(meta?.tags || []), 'earl:inapplicable'));
       }
     } else if (rules.length) {
+      await putAxe(page, engine.axeSource);
       const res = await page.evaluate(async (ids) => {
         const r = await window.axe.run(document, { runOnly: { type: 'rule', values: ids }, iframes: true });
         const ids2 = (list) => list.map((x) => x.id);
@@ -132,7 +132,7 @@ async function runCase(tc) {
     } else if (own === 'focus-no-visible-change') {
       await page.evaluate(injected);
       const r = await page.evaluate(() => {
-        const out = window.__floorcheck.run({ isPrimary: true, includeFlags: true, focusLimit: 60, viewportWidth: 1280 });
+        const out = window.__wcagChecks.run({ isPrimary: true, includeFlags: true, focusFlags: true, focusLimit: 60, overlayVendors: [] });
         const sel = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
         const focusable = [...document.querySelectorAll(sel)].filter((el) => {
           const cs = getComputedStyle(el);
@@ -173,7 +173,7 @@ async function worker() {
 
 process.stderr.write(`running ${cases.length} ACT test cases\n`);
 await Promise.all(Array.from({ length: Number(args.concurrency) || 4 }, worker));
-await browser.close();
+await closeBrowser(browser);
 
 const version = await packageVersion();
 const report = {

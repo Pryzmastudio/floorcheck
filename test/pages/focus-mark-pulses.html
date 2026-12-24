@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  FOCUS MARK that pulses for as long as the focus is there.
+
+  - #a and #b a dark ring that grows out of the button again and again: at the first
+    moment it is nothing at all;
+  - #c and #d an outline that is there for half of every second;
+  - #e and #f a pale ring that grows in the same way, 1.5:1 at its widest;
+  - #g a button that pulses all day long, whoever has the focus, and has a dark ring.
+
+  Expected: focus-indicator-unconfirmed for e and f, nothing else.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: rings that pulse</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    p { margin: 32px 0; }
+    a { color: #0b3d91; padding: 8px 14px; display: inline-block; }
+    a:focus-visible { outline: none; }
+    .dark { --ring: #10233f; }
+    .pale { --ring: #cfd6de; }
+    @keyframes grow { 50% { box-shadow: 0 0 0 8px var(--ring); } }
+    .dark:focus-visible, .pale:focus-visible { animation: grow 1.6s ease-in-out infinite; }
+    @keyframes blink { 0%, 49% { outline-color: transparent; } 50%, 100% { outline-color: #b3005e; } }
+    .blinks:focus-visible { outline: 3px solid transparent; outline-offset: 3px; animation: blink 1s infinite; }
+    @keyframes breathe { 50% { background: #dbe4f0; } }
+    #g { font: inherit; padding: 10px 18px; border: 1px solid #111; background: #fff; color: #111; animation: breathe 2s infinite; }
+    #g:focus-visible { outline: 3px solid #b3005e; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Rooms for rent</h1>
+    <p><a class="dark" id="a" href="#hall">The hall</a> <a class="dark" id="b" href="#kitchen">The kitchen</a></p>
+    <p><a class="blinks" id="c" href="#garden">The garden room</a> <a class="blinks" id="d" href="#workshop">The workshop</a></p>
+    <p><a class="pale" id="e" href="#rules">House rules</a> <a class="pale" id="f" href="#keys">Keys</a></p>
+    <p><button id="g" type="button">Book a room</button></p>
+  </main>
+</body>
+</html>

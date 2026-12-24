@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  FOCUS REMOVED, case "must fire".
+
+  Three elements lose focus in the handler that receives it, each written the
+  way it is found on real pages: an inline this.blur(), a helper that menus
+  call with the link as argument, and a listener that waits one tick. Tab goes
+  past all three without ever resting on them, and comes full circle.
+
+  Expected: focus-removed on exactly these three.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus taken away by script</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 16px; }
+    a { color: #0b3d91; display: inline-block; min-height: 32px; }
+    button { font: inherit; min-height: 44px; }
+    :focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Focus taken away by script</h1>
+    <p><a href="#one">Ordinary link before</a></p>
+    <p><a id="inline" href="#news" onfocus="this.blur()">News</a></p>
+    <p><a id="helper" href="#tickets" onfocus="blurLink(this)">Tickets</a></p>
+    <p><button id="late" type="button">Send survey</button></p>
+    <p><a href="#two">Ordinary link after</a></p>
+  </main>
+  <script>
+    function blurLink(link) { if (link) link.blur(); }
+    var late = document.getElementById('late');
+    late.addEventListener('focus', function () { setTimeout(function () { late.blur(); }, 0); });
+  </script>
+</body>
+</html>

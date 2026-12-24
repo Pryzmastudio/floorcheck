@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  A COOKIE BAR THAT CALLS ITSELF A DIALOG, in the shadow tree of a consent tool that keeps it closed to scripts. The page
+  around it can be used. axe-core sees the bar, takes it for an open dialog and holds back.
+
+  Expected: aria-hidden-focus for the slide with the hidden link, and as advice page-has-heading-one and landmark-one-main.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a cookie bar in a component</title>
+  <style>
+    body { font: 16px/1.6 Arial, sans-serif; margin: 0; color: #111; background: #fff; }
+    a { color: #003a8c; display: inline-block; min-height: 24px; }
+    section { padding: 24px; }
+    .slide { border: 1px solid #333; padding: 16px; min-height: 180px; }
+  </style>
+</head>
+<body>
+  <section aria-label="News">
+    <h2>Riverton news</h2>
+    <div class="slide"><p>The library opens on Sundays from March on. The rooms on the first floor stay closed until the lift is repaired.</p></div>
+    <div class="slide" aria-hidden="true"><p>The pool is closed for a week. <a href="#pool">Dates of the closure</a></p></div>
+    <p>Everything else is open as usual, from nine in the morning until six in the evening, and on Saturdays until noon.</p>
+  </section>
+  <town-consent><p>This site keeps one cookie.</p></town-consent>
+  <script>
+    document.querySelector('town-consent').attachShadow({ mode: 'closed' }).innerHTML = '<style>div { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 24px; background: #eee; border-top: 1px solid #333; } button { font: inherit; min-height: 28px; padding: 4px 12px; }</style>'
+      + '<div role="dialog" aria-label="Cookies"><slot></slot><button type="button">Agree</button></div>';
+  </script>
+</body>
+</html>

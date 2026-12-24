@@ -1,0 +1,13 @@
+<!doctype html>
+<!--
+  SILENT VIDEO, case "must stay silent": axe-core's question about captions stands.
+  1. Starts muted, but a button turns the sound on.
+  2. Has controls, so the visitor can turn the sound on.
+  3. Muted while it waits for a click: the script behind the button may turn the sound on.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>floorcheck fixture: a video that can be heard</title>
+<style>body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 16px; } video { display: block; width: 100%; max-width: 320px; height: 180px; background: #0b3d91; } button { font: inherit; padding: 8px 16px; }</style></head>
+<body><main><h1>From the council</h1>
+<section><video autoplay muted loop playsinline src="missing-loop.mp4"></video><button type="button">Turn sound on</button></section>
+<section><h2>The mayor speaks</h2><video controls muted src="missing-speech.mp4"></video></section>
+<section><h2>The new pool</h2><video muted playsinline preload="none" src="missing-pool.mp4"></video><button type="button">Play</button></section></main></body></html>

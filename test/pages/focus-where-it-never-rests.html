@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  WHERE IT NEVER RESTS, cases "report", "flag" and "ok".
+
+  A script keeps moving a film behind three links and a belt with three more. None of them
+  says anything in its style when it has the focus. What two pictures of them differ in is
+  the film and the belt, and nobody can tell whether there is a mark among it: that has to be
+  looked at, and must not pass for a mark either.
+
+    Halls, Tickets, Way here    links with a ground of their own, the film runs around them
+    Mills, Yard, Bakery         links that move with the belt
+    Floor plan                  the card around it gets a ring, right under the belt: a mark
+    For the press               far away from all that moves, and nothing marks it
+    The shuttle                 the picture beside it turns each time the link loses the focus. It does
+                                not turn back when the focus returns, so it is no mark
+
+  Expected: focus-indicator-unconfirmed (2.4.7) for the first six and the shuttle, focus-indicator-missing
+  for the press, nothing for the floor plan. auto-motion (2.2.2) for the film and the belt.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: where it never rests</title>
+  <style>
+    body { margin: 0; padding: 16px; font: 16px/24px Arial, sans-serif; color: #111; background: #fff; }
+    h1 { margin: 0 0 16px; font-size: 24px; line-height: 32px; }
+    p { margin: 0; }
+    a { display: inline-block; padding: 2px 6px; color: #0b3d91; background: #fff; }
+    a:focus { outline: none; }
+    .film { padding: 30px 16px; background: repeating-linear-gradient(90deg, #7a4 0, #fff 300px); }
+    .film a { margin-right: 12px; }
+    .belt { margin: 60px 0 0; padding: 6px 20px; background: #eee; }
+    .card { width: 200px; padding: 8px; border: 1px solid #767676; }
+    .card:focus-within { outline: 3px solid #b3005e; }
+    .press { margin-top: 90px; }
+    .shuttle { margin-top: 90px; }
+    .shuttle i { display: inline-block; width: 60px; height: 24px; background: #7a4; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>The fair</h1>
+    <p class="film"><a href="#halls">Halls</a><a href="#tickets">Tickets</a><a href="#way">Way here</a></p>
+    <p class="belt"><a href="#mills">Mills</a><a href="#yard">Yard</a><a href="#bakery">Bakery</a></p>
+    <p class="card"><a href="#plan">Floor plan</a></p>
+    <p class="press"><a href="#press">For the press</a></p>
+    <p class="shuttle"><a href="#shuttle">The shuttle</a><i></i></p>
+  </main>
+  <script>
+    const film = document.querySelector('.film');
+    const belt = document.querySelectorAll('.belt a');
+    setInterval(() => {
+      film.style.backgroundPosition = `${(performance.now() / 5) % 300}px 0`;
+      for (const link of belt) link.style.transform = `translateX(${Math.round(18 * Math.sin(performance.now() / 170))}px)`;
+    }, 30);
+    let turn = 0;
+    document.querySelector('.shuttle a').addEventListener('blur', () => {
+      document.querySelector('.shuttle i').style.background = ['#7a4', '#0b3d91', '#b3005e', '#eee', '#111'][++turn % 5];
+    });
+  </script>
+</body>
+</html>

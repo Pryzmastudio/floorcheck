@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  CHANGE OF CONTEXT ON FOCUS, case "report".
+
+  The list of sections loads another page as soon as it receives focus, before
+  anything is chosen. A keyboard user passing through with Tab is taken away
+  from the page. The link to the map does the same.
+
+  The page also loads itself anew once, on the first key that is pressed. Focus
+  is on the first link by then, which has nothing to do with it.
+
+  Expected: focus-changes-context (3.2.1) for the list and the map, a conformance
+  violation, and nothing for the first link.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: change of context on focus</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    a:focus-visible, select:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    select { font: inherit; min-height: 48px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Change of context on focus</h1>
+    <p><a href="#one">First link</a> and <a href="#two">second link</a>.</p>
+    <p>
+      <label for="sections">Go to section</label>
+      <select id="sections" onfocus="window.location.href = 'keyboard-ok.html'">
+        <option>Services</option>
+        <option>Council</option>
+      </select>
+    </p>
+    <p><a href="#three">Third link</a> and <a href="#four">fourth link</a>.</p>
+    <p><a id="map" href="keyboard-trap.html" onfocus="window.location.href = 'keyboard-trap.html'">Map of the town</a></p>
+  </main>
+  <script>
+    addEventListener('keyup', function () { window.location.href = 'keyboard-ok.html?again'; }, { once: true });
+  </script>
+</body>
+</html>

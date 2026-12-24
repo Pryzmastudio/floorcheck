@@ -1,0 +1,132 @@
+<!doctype html>
+<!--
+  KEYBOARD, case "slideshows that turn by themselves".
+
+  Two slideshows, six slides each, one shown at a time, a new one every 1.6
+  seconds, the second half a beat behind the first. Only the current slide has
+  its link in the tab order; the others are hidden and out of it, which is
+  correct. A slide that becomes current is drawn 0.7 seconds after its link
+  joins the tab order, the way a slide on its way in is cut off or still
+  transparent for a moment. So at almost any instant one of the two current
+  links is a tab stop that cannot be seen yet. Until the slide is drawn, two
+  words stand in its place, so there is as much text on the page at any time.
+  Each slideshow has a button of its own that turns it. It is there from the start,
+  so what a slide holds is never taken for the links of one menu.
+  A press on Tab brings both to rest for ten seconds and draws the slide that is on
+  its way in. So whoever walks through the page meets the same links every time.
+
+  A check that lists such a link and comes back to it two seconds later finds
+  it hidden then as well, because the slideshow has moved on and the link has
+  left the tab order. Script focus still lands on it. Tab never does. It must
+  not be reported, and it must not be listed for review either: it is not a
+  tab stop.
+
+  The menus above the slideshows are what makes a check come back late. Their
+  links are hidden until focus reaches them, and each of the five panels fades
+  in over a third of a second, so looking at them in turn takes about two
+  seconds.
+
+  Expected: no tab-stop-hidden and no tab-stop-hidden-unconfirmed.
+  auto-motion is expected as a flag for both slideshows: they do turn by
+  themselves. The note names the pause button.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: rotating slides</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .show { position: relative; height: 120px; border: 1px solid #555; margin-bottom: 12px; }
+    .slide { position: absolute; inset: 0 0 48px; padding: 8px; opacity: 0; }
+    .next { position: absolute; left: 8px; bottom: 8px; }
+    .slide.on, .show:not(:has(.on)) .wait { opacity: 1; }
+    .slide p { margin: 0 0 4px; }
+    button { font: inherit; padding: 6px 12px; }
+    nav { position: relative; margin-bottom: 12px; }
+    #bar { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .panel { position: absolute; left: 0; top: 100%; z-index: 1; margin: 0; padding: 8px 8px 8px 28px; background: #fff; border: 1px solid #555; opacity: 0; pointer-events: none; transition: opacity 0.35s linear; }
+    #bar > li:focus-within > .panel, .panel.open { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>What is on</h1>
+    <nav aria-label="Main">
+      <ul id="bar">
+        <li><button type="button" aria-expanded="false">Living here</button>
+          <ul class="panel"><li><a href="#more">Garbage and recycling</a></li><li><a href="#more">Water and sewer</a></li></ul></li>
+        <li><button type="button" aria-expanded="false">Getting around</button>
+          <ul class="panel"><li><a href="#more">Roads and sidewalks</a></li><li><a href="#more">Parking</a></li></ul></li>
+        <li><button type="button" aria-expanded="false">Building</button>
+          <ul class="panel"><li><a href="#more">Building permits</a></li><li><a href="#more">Property taxes</a></li></ul></li>
+        <li><button type="button" aria-expanded="false">Recreation</button>
+          <ul class="panel"><li><a href="#more">Parks and trails</a></li><li><a href="#more">Swimming lessons</a></li></ul></li>
+        <li><button type="button" aria-expanded="false">City hall</button>
+          <ul class="panel"><li><a href="#more">Council meetings</a></li><li><a href="#more">Jobs</a></li></ul></li>
+      </ul>
+    </nav>
+    <section aria-label="Events and notices">
+      <div class="show" id="events">
+        <div class="slide wait"><p>One moment.</p><span>Next event</span></div>
+        <div class="slide on"><p>Winter market at the harbour.</p><a href="#more">Market hours</a></div>
+        <div class="slide" aria-hidden="true"><p>Public skating at the arena.</p><a href="#more" tabindex="-1">Skating times</a></div>
+        <div class="slide" aria-hidden="true"><p>Story hour at the library.</p><a href="#more" tabindex="-1">Library programs</a></div>
+        <div class="slide" aria-hidden="true"><p>Seniors lunch on Thursday.</p><a href="#more" tabindex="-1">Lunch details</a></div>
+        <div class="slide" aria-hidden="true"><p>Choir concert at the hall.</p><a href="#more" tabindex="-1">Concert tickets</a></div>
+        <div class="slide" aria-hidden="true"><p>Snowshoe walk on Sunday.</p><a href="#more" tabindex="-1">Walk route</a></div>
+        <button type="button" class="next">Turn to the next event</button>
+      </div>
+      <div class="show" id="notices">
+        <div class="slide wait"><p>One moment.</p><span>Next notice</span></div>
+        <div class="slide on"><p>Water main work on King Street.</p><a href="#more">Road closures</a></div>
+        <div class="slide" aria-hidden="true"><p>Tax bills are due in February.</p><a href="#more" tabindex="-1">Ways to pay</a></div>
+        <div class="slide" aria-hidden="true"><p>Council meets on Monday.</p><a href="#more" tabindex="-1">Meeting agenda</a></div>
+        <div class="slide" aria-hidden="true"><p>Yard waste pickup has ended.</p><a href="#more" tabindex="-1">Collection calendar</a></div>
+        <div class="slide" aria-hidden="true"><p>Overnight parking ban is on.</p><a href="#more" tabindex="-1">Parking rules</a></div>
+        <div class="slide" aria-hidden="true"><p>Dog tags are on sale.</p><a href="#more" tabindex="-1">Buy a tag</a></div>
+        <button type="button" class="next">Turn to the next notice</button>
+      </div>
+      <button type="button" id="pause">Pause slideshows</button>
+    </section>
+    <h2 id="more">More</h2>
+    <p>Details are on the page of each event and notice.</p>
+  </main>
+  <script>
+    document.querySelectorAll('#bar button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var open = button.nextElementSibling.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(open));
+      });
+    });
+    var timers = [];
+    var restUntil = 0;
+    function run(show) {
+      var slides = show.querySelectorAll('.slide:not(.wait)');
+      var at = 0;
+      function turn() {
+        slides[at].classList.remove('on');
+        slides[at].setAttribute('aria-hidden', 'true');
+        slides[at].querySelector('a').tabIndex = -1;
+        at = (at + 1) % slides.length;
+        var next = slides[at];
+        next.removeAttribute('aria-hidden');
+        next.querySelector('a').removeAttribute('tabindex');
+        timers.push(setTimeout(function () { next.classList.add('on'); }, 700));
+      }
+      timers.push(setInterval(function () { if (Date.now() > restUntil) turn(); }, 1600));
+      addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        restUntil = Date.now() + 10000;
+        slides[at].classList.add('on');
+      });
+      show.querySelector('.next').addEventListener('click', turn);
+    }
+    run(document.getElementById('events'));
+    timers.push(setTimeout(function () { run(document.getElementById('notices')); }, 800));
+    document.getElementById('pause').addEventListener('click', function () {
+      timers.forEach(function (t) { clearInterval(t); clearTimeout(t); });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  A FILM WITH CONTROLS THAT FADE when nobody touches it, and come back with the pointer
+  for two seconds and with a key for good.
+
+  The bar is on the page when it opens and is gone half a second later. Whoever
+  comes with Tab sees it again, with a ring. So its buttons are no hidden tab stops, and
+  what they look like half faded, or gone, says nothing about their contrast.
+
+  Expected: no violation. The words on the buttons may be a question.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: controls that fade</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #1b1b1b; background: #fff; }
+    a { color: #0b3d91; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px; }
+    main { max-width: 900px; margin: 0 auto; padding: 16px; }
+    .player { position: relative; width: 480px; max-width: 100%; height: 270px; background: #5a7ea6; }
+    .bar { position: absolute; left: 0; right: 0; bottom: 0; background: #10233f; padding: 8px; transition: opacity .1s; }
+    .player.still .bar { opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .bar button { background: none; border: 0; color: #fff; padding: 8px 12px; font: inherit; }
+    .bar button:focus-visible { outline-color: #ffd54a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>The council on video</h1>
+    <p>Bring a proof of address when you come for a parking permit, a dog licence or a library card. Most of the papers can also be sent in by post, and the answer comes within ten working days. Water and tax bills are sent out twice a year, in March and in September.</p>
+    <p><a href="#news">News</a></p>
+    <div class="player" id="player" role="region" aria-label="Film">
+      <div class="bar"><button type="button">Pause</button><button type="button">Captions</button><button type="button">Full screen</button></div>
+    </div>
+    <p><a href="#minutes">Read the minutes</a></p>
+  </main>
+  <script>
+    (function () {
+      var player = document.getElementById('player');
+      var timer;
+      function wake() { clearTimeout(timer); player.classList.remove('still'); }
+      function rest(ms) { timer = setTimeout(function () { player.classList.add('still'); }, ms); }
+      player.addEventListener('mousemove', function () { wake(); rest(2000); });
+      player.addEventListener('keydown', wake);
+      player.addEventListener('keyup', wake);
+      rest(200);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  MOUSE ONLY (2.1.1), case "must fire", in a long list.
+
+  Sixteen pictures lead where the link next to each of them leads as well: harmless.
+  After them stand sixteen rooms that only the mouse can choose. A list that is cut
+  after fifteen before the harmless ones are taken out names none of the rooms.
+
+  Expected: pointer-target-not-focusable on the first fifteen rooms, with a word
+  about the sixteenth, and on none of the pictures.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: many places to press, the harmless ones first</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+    ul { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; margin: 0; padding: 0; }
+    .thumb { width: 136px; height: 40px; background: #dbe9f4; cursor: pointer; }
+    h2 { width: 136px; font-size: 16px; }
+    a { color: #003a8c; }
+    .room { padding: 12px 20px; background: #0b3d91; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>News and rooms</h1>
+    <ul>
+      <li><div class="thumb" onclick="location.href='news-1.html'"></div><h2><a href="news-1.html">Road works on Mill Street</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-2.html'"></div><h2><a href="news-2.html">Winter hours of the pool</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-3.html'"></div><h2><a href="news-3.html">New bus stop at the station</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-4.html'"></div><h2><a href="news-4.html">The budget is open for comments</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-5.html'"></div><h2><a href="news-5.html">A reading room for the library</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-6.html'"></div><h2><a href="news-6.html">Trees are planted on Saturday</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-7.html'"></div><h2><a href="news-7.html">The bridge is closed for two weeks</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-8.html'"></div><h2><a href="news-8.html">Tax bills are in the mail</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-9.html'"></div><h2><a href="news-9.html">Summer jobs for students</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-10.html'"></div><h2><a href="news-10.html">Licences for dogs</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-11.html'"></div><h2><a href="news-11.html">The market moves to the square</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-12.html'"></div><h2><a href="news-12.html">The water main is repaired</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-13.html'"></div><h2><a href="news-13.html">The rink opens</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-14.html'"></div><h2><a href="news-14.html">The council meets on Monday</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-15.html'"></div><h2><a href="news-15.html">Yard waste is picked up</a></h2></li>
+      <li><div class="thumb" onclick="location.href='news-16.html'"></div><h2><a href="news-16.html">A concert at the hall</a></h2></li>
+    </ul>
+    <p id="chosen">No room is chosen.</p>
+    <ul>
+      <li><div class="room" id="room-1">Blue room</div></li>
+      <li><div class="room" id="room-2">Green room</div></li>
+      <li><div class="room" id="room-3">Red room</div></li>
+      <li><div class="room" id="room-4">Small hall</div></li>
+      <li><div class="room" id="room-5">Large hall</div></li>
+      <li><div class="room" id="room-6">Kitchen</div></li>
+      <li><div class="room" id="room-7">Studio</div></li>
+      <li><div class="room" id="room-8">Workshop</div></li>
+      <li><div class="room" id="room-9">Terrace</div></li>
+      <li><div class="room" id="room-10">Garden</div></li>
+      <li><div class="room" id="room-11">Library</div></li>
+      <li><div class="room" id="room-12">Gallery</div></li>
+      <li><div class="room" id="room-13">Cellar</div></li>
+      <li><div class="room" id="room-14">Attic</div></li>
+      <li><div class="room" id="room-15">Office</div></li>
+      <li><div class="room" id="room-16">Garage</div></li>
+    </ul>
+  </main>
+  <script>
+    document.querySelectorAll('.room').forEach(function (room) {
+      room.addEventListener('click', function () { document.getElementById('chosen').textContent = 'You have chosen: ' + room.textContent; });
+    });
+  </script>
+</body>
+</html>

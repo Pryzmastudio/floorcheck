@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  FOCUS HELD BY A LAYER, case "needs review".
+
+  A fixed panel is shown on load and pulls focus back whenever it leaves. It has
+  no dialog role and Escape does nothing. Whether that is a keyboard trap
+  depends on whether one of its buttons closes it, which pressing keys other
+  than Tab and Escape would be needed to learn.
+
+  Expected: focus-held-by-overlay as a flag, never a conformance violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus held by a layer</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .panel { position: fixed; left: 16px; right: 16px; bottom: 16px; background: #fff; border: 2px solid #111; padding: 16px; }
+    button { min-width: 48px; min-height: 48px; font: inherit; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Focus held by a layer</h1>
+    <p><a href="#one">First link</a>, <a href="#two">second link</a>, <a href="#three">third link</a>
+      and <a href="#four">fourth link</a>.</p>
+  </main>
+  <div class="panel" id="panel">
+    <p>We use cookies.</p>
+    <button type="button">Settings</button>
+    <button type="button">Accept</button>
+  </div>
+  <script>
+    (function () {
+      var panel = document.getElementById('panel');
+      var first = panel.querySelector('button');
+      document.addEventListener('focusin', function (e) {
+        if (!panel.contains(e.target)) first.focus();
+      });
+    })();
+  </script>
+</body>
+</html>

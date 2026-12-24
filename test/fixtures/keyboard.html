@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  What only real key presses find. Each problem here passes axe-core.
+
+  Planted:
+  - the bar at the top lies over the first links once the page has scrolled (2.4.11);
+  - "Tickets" loses its outline and gets nothing instead (2.4.7);
+  - "Groups" gets a ring of 1.3:1 (1.4.11);
+  - a link that nobody can see takes the focus (2.4.7);
+  - the last field keeps Tab for itself (2.1.2).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Museum visits</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; padding: 120px 16px 1000px; background: #fff; color: #111; }
+    .bar { position: fixed; top: 0; left: 0; right: 0; height: 100px; background: #10233f; color: #fff; padding: 0 16px; }
+    a { color: #0b3d91; display: inline-block; min-height: 24px; }
+    a:focus-visible, textarea:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    #tickets { outline: none; }
+    #groups:focus-visible { outline: 3px solid #e2e2e2; }
+    #unseen { opacity: 0; }
+    .far { height: 1400px; }
+    textarea { display: block; box-sizing: border-box; width: 280px; height: 80px; font: inherit; }
+  </style>
+</head>
+<body>
+  <div class="bar">Museum visits</div>
+  <main>
+    <h1>Museum visits</h1>
+    <p><a id="tickets" href="#t">Tickets and prices</a></p>
+    <p><a id="groups" href="#g">Visits for groups</a></p>
+    <p><a id="unseen" href="#u">Last year's programme</a></p>
+    <div class="far"></div>
+    <p><a href="#h">Opening hours</a></p>
+    <p><a id="covered" href="#w">Way to the museum</a></p>
+    <label for="note">Leave a note</label>
+    <textarea id="note"></textarea>
+  </main>
+  <script>
+    document.getElementById('covered').addEventListener('focus', function () {
+      window.scrollTo(0, this.getBoundingClientRect().top + window.scrollY - 40);
+    });
+    document.getElementById('note').addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') e.preventDefault();
+    });
+  </script>
+</body>
+</html>

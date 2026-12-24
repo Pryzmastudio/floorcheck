@@ -1,0 +1,11 @@
+<!doctype html>
+<!--
+  SILENT VIDEO, case "must fire" (flag, 1.2.1).
+  A loop behind the greeting: muted, no controls, no button for sound. axe-core asks for captions; there is nothing to caption.
+  The question that is left is whether it shows anything the text does not say. The button pauses it and has nothing to do with sound.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>floorcheck fixture: a video without sound</title>
+<style>body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 16px; } video { display: block; width: 100%; max-width: 320px; height: 180px; background: #0b3d91; } button { font: inherit; padding: 8px 16px; }</style></head>
+<body><main><h1>Welcome to the town</h1>
+<section><div class="picture"><div class="video"><video autoplay muted loop playsinline><source src="missing-loop.mp4" type="video/mp4"></video></div></div><button type="button">Pause video</button></section>
+<p>Everything the town does for you, on one page.</p></main></body></html>

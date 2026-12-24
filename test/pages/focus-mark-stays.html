@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  FOCUS MARK that stays where it is when the focus is taken away.
+
+  A script moves one ring to whatever gets the focus and leaves it at the last, and
+  a line under the menu goes from item to item in the same way. The window looks the
+  same with focus on the element and with focus on nothing, and yet anybody can see
+  where the focus is. With focus on another element the ring is there and not here.
+
+  Silent: the menu, #a, #b, and far down the page #g and #h.
+  To be looked at: #c and #d, whose ring is a pale one, 1.5:1.
+  Reported: #e, #f and far down #i, which the script leaves out. The ring stays at the
+  element before, and nothing shows that the focus has gone on. And #k: the bar beside it
+  is away only while #j has the focus, so it is not left behind there. For #j itself that
+  is a sign, though a poor one: something changes when the focus comes, and changes back.
+
+  Expected: focus-indicator-missing for e, f, i and k, focus-mark-faint-unconfirmed for
+  c and d, nothing else.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a ring that goes from one to the next</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    nav { position: relative; display: flex; gap: 4px; border-bottom: 1px solid #767676; }
+    a { color: #0b3d91; outline: none; }
+    nav a { padding: 8px 10px; text-decoration: none; }
+    p { margin: 16px 0; }
+    #line { position: absolute; bottom: 0; left: 0; width: 0; height: 4px; background: #b3005e; transition: left .2s, width .2s; }
+    #ring { position: absolute; display: none; border: 3px solid #b3005e; pointer-events: none; transition: all .15s; }
+    .gap { height: 1500px; }
+    #k { position: relative; }
+    #k::before { content: ""; position: absolute; left: -8px; top: 2px; width: 4px; height: 14px; background: #b3005e; }
+    p:has(#j:focus) + p #k::before { visibility: hidden; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#prices">Prices</a><a href="#contact">Contact</a><span id="line"></span></nav>
+  <main>
+    <h1>Rooms for rent</h1>
+    <p><a class="marked" id="a" href="#hall">The hall</a></p>
+    <p><a class="marked" id="b" href="#kitchen">The kitchen</a></p>
+    <p><a class="marked pale" id="c" href="#garden">The garden room</a></p>
+    <p><a class="marked pale" id="d" href="#workshop">The workshop</a></p>
+    <p><a id="e" href="#rules">House rules</a></p>
+    <p><a id="f" href="#keys">Where to get the keys</a></p>
+    <div class="gap"></div>
+    <p><a class="marked" id="g" href="#caretaker">Ask the caretaker</a></p>
+    <p><a class="marked" id="h" href="#map">Way to the house</a></p>
+    <p><a id="i" href="#bus">Bus times</a></p>
+    <p><a id="j" href="#bikes">Room for bikes</a></p>
+    <p><a id="k" href="#bins">Bins and paper</a></p>
+  </main>
+  <div id="ring"></div>
+  <script>
+    (function () {
+      var line = document.getElementById('line');
+      var ring = document.getElementById('ring');
+      document.querySelectorAll('nav a').forEach(function (a) {
+        a.addEventListener('focus', function () { line.style.left = a.offsetLeft + 'px'; line.style.width = a.offsetWidth + 'px'; });
+      });
+      document.querySelectorAll('.marked').forEach(function (a) {
+        a.addEventListener('focus', function () {
+          var r = a.getBoundingClientRect();
+          ring.style.display = 'block';
+          ring.style.borderColor = a.classList.contains('pale') ? '#cfd6de' : '#b3005e';
+          ring.style.left = (r.left + scrollX - 6) + 'px';
+          ring.style.top = (r.top + scrollY - 6) + 'px';
+          ring.style.width = (r.width + 6) + 'px';
+          ring.style.height = (r.height + 6) + 'px';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

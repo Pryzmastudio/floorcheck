@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  FOCUS MARKS below a banner that takes up half of the window. Clouds run along its upper
+  edge all the time, and the rest of it stands still.
+
+  - two links beside a picture that shows where they lead. When the focus leaves, the picture
+    goes blank, and a moment later the usual one is back. That happens once and is no
+    film: for a person (focus-indicator-unconfirmed). They come first, because the longer a
+    window has been watched, the less a single change in it says;
+  - three links that show nothing themselves. A line at the bottom of the banner goes along
+    with the focus. It lies in the tile in which something moves, and does not move by itself:
+    for a person as well.
+
+  Expected: focus-indicator-unconfirmed five times, and a question about the clouds
+  (auto-motion).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: clouds in a banner</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; }
+    a { color: #0b3d91; }
+    a:focus { outline: none; }
+    .banner { position: relative; height: 50vh; background: #eef4f8; }
+    .line { position: absolute; left: 16px; bottom: 32px; width: 60px; height: 4px; background: #10233f; visibility: hidden; }
+    .days { display: flex; gap: 12px; height: 48px; padding: 0 16px; }
+    .days a { width: 72px; }
+    body:has(#today:focus) .line { visibility: visible; }
+    body:has(#tonight:focus) .line { visibility: visible; left: 100px; }
+    body:has(#sunday:focus) .line { visibility: visible; left: 184px; }
+    .places { position: relative; height: 80px; margin-top: 72px; padding: 0 16px; }
+    .places a { display: block; width: 120px; min-height: 24px; margin-bottom: 12px; }
+    .picture { position: absolute; top: 0; right: 16px; width: 64px; height: 64px; background: #1e8449; }
+    h1, p { margin: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="banner"><div class="line"></div></div>
+    <div class="places">
+      <a id="museum" href="#p1">Museum</a>
+      <a id="harbour" href="#p2">Harbour</a>
+      <div class="picture"></div>
+    </div>
+    <div class="days"><a id="today" href="#d1">Today</a><a id="tonight" href="#d2">Tonight</a><a id="sunday" href="#d3">Sunday</a></div>
+    <h1>Town of Northfield</h1>
+    <p>The office is open on weekdays.</p>
+  </main>
+  <script>
+    var banner = document.querySelector('.banner');
+    // It moves on with every frame, and its stripes are narrow and of many widths: no part of it ever looks the same twice.
+    var stripes = [];
+    for (var x = 0, i = 0, n = 1; x < 9000; i++) {
+      n = (n * 75 + 74) % 65537;
+      var wide = 5 + n % 8;
+      stripes.push((i % 2 ? '#c9dbe6 ' : '#ffffff ') + x + 'px ' + (x + wide) + 'px');
+      x += wide;
+    }
+    banner.style.background = 'linear-gradient(90deg, ' + stripes.join(', ') + ') 0 0 / 9000px 32px repeat-x #eef4f8';
+    var frame = 0;
+    (function run() {
+      banner.style.backgroundPosition = -(++frame * 2 % 8000) + 'px 0';
+      requestAnimationFrame(run);
+    })();
+    var picture = document.querySelector('.picture');
+    var soon = null;
+    [['museum', '#c0392b'], ['harbour', '#1f618d']].forEach(function (place) {
+      var link = document.getElementById(place[0]);
+      link.addEventListener('focus', function () { clearTimeout(soon); picture.style.background = place[1]; });
+      link.addEventListener('blur', function () {
+        clearTimeout(soon);
+        picture.style.background = '#fff';
+        soon = setTimeout(function () { picture.style.background = '#1e8449'; }, 450);
+      });
+    });
+  </script>
+</body>
+</html>

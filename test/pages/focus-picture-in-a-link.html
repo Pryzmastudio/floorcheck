@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+  A PICTURE IN A LINK, cases "report" and "ok".
+
+  The box of a link is as high as a line of words, whatever stands in that line. Nothing on
+  this page scrolls, and a panel about cookies lies over the middle of it.
+
+    upper row   a picture in the line: the ring goes around the picture. The same link around
+                a picture that is a block, and around a card that is one two levels further
+                in: there the browser draws the ring around nothing
+    lower row   two pictures, one with a word below it, whose lines are under the panel while
+                the better half of the picture is in plain view. Then two that lie under the
+                panel with all they have; of the first a hint that nobody sees reaches out
+
+  Expected: focus-indicator-missing (2.4.7) for the second and the third of the upper row,
+  focus-obscured (2.4.11) for the third and the fourth of the lower row, nothing else.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a picture in a link</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.4 Arial, sans-serif; color: #111; background: #fff; }
+    main { position: relative; height: 100vh; overflow: hidden; }
+    h1 { margin: 0; padding: 8px 16px; font-size: 18px; }
+    p { position: absolute; margin: 0; }
+    a { color: #0b3d91; }
+    a:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    a img { width: 58px; height: 100px; }
+    .block img { display: block; }
+    .card span span { display: block; width: 100px; padding: 8px; border: 1px solid #333; }
+    .hint { position: absolute; left: 0; bottom: 100%; height: 60px; width: 58px; opacity: 0; }
+    .cookies { position: fixed; left: 0; right: 0; top: 230px; height: 230px; padding: 150px 16px 0; background: #fff; border: 1px solid #333; }
+    .cookies button { font: inherit; padding: 8px 16px; background: #0b3d91; color: #fff; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Places in town</h1>
+    <p style="left: 16px; top: 44px"><a href="#hall"><img alt="Town hall" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 100'%3E%3Crect width='58' height='100' fill='%23335'/%3E%3C/svg%3E"></a></p>
+    <p style="left: 96px; top: 44px" class="block"><a href="#pool"><img alt="Pool" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 100'%3E%3Crect width='58' height='100' fill='%23335'/%3E%3C/svg%3E"></a></p>
+    <p style="left: 176px; top: 44px" class="card"><a href="#stage"><span><span>The stage by the river</span></span></a></p>
+    <p style="left: 16px; top: 160px"><a href="#mill"><img alt="Mill" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 100'%3E%3Crect width='58' height='100' fill='%23353'/%3E%3C/svg%3E"></a></p>
+    <p style="left: 96px; top: 160px; width: 58px"><a href="#park"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 100'%3E%3Crect width='58' height='100' fill='%23353'/%3E%3C/svg%3E"> Park</a></p>
+    <p style="left: 176px; top: 244px"><a href="#museum"><img alt="Museum" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 100'%3E%3Crect width='58' height='100' fill='%23353'/%3E%3C/svg%3E"><span class="hint">Open today</span></a></p>
+    <p style="left: 246px; top: 244px; width: 58px"><a href="#school"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 100'%3E%3Crect width='58' height='100' fill='%23353'/%3E%3C/svg%3E"> School</a></p>
+  </main>
+  <div class="cookies"><button type="button">Close this message</button></div>
+</body>
+</html>

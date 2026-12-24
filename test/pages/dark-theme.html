@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  DARK THEME, case "must fire".
+
+  The page follows the setting of the computer. In the light theme every text passes.
+  In the dark one:
+  - .note     keeps a grey that was chosen for paper: 1.9:1 on #121212;
+  - #q        the hint in the search field is as dark as the field;
+  - .band     stands on a gradient, readable at one end and not at the other;
+  - .weak     fails in both themes and is told once, by color-contrast.
+
+  Expected: dark-theme-contrast for .note and #q, dark-theme-contrast-unconfirmed
+  for .band, color-contrast for .weak.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: text that is lost in the dark theme</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 24px; background: #fff; color: #111; }
+    a { color: #0b3d91; }
+    .note { color: #4a4a4a; }
+    .weak { color: #a6a6a6; }
+    input { font: inherit; width: 260px; padding: 10px; background: #fff; border: 1px solid #555; color: inherit; }
+    input::placeholder { color: #595959; opacity: 1; }
+    .band { padding: 8px; background: #eef2f7; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #121212; color: #eee; }
+      a { color: #9cc4ff; }
+      .weak { color: #4d4d4d; }
+      .band { color: #8a8a8a; background: linear-gradient(90deg, #121212, #4a4a4a); }
+      input { background: #1c1c1c; border-color: #999; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Library hours</h1>
+    <p>The library is open from Tuesday to Saturday. <a href="#hours">See all hours</a></p>
+    <p class="note">On public holidays all branches stay closed.</p>
+    <p class="weak">Last changed in December.</p>
+    <p class="band">Books can be returned at any hour through the hatch next to the main entrance, and nobody has to ring the bell for that.</p>
+    <p><label for="q">Search the catalogue</label><br><input id="q" type="text" placeholder="Title or author"></p>
+  </main>
+</body>
+</html>

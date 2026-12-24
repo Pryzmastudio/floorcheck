@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  REFLOW, case "needs review": content wholly outside, and no way to get there.
+
+  The page of reflow-outside.html with overflow-x: hidden on the body, so it does not
+  scroll sideways. What stands outside is lost, unless a script brings it in, and that
+  is for a person to see. A plan and an embedded page lose their right half.
+
+  Expected: reflow-content-cut for review at 320 pixels, on the two hours, the two
+  entries of the menu, the plan and the embedded page. The closed panel and the
+  picture without a meaning are not named.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: content that is out of reach in a narrow window</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; overflow-x: hidden; }
+    .row { display: flex; }
+    .row b { flex: 0 0 320px; }
+    .row span { white-space: nowrap; }
+    ul { display: flex; list-style: none; margin: 16px 0; padding: 0; }
+    .menu li { flex: 0 0 168px; }
+    img, iframe { display: block; border: 0; margin: 0 0 16px; }
+    .panel { position: absolute; left: 340px; width: 300px; background: #eee; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a href="#permits">Permits</a></li>
+      <li><a href="#council">Council</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Town hall</h1>
+    <p>Both offices are closed on public holidays. Bring the letter you were sent and a document with a photograph.</p>
+    <div class="row"><b>Counter for permits</b><span id="permits-hours">9 to 16</span></div>
+    <div class="row"><b>Counter for taxes</b><span id="taxes-hours">10 to 18</span></div>
+    <img id="plan" width="600" height="80" alt="Plan of the ground floor: permits on the left, taxes on the right" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='80'%3E%3Crect width='600' height='80' fill='%23dbe9f4'/%3E%3C/svg%3E">
+    <img id="border" width="600" height="8" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='8'%3E%3Crect width='600' height='8' fill='%230b3d91'/%3E%3C/svg%3E">
+    <iframe id="queue" title="People waiting now" width="600" height="80" srcdoc="&lt;!doctype html&gt;&lt;html lang='en'&gt;&lt;title&gt;Waiting&lt;/title&gt;&lt;main&gt;&lt;h1&gt;Four people are waiting&lt;/h1&gt;&lt;/main&gt;"></iframe>
+  </main>
+  <div class="panel"><p>Filter by date, by place and by the kind of event.</p></div>
+</body>
+</html>

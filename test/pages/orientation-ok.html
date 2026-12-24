@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  ORIENTATION, case "must stay silent".
+
+  - A decorative label is turned a quarter turn at narrow widths only. It is a
+    part of the page, not the page.
+  - A notice with a button covers the viewport in landscape. It can be operated
+    and closed, so it is not a message that replaces the page.
+  - The layout changes between orientations, as any responsive page does.
+
+  Expected: nothing from the orientation check.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: orientation ok</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px 16px 16px 56px; }
+    .side { position: absolute; left: 0; top: 0; width: 300px; height: 40px; background: #10233f; color: #fff; padding: 8px; box-sizing: border-box; }
+    @media (max-width: 600px) {
+      .side { transform: rotate(90deg) translate(0, -40px); transform-origin: left top; }
+    }
+    .notice { display: none; }
+    @media (orientation: landscape) and (max-height: 600px) {
+      .notice { display: block; position: fixed; inset: 0; background: #fff; padding: 24px; }
+    }
+    .cols { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (orientation: landscape) { .cols { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="side">City of Example</div>
+  <div class="notice" role="dialog" aria-modal="true" aria-label="Notice">
+    <p>The pool is closed on Monday for maintenance.</p>
+    <button type="button">Close</button>
+  </div>
+  <main>
+    <h1>Parks and trails</h1>
+    <div class="cols">
+      <p>The city looks after forty parks, twelve playgrounds and sixty kilometres of trails along the river.</p>
+      <p>Trails are open from dawn to dusk. Dogs are welcome on a leash everywhere except the nature reserve.</p>
+    </div>
+    <p><a href="#map">Open the trail map</a></p>
+    <h2 id="map">Trail map</h2>
+    <p>The map shows parking, washrooms, drinking water and the sections that are cleared in winter.</p>
+  </main>
+</body>
+</html>

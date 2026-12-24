@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  WHAT AXE-CORE ASKS AND THE PAGE ANSWERS, both cases.
+
+  Questions that stay:
+  - #lost      a menu button that names a menu which is not on the page;
+  - the field in #site, which has two labels, because two fields share one id;
+  - #hours     a large line in bold that looks like a heading;
+  - #letters   the same with short words only.
+
+  Questions the page has the answer to, which must not be asked:
+  - #there     a menu button whose menu is on the page. axe-core asks whether it is, for
+               every button that opens a menu;
+  - the field in #here: both labels go to the first field, so it has none and not two;
+  - the prices, which are large and are no headings.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: questions the page can answer</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+    button, input { font: inherit; min-height: 44px; padding: 8px 16px; box-sizing: border-box; }
+    a { color: #003a8c; }
+    #hours, #letters { font-size: 22px; font-weight: bold; margin: 16px 0 0; }
+    .price { font-size: 24px; font-weight: bold; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <button type="button" id="there" aria-haspopup="true" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button type="button" id="lost" aria-haspopup="true" aria-expanded="false" aria-controls="languages">Languages</button>
+    <nav id="menu" aria-label="Main" hidden><a href="#news">News</a></nav>
+    <form role="search" aria-label="Site" id="site" action="#a"><label for="s">Search the site</label> <input type="search" id="s" name="s"> <button>Go</button></form>
+  </header>
+  <main>
+    <h1>Hall for rent</h1>
+    <form role="search" aria-label="Rooms" id="here" action="#b"><label for="s">Search the rooms</label> <input type="search" id="s" name="s" aria-label="Search the rooms"> <button>Search</button></form>
+    <p id="hours">Hours and keys</p>
+    <p>The key is handed out at the desk from eight in the morning, and it goes back there by ten in the evening.</p>
+    <p id="letters">A to Z</p>
+    <p>Every room by its name, with the floor it is on and the way to the lift.</p>
+    <h2 id="news">Prices</h2>
+    <p class="price">900 €</p>
+    <p>Small hall, for a day, with chairs for forty people and the kitchen next to it.</p>
+    <p class="price">1 400 €</p>
+    <p>Large hall, for a day, with chairs for two hundred people and a stage.</p>
+  </main>
+  <script>
+    document.getElementById('there').addEventListener('click', function () {
+      var menu = document.getElementById('menu');
+      menu.hidden = !menu.hidden;
+      this.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+  </script>
+</body>
+</html>

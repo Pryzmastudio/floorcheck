@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  A RING AROUND A BLOCK, cases "report", "flag" and "ok".
+
+  Every card here is a block in a link, and most of the links stand in the line. Whatever the
+  style sheet gives such a link for the focus goes along its lines, and a block leaves of them
+  two empty ends.
+
+    shadow     a dark ring made of a shadow: a dot at the upper and one at the lower left
+               corner of the card, and nothing else
+    ground     another colour behind the link: nothing at all
+    none       the outline taken away. The link turns red, but it is not underlined, and the
+               words in the card have a colour of their own
+    pale       a shadow so pale that not even the dots can be made out
+
+  In plain view: the same dark ring around a link that is a box itself, around the words that
+  stand before the card in one link, together with a card that changes its own border, and the
+  ring of the browser, which does go around the card.
+
+  Expected: focus-mark-cut (2.4.7) for the two with the shadow, for a person to look at.
+  focus-indicator-missing (2.4.7) for the two with the ground, because they hold a block, and
+  for the one with none, because of the line that takes the outline away. focus-mark-faint
+  (1.4.11) for the pale one. Nothing for the other four.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a ring around a block</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px 24px; font: 16px/1.5 Arial, sans-serif; color: #111; background: #fff; }
+    h1 { margin: 0 0 16px; font-size: 24px; }
+    p { margin: 0 0 20px; }
+    a { color: #0b3d91; }
+    .card { display: block; width: 220px; padding: 7px 12px; border: 1px solid #767676; }
+    .box { display: inline-block; }
+    .shadow:focus-visible { outline: none; box-shadow: 0 0 0 3px #b3005e; }
+    .ground:focus-visible { outline: none; background: #ffbf47; }
+    .none { text-decoration: none; }
+    .none .card { color: #111; }
+    .none:focus-visible { outline: none; color: #b3005e; }
+    .pale .card { border-color: transparent; }
+    .pale:focus-visible { outline: none; box-shadow: 0 0 0 4px #ffd9ec; }
+    .border:focus-visible .card { border-color: #b3005e; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>What is on in June</h1>
+    <p><a class="shadow box" href="#fair"><span class="card">The fair</span></a></p>
+    <p><a class="shadow" href="#boats"><span class="card">Boats on the lake</span></a></p>
+    <p><a class="shadow" href="#choir"><span class="card">The choir by the river</span></a></p>
+    <p><a class="ground" href="#film"><span class="card">A film in the park</span></a></p>
+    <p><a class="ground" href="#walk"><span class="card">A walk through the old town</span></a></p>
+    <p><a class="none" href="#market"><span class="card">The market</span></a></p>
+    <p><a class="pale" href="#race"><span class="card">The race</span></a></p>
+    <p><a class="shadow" href="#dance">New this year <span class="card">Dance in the square</span></a></p>
+    <p><a class="shadow border" href="#books"><span class="card">Books for a dollar</span></a></p>
+    <p><a href="#fireworks"><span class="card">Fireworks</span></a></p>
+  </main>
+</body>
+</html>

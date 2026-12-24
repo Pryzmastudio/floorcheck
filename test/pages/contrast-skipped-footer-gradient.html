@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  CONTRAST RE-VERIFICATION, case "must go to needs-review".
+
+  Same skipped footer, so axe-core again reports a violation against the white
+  page. This footer is painted with a gradient that runs from dark to light
+  behind the link: the link passes over the dark end and fails over the light
+  end. Neither "violation" nor "fine" is a defensible automatic answer.
+
+  Expected: color-contrast leaves conformance and lands in needs-review.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: skipped footer, gradient background</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    header, main { padding: 16px; }
+    .filler { height: 2400px; }
+    #site-footer { background: linear-gradient(90deg, #00332f 0, #7fa8a3 260px); color: #fff; padding: 15px;
+      content-visibility: auto; contain-intrinsic-size: auto 500px; }
+    .footer-block { height: 640px; }
+    .footer-navigation a { color: #b3cbc9; font-size: 13px; font-weight: 700; display: inline-block; padding: 8px 0; }
+  </style>
+</head>
+<body>
+  <header><h1>Skipped footer, gradient background</h1></header>
+  <main>
+    <p>Page content.</p>
+    <div class="filler"></div>
+  </main>
+  <footer id="site-footer">
+    <div class="footer-block"></div>
+    <nav class="footer-navigation" aria-label="Footer">
+      <a href="https://example.com/accessibility">Accessibility statement and feedback</a>
+    </nav>
+  </footer>
+</body>
+</html>

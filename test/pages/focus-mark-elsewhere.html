@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  FOCUS MARKS (1.4.11, 2.4.7) on a page where something changes far away from the
+  focus, and not because of where it is: a counter goes up whenever focus leaves
+  a link. Two pictures of the window differ, and the difference is no mark: with
+  the focus back on the link the window does not look as it did before.
+
+  Expected:
+  - #a no mark at all: for a person (focus-indicator-unconfirmed), not silence;
+  - #b pale outline: a violation, the counter has no part in it;
+  - #c strong outline: nothing;
+  - the links in the two panels nobody sees: violations (tab-stop-hidden), also
+    the second one, for which the counter has moved on already.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: something else changes with the focus</title>
+  <style>
+    body { font: 16px/1.5 Arial, sans-serif; margin: 0; color: #111; background: #fff; }
+    main { padding: 120px 24px 24px; }
+    a { color: #003a8c; display: inline-block; padding: 8px 12px; min-height: 24px; }
+    #a:focus, .panel a:focus { outline: none; }
+    #b:focus { outline: 3px solid #ffd08a; }
+    #c:focus { outline: 3px solid #1b1b1b; }
+    .counter { position: absolute; right: 16px; top: 12px; font: bold 40px/1.2 Arial, sans-serif; }
+    .panel { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div class="counter">0</div>
+  <main>
+    <h1>Bus lines</h1>
+    <p><a id="a" href="#north">Line to the north of the town</a></p>
+    <p><a id="b" href="#south">Line to the harbour</a></p>
+    <p><a id="c" href="#night">Night buses</a></p>
+    <div class="panel"><a href="#old">Timetable of last year</a></div>
+    <div class="panel two"><a href="#test">Page for tests</a></div>
+  </main>
+  <script>
+    const counter = document.querySelector('.counter');
+    let left = 0;
+    addEventListener('focusout', () => { left += 1; counter.textContent = left; });
+  </script>
+</body>
+</html>

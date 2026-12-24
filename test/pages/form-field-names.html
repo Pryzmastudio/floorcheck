@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  FIELDS NAMED LIKE PARTS OF THE FORM.
+
+  On a form, `form.children` is the field of that name when it has one, and so are
+  `form.id`, `form.title`, `form.style` and the rest. Every booking form asks for
+  children. A check that walks the page by such names loses its way inside the form,
+  or breaks off there.
+
+  Expected: two pale paragraphs, one of them on a layer of its own, and two days
+  that answer the mouse only. The same as in a form with other names. The card
+  with the prices goes where a link of the page goes, so it is no barrier.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: fields named like parts of the form</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .pale { color: #9a9a9a; }
+    .card { position: relative; padding: 8px; }
+    .card::before { content: ""; position: absolute; inset: 0; background: #eee; }
+    .card span { position: relative; }
+    .day { display: inline-block; padding: 14px; border: 1px solid #555; cursor: pointer; }
+    input, button { font: inherit; min-height: 32px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Rooms by the river</h1>
+    <form action="#" method="get">
+      <p class="pale">Rooms are free on weekdays until the end of March.</p>
+      <p class="pale card"><span>Breakfast is served from seven to ten.</span></p>
+      <div class="day">Monday</div>
+      <div class="day">Tuesday</div>
+      <div class="day" onclick="window.location.href='#prices'">Prices of the rooms</div>
+      <p><label>Adults <input type="number" name="adults" min="1"></label></p>
+      <p><label>Children <input type="number" name="children" min="0"></label></p>
+      <p><label>Your title <input type="text" name="title"></label></p>
+      <p><label>Your name <input type="text" name="name"></label></p>
+      <p><label>Style of the room <input type="text" name="style"></label></p>
+      <p><label>Length of the stay <input type="text" name="length"></label></p>
+      <input type="hidden" name="id" value="7">
+      <p><button type="submit">Search for rooms</button></p>
+    </form>
+    <p><a href="#prices">What the rooms cost</a></p>
+    <h2 id="prices">Prices</h2>
+  </main>
+  <script>
+    document.querySelectorAll('.day:not([onclick])').forEach(function (day) {
+      day.addEventListener('click', function () { day.classList.toggle('chosen'); });
+    });
+  </script>
+</body>
+</html>

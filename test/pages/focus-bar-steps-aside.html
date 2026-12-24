@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  FOCUS UNDER A FIXED BAR, case "must stay silent".
+
+  A fixed, opaque bar at the bottom. A script looks where focus went and, a
+  fifth of a second later, slides the bar out of the window when the focused link
+  lies under it. For a moment the link is covered; what the user is left with is
+  a link in plain sight.
+
+  Expected: no focus-obscured.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a bar that steps aside</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    a:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { height: 36px; line-height: 36px; }
+    #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 120px; background: #10233f; color: #fff; padding: 0 16px; line-height: 120px; }
+    #bar.away { transform: translateY(100%); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sections</h1>
+    <ul>
+      <li><a href="#s1">Section 1</a></li>
+      <li><a href="#s2">Section 2</a></li>
+      <li><a href="#s3">Section 3</a></li>
+      <li><a href="#s4">Section 4</a></li>
+      <li><a href="#s5">Section 5</a></li>
+      <li><a href="#s6">Section 6</a></li>
+      <li><a href="#s7">Section 7</a></li>
+      <li><a href="#s8">Section 8</a></li>
+      <li><a href="#s9">Section 9</a></li>
+      <li><a href="#s10">Section 10</a></li>
+      <li><a href="#s11">Section 11</a></li>
+      <li><a href="#s12">Section 12</a></li>
+      <li><a href="#s13">Section 13</a></li>
+      <li><a href="#s14">Section 14</a></li>
+      <li><a href="#s15">Section 15</a></li>
+      <li><a href="#s16">Section 16</a></li>
+      <li><a href="#s17">Section 17</a></li>
+      <li><a href="#s18">Section 18</a></li>
+      <li><a href="#s19">Section 19</a></li>
+      <li><a href="#s20">Section 20</a></li>
+      <li><a href="#s21">Section 21</a></li>
+      <li><a href="#s22">Section 22</a></li>
+      <li><a href="#s23">Section 23</a></li>
+      <li><a href="#s24">Section 24</a></li>
+      <li><a href="#s25">Section 25</a></li>
+      <li><a href="#s26">Section 26</a></li>
+      <li><a href="#s27">Section 27</a></li>
+      <li><a href="#s28">Section 28</a></li>
+      <li><a href="#s29">Section 29</a></li>
+      <li><a href="#s30">Section 30</a></li>
+    </ul>
+  </main>
+  <div id="bar">We use cookies to count visits.</div>
+  <script>
+    var bar = document.getElementById('bar');
+    document.addEventListener('focusin', function (e) {
+      setTimeout(function () {
+        bar.classList.toggle('away', e.target.getBoundingClientRect().bottom > window.innerHeight - 120);
+      }, 200);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  CONTRAST IN A HEADER THAT TURNS. As the page opens, the header is clear and its white links lie on the picture, which is
+  dark on the left and pale on the right. As soon as one scrolls, the header gets a white ground and dark links, the
+  picture goes dark, and all of them are easy to read. What counts is the page as it opens.
+
+  - #rooms  white on the dark side, 12:1 and more;
+  - #spa    white on the pale side, 1.2:1 at best;
+  - #food   white, and the picture changes under it: from 9:1 at its first letter to less than 2:1 at its last. Once the
+            header has turned it would pass at 15:1;
+  - #boat   white at the lower edge of the picture, which changes under it as well. In the middle of the window it would
+            lie on the dark one;
+  - #offer  white on a dark gradient further down, 8:1 and more. To measure it the page is scrolled, and the header turns.
+
+  Expected: color-contrast cleared for #rooms and #offer, a question for #food and #boat, a violation for #spa.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a header that turns white</title>
+  <style>
+    body { font: 18px/27px Arial, sans-serif; margin: 0; color: #222; background: #fff; }
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 2; height: 59px; }
+    header a { position: absolute; top: 16px; color: #fff; text-decoration: none; }
+    header.turned { background: #fff; }
+    header.turned a { color: #222; }
+    #rooms { left: 16px; }
+    #food { left: 50%; width: 100px; margin-left: -50px; text-align: center; }
+    #spa { right: 16px; }
+    .picture { position: relative; height: 100vh; background: linear-gradient(90deg, #10303f calc(50% - 60px), #dfe9ee calc(50% + 40px)); }
+    .turned + .picture { background: #10303f; }
+    #boat { position: absolute; bottom: 24px; left: 50%; width: 100px; margin-left: -50px; text-align: center; color: #fff; }
+    main { padding: 16px; }
+    .far { height: 1500px; }
+    #offer { margin: 0; padding: 16px; color: #fff; background: linear-gradient(90deg, #2b3876, #4e2376); }
+  </style>
+</head>
+<body>
+  <header><nav aria-label="Main"><a id="rooms" href="#r">Rooms</a> <a id="food" href="#f">Restaurant</a> <a id="spa" href="#s">Sauna</a></nav></header>
+  <div class="picture"><a id="boat" href="#offer">Boat hire</a></div>
+  <main>
+    <h1 id="r">Harbour hotel</h1>
+    <p id="s">Every room looks out on the lake, and the sauna is open until ten. Towels lie ready at the door, and the water in the pool is warm all year.</p>
+    <p id="f">In the restaurant the cook writes the card anew every morning. Fish comes from the lake, bread from the baker across the street.</p>
+    <div class="far"></div>
+    <p id="offer">Three nights for the price of two</p>
+    <p>Breakfast is served from seven. Those who leave early find a basket at the counter, and the bus to the station stops in front of the house.</p>
+  </main>
+  <script>
+    const header = document.querySelector('header');
+    addEventListener('scroll', () => header.classList.toggle('turned', scrollY > 40));
+  </script>
+</body>
+</html>

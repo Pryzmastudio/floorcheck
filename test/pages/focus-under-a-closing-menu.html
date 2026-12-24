@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  A MENU THAT TAKES ITS TIME. It opens when the focus comes in and shuts a second after
+  the focus has left. For that second it lies over what has the focus next: over #a on the
+  way down the page, over #b when Shift+Tab goes past the top and on from the end. Whoever
+  waits a moment sees both. #c lies under the header itself, which goes nowhere.
+
+  Expected: focus-obscured for #c only.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a menu that closes a second later</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #222; background: #fff; }
+    a { color: #0b3d91; }
+    a:focus-visible { outline: 3px solid #222; outline-offset: 2px; }
+    header { position: sticky; top: 0; z-index: 5; height: 56px; background: #fff; border-bottom: 1px solid #767676; }
+    header ul { list-style: none; margin: 0; padding: 0; }
+    nav > ul { display: flex; gap: 8px; padding: 10px 16px; }
+    header a { display: inline-block; padding: 6px 8px; }
+    .sub { display: none; position: absolute; left: 0; right: 0; top: 56px; height: 60vh; padding: 16px; background: #eee; }
+    .open .sub { display: block; }
+    main, footer { padding: 24px 16px; }
+    .button { display: inline-block; padding: 10px 18px; background: #0b3d91; color: #fff; }
+    #c { position: absolute; left: 40px; top: 6px; padding: 4px 8px; }
+    .long { height: 1500px; }
+    footer { height: calc(100vh - 80px); background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <a class="button" id="c" href="#news">News of the week</a>
+  <header><nav aria-label="Main"><ul><li><a href="#home">Home</a></li><li id="services"><a href="#services">Services</a><ul class="sub"><li><a href="#water">Water</a></li><li><a href="#waste">Waste</a></li><li><a href="#roads">Roads</a></li></ul></li></ul></nav></header>
+  <main>
+    <p><a class="button" id="a" href="#book">Book a visit</a></p>
+    <h1>Town hall</h1>
+    <p>The town hall is open from Monday to Friday between nine and five. Bring a proof of address when you come for a parking permit, a dog licence or a library card. Most of the papers can also be sent in by post, and the answer comes within ten working days. Water and tax bills are sent out twice a year.</p>
+    <div class="long"></div>
+  </main>
+  <footer><a class="button" id="b" href="#letter">Our letter by mail</a></footer>
+  <script>
+    const menu = document.getElementById('services');
+    let shut;
+    menu.addEventListener('focusin', () => { clearTimeout(shut); menu.className = 'open'; });
+    menu.addEventListener('focusout', () => { clearTimeout(shut); shut = setTimeout(() => { menu.className = ''; }, 1000); });
+  </script>
+</body>
+</html>

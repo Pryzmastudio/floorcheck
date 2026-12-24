@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  CONTRAST RE-VERIFICATION, case "must stay a violation".
+
+  Same skipped footer as contrast-skipped-footer-pass.html, so axe-core again
+  measures the link against the white page. Here the link is weak on its real
+  background too, and the finding has to survive with the re-measured number.
+
+  Rendered truth: #3594b2 on #1d2e3a is 4.01:1 and fails 4.5:1.
+  Expected: color-contrast stays in conformance, reported as 4.01.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: skipped footer, failing contrast</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    header, main { padding: 16px; }
+    .filler { height: 2400px; }
+    #site-footer { background: #1d2e3a; color: #fff; padding: 15px;
+      content-visibility: auto; contain-intrinsic-size: auto 500px; }
+    .footer-block { height: 640px; }
+    .footer-navigation a { color: #3594b2; font-size: 12px; font-weight: 700; display: inline-block; padding: 8px 0; }
+  </style>
+</head>
+<body>
+  <header><h1>Skipped footer, failing contrast</h1></header>
+  <main>
+    <p>Page content.</p>
+    <div class="filler"></div>
+  </main>
+  <footer id="site-footer">
+    <div class="footer-block"></div>
+    <nav class="footer-navigation" aria-label="Footer">
+      <a href="https://example.com/platform">Made with Example Platform</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: hover content that the keyboard gets to as well</title>
+<style>
+body { font: 16px/1.5 Arial, sans-serif; margin: 24px; color: #111; background: #fff }
+a { color: #003a8c; display: inline-block; min-height: 24px } button { min-height: 28px }
+nav ul { list-style: none; margin: 0; padding: 0 } nav > ul > li { display: inline-block; position: relative; padding: 8px 16px 8px 0 }
+nav li ul { display: none; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #333; padding: 8px; width: 220px; z-index: 2 }
+nav li:hover > ul, nav li.byfocus:focus-within > ul, nav li.open > ul { display: block }
+.tip { position: relative } .tip span { visibility: hidden; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #333; padding: 4px }
+.tip:hover span, .tip button:focus + span { visibility: visible }
+.deco::after { content: ""; display: none } .deco:hover::after { display: block }
+</style>
+</head>
+<body>
+<!-- Must list nothing under hover-only-content: one menu opens on focus, one has a button, the links of the third are in the footer, the fourth opens on the arrow down, the tip shows on focus. -->
+<header><nav aria-label="Main"><ul>
+<li class="byfocus"><a href="#services">Services</a><ul><li><a href="#water">Water and sewer</a></li><li><a href="#waste">Garbage and recycling</a></li></ul></li>
+<li><a href="#council">Council</a> <button type="button" aria-expanded="false" aria-label="Council menu" onclick="this.parentNode.classList.toggle('open')">+</button><ul><li><a href="#mayor">The mayor</a></li></ul></li>
+<li><a href="#visit">Visit</a><ul><li><a href="#museum">Museum</a></li><li><a href="#harbour">Harbour</a></li></ul></li>
+<li class="bykey"><a href="#parks">Parks</a><ul><li><a href="#trails">Trails</a></li><li><a href="#picnic">Picnic places</a></li></ul></li>
+</ul></nav></header>
+<script>
+document.querySelector('.bykey > a').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowDown') return;
+  e.preventDefault();
+  e.target.parentNode.classList.add('open');
+  e.target.parentNode.querySelector('ul a').focus();
+});
+</script>
+<main>
+<h1>City services</h1>
+<p class="tip"><button type="button" aria-describedby="t">Fees</button><span role="tooltip" id="t">Fees are paid at the counter.</span></p>
+<p class="deco">A paragraph with a line that appears on hover.</p>
+</main>
+<footer><a href="#museum">Museum</a> <a href="#harbour">Harbour</a></footer>
+</body>
+</html>

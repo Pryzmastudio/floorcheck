@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  CONTRAST RE-CHECK, the places where a short cut gives a wrong answer. All of it
+  stands on a gradient, so axe-core leaves it to the re-check.
+
+  - .large    3.5:1 in letters large enough for the limit of 3:1: passes;
+  - .small    the same colours in ordinary size: a violation;
+  - .faded    black text in a box that lets half of the page through: 3.9:1 or so
+              on the screen, 21:1 in its style;
+  - .shadow   the text has a shadow, and whether that helps is seen, not computed;
+  - .veiled   something with no text of its own is painted over the words;
+  - .fadedbox white on dark blue in a box that is a quarter see-through: box and
+              words fade together, which leaves 4.8:1. Fading the words once more
+              gives 3.5:1 and a false violation;
+  - .laid     an empty box lies between the words and the background their
+              parents name, and is too pale for them;
+  - #typed    the hint is typed anew all the time. The words change, what they lie
+              on does not, so it can be measured: 2.8:1.
+
+  Expected: a violation for .small, .faded, .laid and #typed, .large and .fadedbox
+  cleared, .shadow and .veiled for review.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: contrast where a rule of thumb goes wrong</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    main > * { max-width: 280px; }
+    main p, .large { margin: 0 0 16px; padding: 12px; background: linear-gradient(90deg, #ffffff, #fbfbfb); }
+    .large { font-size: 26px; line-height: 1.3; }
+    .large, .small { color: #868686; }
+    .faded { opacity: .5; }
+    .faded p { color: #000; }
+    .shadow { color: #9a9a9a; text-shadow: 0 0 3px #000; }
+    main .fadedbox { color: #fff; background: linear-gradient(#1d4a5a, #1d4a5a); opacity: .75; }
+    main .laid { position: relative; z-index: 0; color: #fff; background: linear-gradient(#0078ae, #0078ae); }
+    .laid i { position: absolute; inset: 0; z-index: -1; background: #29a3d5; }
+    #typed { font: inherit; width: 260px; padding: 10px; border: 1px solid #555; }
+    #typed::placeholder { color: #999; opacity: 1; }
+    .veiled { position: relative; }
+    .veiled i { position: absolute; inset: 0; background: rgba(255, 255, 255, .7); pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Text on gradients</h1>
+    <h2 class="large">Council meets on Monday</h2>
+    <p class="small">The minutes are published within two weeks.</p>
+    <div class="faded"><p>Register to speak before noon on Friday.</p></div>
+    <p class="shadow">The gallery holds sixty people.</p>
+    <p class="fadedbox">Parking behind the town hall is free after six.</p>
+    <p class="laid"><i></i>The hall is open to everyone.</p>
+    <p><label for="typed">Ask the city</label><br><input id="typed" type="text"></p>
+    <div class="veiled"><p>Doors open at half past six.</p><i aria-hidden="true"></i></div>
+  </main>
+  <script>
+    const says = 'When is my garbage collected?';
+    let n = 6;
+    setInterval(() => { n = n < says.length ? n + 1 : 6; document.getElementById('typed').placeholder = says.slice(0, n); }, 90);
+  </script>
+</body>
+</html>

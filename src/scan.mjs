@@ -1,235 +1,145 @@
-// The scan itself: one browser, a small pool of pages, every page checked at
-// each viewport with axe-core and the extra checks.
+// The run: which addresses, in how many browsers, and what comes of them. What
+// happens on one page is in scan-page.mjs.
 
 import { mkdir, readFile } from 'node:fs/promises';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
-import { engineInfo, launchBrowser } from './browser.mjs';
-import {
-  ADVISORY_TAGS, CONFORMANCE_TAGS, axeCoverage, injectAxe, loadLocale, normalizeAxe, runAxe,
-} from './axe.mjs';
-import { runExtraChecks } from './checks.mjs';
-import { classifyPage, collectPageFacts } from './page-guard.mjs';
 
-export const DEFAULT_VIEWPORTS = {
-  quick: [{ w: 1280, h: 800 }, { w: 320, h: 512 }],
-  full: [{ w: 1280, h: 800 }, { w: 390, h: 844 }, { w: 320, h: 512 }],
-};
+import { ADVISORY_TAGS, CONFORMANCE_TAGS } from './lib/axe.mjs';
+import { closeBrowser, engineInfo, launchBrowser } from './lib/browser.mjs';
+import { DEFAULT_VIEWPORTS, firstLine, scanPage, vpLabel } from './scan-page.mjs';
+
+export { DEFAULT_VIEWPORTS };
 
 export const DEFAULTS = {
   mode: 'quick',
   viewports: null,
-  concurrency: 2,
+  /** Browsers side by side. Null: two, or one on a machine with fewer than four cores. */
+  concurrency: null,
   timeout: 45000,
-  wait: 400,
+  wait: 0,
   waitFor: null,
   headers: {},
   exclude: [],
+  block: [],
   locale: 'en',
   allowErrorPages: false,
   extraChecks: true,
+  probes: true,
+  contrastRecheck: true,
+  /** Other pages of the site to compare with. Null: two in full mode, none in quick. */
+  samplePages: null,
   advisory: false,
   outDir: null,
   project: null,
   headless: true,
   failOn: 'minor',
+  onStart: null,
   onPage: null,
+  onWarning: null,
 };
-
-const vpLabel = (v) => `${v.w}x${v.h}`;
-const siteOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
 export async function packageVersion() {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   return pkg.version;
 }
 
-/** The same defect seen at several viewports becomes one finding. */
-export function dedupe(findings) {
-  const byKey = new Map();
-  for (const f of findings) {
-    const key = [f.source, f.id, f.bucket, f.selector, f.htmlSnippet].join('\u0000');
-    const seen = byKey.get(key);
-    if (seen) {
-      if (!seen.viewports.includes(f.viewport)) seen.viewports.push(f.viewport);
-    } else {
-      byKey.set(key, { ...f, viewports: [f.viewport] });
-    }
-  }
-  return [...byKey.values()].map(({ viewport, ...rest }) => rest);
-}
-
-async function newContext(browser, vp, url, opts, engine) {
-  const context = await browser.newContext({
-    viewport: { width: vp.w, height: vp.h },
-    reducedMotion: 'no-preference',
-  });
-  await injectAxe(context, engine.axePath);
-  // Extra headers (cookies, tokens) go only to the scanned site, never to the
-  // analytics and font hosts the page also loads.
-  const { cookie, ...headers } = opts.headers;
-  if (cookie && /^https?:/i.test(url)) {
-    // Chromium manages Cookie itself and ignores it in request overrides, so
-    // cookies go into the browser's jar, bound to the scanned host.
-    const cookies = cookie.split(';').map((c) => c.trim()).filter(Boolean).map((c) => {
-      const i = c.indexOf('=');
-      return { name: c.slice(0, i).trim(), value: c.slice(i + 1).trim(), url };
-    }).filter((c) => c.name);
-    if (cookies.length) await context.addCookies(cookies);
-  }
-  if (Object.keys(headers).length) {
-    const site = siteOf(url);
-    await context.route('**/*', (route) => {
-      const req = route.request();
-      if (siteOf(req.url()) === site) return route.continue({ headers: { ...req.headers(), ...headers } });
-      return route.continue();
-    });
-  }
-  return context;
-}
-
-async function scanOnePage(browser, url, index, opts, engine) {
-  const viewports = opts.viewports || DEFAULT_VIEWPORTS[opts.mode];
-  const findings = [];
-  const target = { requestedUrl: url };
-  const screenshots = [];
-  let advisoryTotal = 0;
-
-  for (const [i, vp] of viewports.entries()) {
-    const isPrimary = i === 0;
-    const context = await newContext(browser, vp, url, opts, engine);
-    try {
-      const page = await context.newPage();
-      let resp;
-      try {
-        resp = await page.goto(url, { waitUntil: 'load', timeout: opts.timeout });
-        // Best effort: pages with long-polling never go network-idle.
-        await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
-        if (opts.waitFor) await page.waitForSelector(opts.waitFor, { timeout: opts.timeout });
-        if (opts.wait) await page.waitForTimeout(opts.wait);
-      } catch (err) {
-        return { ok: false, url, error: `could not load: ${String(err.message).split('\n')[0]}` };
-      }
-
-      if (isPrimary) {
-        const facts = await collectPageFacts(page);
-        Object.assign(target, {
-          finalUrl: page.url(),
-          httpStatus: resp?.status() ?? null,
-          htmlLang: await page.evaluate(() => document.documentElement.getAttribute('lang')),
-          title: facts.title,
-        });
-        if (siteOf(target.finalUrl) !== siteOf(url)) target.redirectedToOtherSite = true;
-        const reason = classifyPage({ status: target.httpStatus, ...facts });
-        if (reason && !opts.allowErrorPages) {
-          return { ok: false, notScanned: true, url, error: reason, target };
-        }
-        if (reason) target.guardWarning = reason;
-      }
-
-      const localeName = opts.locale === 'auto'
-        ? ((target.htmlLang || 'en').toLowerCase())
-        : opts.locale;
-      const locale = await loadLocale(engine.axeLocaleDir, localeName);
-
-      const conformance = await runAxe(page, { tags: CONFORMANCE_TAGS, locale, exclude: opts.exclude });
-      findings.push(...normalizeAxe(conformance, { viewport: vpLabel(vp), url, bucket: 'violation' }));
-      findings.push(...normalizeAxe(conformance, { viewport: vpLabel(vp), url, bucket: 'incomplete' }));
-
-      if (isPrimary) {
-        const advisory = await runAxe(page, { tags: ADVISORY_TAGS, locale, exclude: opts.exclude });
-        const adv = normalizeAxe(advisory, { viewport: vpLabel(vp), url, bucket: 'violation' })
-          .map((f) => ({ ...f, class: 'advisory', bucket: 'advisory', severity: null }));
-        advisoryTotal = adv.length;
-        if (opts.advisory || opts.mode === 'full') findings.push(...adv);
-      }
-
-      if (opts.extraChecks) {
-        findings.push(...await runExtraChecks(page, { viewport: vp, url, mode: opts.mode, isPrimary, exclude: opts.exclude }));
-      }
-
-      if (opts.mode === 'full' && opts.outDir) {
-        const dir = path.join(opts.outDir, 'screenshots');
-        await mkdir(dir, { recursive: true });
-        const name = `${String(index + 1).padStart(3, '0')}-${siteOf(url) || 'local'}-${vpLabel(vp)}.png`;
-        const ok = await page.screenshot({ path: path.join(dir, name), fullPage: true }).then(() => true, () => false);
-        if (ok) screenshots.push(`screenshots/${name}`);
-      }
-    } finally {
-      await context.close();
-    }
-  }
-
-  return { ok: true, url, target, screenshots, advisoryTotal, findings: dedupe(findings) };
+/** A name and a password in an address are for the server alone: they go along with the request, and into no report. */
+function takeSignIn(address, signIns) {
+  const url = new URL(address);
+  if (!url.username && !url.password) return address;
+  const plain = (text) => { try { return decodeURIComponent(text); } catch { return text; } };
+  signIns[url.origin] = { username: plain(url.username), password: plain(url.password), origin: url.origin };
+  url.username = '';
+  url.password = '';
+  return url.href;
 }
 
 /**
- * Scan a list of URLs.
- * @param {string[]} urls
+ * Scan a list of addresses.
+ *
+ * `onPage(result, index, total, soFar)` is called as each one is done. `soFar()`
+ * gives the report as it stands then, for whoever wants to keep what there is in
+ * case the run is stopped.
+ *
+ * @param {string[]} urls http, https or file addresses
  * @param {Partial<typeof DEFAULTS>} options
  * @returns {Promise<{manifest: object, results: object[]}>}
  */
 export async function scan(urls, options = {}) {
-  const opts = { ...DEFAULTS, ...options };
+  const opts = { ...DEFAULTS, ...options, signIns: {} };
+  opts.headers = Object.fromEntries(Object.entries(opts.headers).map(([name, value]) => [name.toLowerCase(), value]));
   if (!['quick', 'full'].includes(opts.mode)) throw new Error(`mode must be quick or full, got "${opts.mode}"`);
-  const engine = engineInfo();
-  const viewports = opts.viewports || DEFAULT_VIEWPORTS[opts.mode];
-  const { browser, tier, version } = await launchBrowser(engine.chromium, { headless: opts.headless });
+  const addresses = urls.map((url) => takeSignIn(url, opts.signIns));
+  if (opts.outDir) await mkdir(opts.outDir, { recursive: true });
 
+  const engine = engineInfo();
+  const launch = () => launchBrowser(engine.chromium, { headless: opts.headless });
+  const launched = await launch();
   const manifest = {
     tool: 'floorcheck',
     version: await packageVersion(),
-    engine: {
-      axeCore: engine.versions['axe-core'],
-      playwrightCore: engine.versions['playwright-core'],
-      axeCoverage: axeCoverage(),
-    },
-    browser: { tier, version, headless: opts.headless },
+    engine: { axeCore: engine.versions['axe-core'], playwrightCore: engine.versions['playwright-core'] },
+    browser: { tier: launched.tier, version: launched.version, headless: opts.headless },
     run: {
       startedAt: new Date().toISOString(),
+      finishedAt: null,
       node: process.version,
       platform: `${process.platform} ${process.arch}`,
       mode: opts.mode,
-      viewports: viewports.map(vpLabel),
+      viewports: (opts.viewports ?? DEFAULT_VIEWPORTS[opts.mode]).map(vpLabel),
       conformanceTags: CONFORMANCE_TAGS,
       advisoryTags: ADVISORY_TAGS,
       locale: opts.locale,
       exclude: opts.exclude,
       extraChecks: opts.extraChecks,
+      probes: opts.extraChecks && opts.probes,
+      contrastRecheck: opts.contrastRecheck,
+      samplePages: opts.extraChecks ? (opts.samplePages ?? (opts.mode === 'full' ? 2 : 0)) : 0,
       failOn: opts.failOn,
     },
   };
 
-  const results = new Array(urls.length);
-  let next = 0;
-  async function worker() {
-    while (next < urls.length) {
-      const i = next++;
-      let r;
-      try {
-        r = await scanOnePage(browser, urls[i], i, opts, engine);
-      } catch (err) {
-        r = { ok: false, url: urls[i], error: String(err.message).split('\n')[0] };
-      }
-      results[i] = r;
-      if (opts.onPage) opts.onPage(r, i, urls.length);
-    }
-  }
+  const results = new Array(addresses.length).fill(null);
+  const soFar = () => ({
+    manifest: { ...manifest, run: { ...manifest.run } },
+    results: results.map((r, i) => r ?? { ok: false, url: addresses[i], error: 'the run was stopped before this address was done' }),
+  });
 
-  try {
-    const n = Math.max(1, Math.min(opts.concurrency, urls.length));
-    await Promise.all(Array.from({ length: n }, worker));
-  } finally {
-    await browser.close();
-  }
+  // One browser per job, never two pages side by side in one: a page in the
+  // background gets no focus and slower timers, and these checks need both.
+  const most = opts.concurrency ?? Math.max(1, Math.min(2, Math.floor(availableParallelism() / 2)));
+  const jobs = Math.max(1, Math.min(most, addresses.length));
+  let queued = 0;
+  await Promise.all(Array.from({ length: jobs }, async (_, job) => {
+    let { browser } = job === 0 ? launched : await launch();
+    try {
+      while (queued < addresses.length) {
+        const i = queued++;
+        const url = addresses[i];
+        opts.onStart?.(url, i, addresses.length);
+        const { stuck, ...result } = await scanPage(browser, url, opts, engine, i)
+          .catch((err) => ({ ok: false, url, error: firstLine(err), stuck: true }));
+        results[i] = result;
+        opts.onPage?.(result, i, addresses.length, soFar);
+        if (stuck) {
+          // Nothing of a page that went wrong may reach the next address.
+          await closeBrowser(browser);
+          ({ browser } = await launch());
+        }
+      }
+    } finally {
+      await closeBrowser(browser);
+    }
+  }));
+  manifest.run.finishedAt = new Date().toISOString();
 
   if (opts.project) {
-    const { lintProject, mapFindingsToSource } = await import('./source-map.mjs');
-    const all = results.filter((r) => r.ok).flatMap((r) => r.findings);
-    const mapStatus = (await mapFindingsToSource(all, opts.project)).status;
+    const { lintProject, mapFindingsToSource } = await import('./lib/source-map.mjs');
+    const found = results.filter((r) => r.ok).flatMap((r) => r.findings);
+    const { status } = await mapFindingsToSource(found, opts.project, opts.outDir && path.resolve(opts.outDir));
     const lint = await lintProject(opts.project);
-    manifest.run.project = opts.project;
-    manifest.run.sourceMapping = mapStatus;
-    manifest.run.lint = lint.status;
+    Object.assign(manifest.run, { project: opts.project, sourceMapping: status, lint: lint.status });
     if (lint.findings?.length) {
       results.push({ ok: true, url: `project:${opts.project}`, lintOnly: true, findings: lint.findings, lintConfigHint: lint.configHint });
     }

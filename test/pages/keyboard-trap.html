@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  KEYBOARD TRAP, case "report".
+
+  A widget in the normal flow of the page keeps Tab and Shift+Tab inside its
+  three buttons and ignores Escape. The links before it are reached on the way
+  in and can never be reached again; the links after it are never reached.
+
+  Expected: keyboard-trap (2.1.2), a conformance violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: keyboard trap</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .widget { border: 1px solid #555; padding: 16px; margin: 16px 0; }
+    button { min-width: 48px; min-height: 48px; font: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Keyboard trap</h1>
+    <p><a href="#one">First link</a> and <a href="#two">second link</a>.</p>
+    <div class="widget" id="widget">
+      <button type="button">Previous</button>
+      <button type="button">Pause</button>
+      <button type="button">Next</button>
+    </div>
+    <p><a href="#three">Third link</a> and <a href="#four">fourth link</a>.</p>
+  </main>
+  <script>
+    (function () {
+      var widget = document.getElementById('widget');
+      var buttons = widget.querySelectorAll('button');
+      widget.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        e.preventDefault();
+        var i = Array.prototype.indexOf.call(buttons, document.activeElement);
+        var next = e.shiftKey ? (i + buttons.length - 1) % buttons.length : (i + 1) % buttons.length;
+        buttons[next].focus();
+      });
+    })();
+  </script>
+</body>
+</html>

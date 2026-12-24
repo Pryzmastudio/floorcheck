@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  KEYBOARD TRAP inside a page that is one fixed box, case "report".
+
+  Everything on the page, the links before and after the table too, lies in a box
+  that is fixed and scrolls. That box is the page and no layer over it. In the table
+  Tab goes on from the last cell to the first and Shift+Tab from the first to the
+  last, so it shows something new for a while and leads nowhere. The clock in its
+  head goes on for ever, and that is no way through either.
+
+  Expected: keyboard-trap (2.1.2), a conformance violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a trap in a page that is one box</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    .shell { position: fixed; inset: 0; overflow: auto; padding: 16px; background: #fff; }
+    a { color: #0b3d91; }
+    a:focus-visible, #table:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    #table { display: inline-block; margin: 12px 0; }
+    td { border: 1px solid #555; padding: 4px 8px; }
+    td.on { background: #0b3d91; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main>
+      <h1>Rooms for rent</h1>
+      <p><a href="#prices">Prices</a></p>
+      <p><a href="#rules">House rules</a></p>
+      <div id="table" role="grid" tabindex="0" aria-label="Free hours"></div>
+      <p><a href="#book">Book a room</a></p>
+      <p><a href="#ask">Ask the caretaker</a></p>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var table = document.getElementById('table');
+      var html = '<p>Seconds since you came: <span>0</span></p><table role="presentation">';
+      for (var r = 0; r < 3; r++) {
+        html += '<tr role="row">';
+        for (var c = 0; c < 4; c++) html += '<td role="gridcell">' + (8 + c) + ':' + r + '0</td>';
+        html += '</tr>';
+      }
+      table.innerHTML = html + '</table>';
+      var cells = table.querySelectorAll('td');
+      var at = 0;
+      cells[0].className = 'on';
+      table.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        e.preventDefault();
+        cells[at].className = '';
+        at = (at + (e.shiftKey ? cells.length - 1 : 1)) % cells.length;
+        cells[at].className = 'on';
+      });
+      setInterval(function () { table.querySelector('span').textContent = Math.round(performance.now() / 100) / 10; }, 100);
+    })();
+  </script>
+</body>
+</html>

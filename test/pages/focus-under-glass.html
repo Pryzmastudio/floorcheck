@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  FOCUS UNDER BARS THAT LET SOMETHING THROUGH, cases "report", "flag" and "ok".
+
+  Four bars lie next to each other at the bottom of the window, and rows of four links go
+  on underneath. The links have a ring of their own.
+
+    first column   under a frosted bar that is all but opaque: nothing of the link comes
+        through that anybody could see
+    second column  under a bar that lets a tenth of the light through
+    third column   under a bar that lets more than half of it through
+    fourth column  under a bar without any colour. The last three links there are pale by
+        themselves, and that is not the fault of the bar
+
+  Expected: focus-obscured (2.4.11) for the links in the first column that take focus
+  under their bar, focus-obscured-unconfirmed for those in the second. Nothing about the
+  bars for the third and the fourth column. The pale links are too pale anywhere
+  (color-contrast, 1.4.3).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus under glass</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    main { padding: 12px 0; }
+    h1 { font-size: 22px; margin: 0 8px; }
+    p { margin: 8px; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
+    .row li { padding: 12px 8px; }
+    .row a { display: block; height: 28px; color: #10233f; font-weight: 700; }
+    .row a:focus-visible { outline: 3px solid #10233f; outline-offset: 2px; }
+    .row:nth-of-type(n + 12) li:nth-child(4) a { color: #a9a9a9; }
+    .row:nth-of-type(n + 12) li:nth-child(4) a:focus-visible { outline-color: #a9a9a9; }
+    .bar { position: fixed; bottom: 0; height: 180px; width: 25%; }
+    .bar:nth-of-type(1) { left: 0; background: rgba(255, 255, 255, .97); backdrop-filter: blur(8px); }
+    .bar:nth-of-type(2) { left: 25%; background: rgba(255, 255, 255, .9); }
+    .bar:nth-of-type(3) { left: 50%; background: rgba(255, 255, 255, .3); }
+    .bar:nth-of-type(4) { left: 75%; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Services of the town</h1>
+    <p>Every row holds four of them, from the most asked for to the one that is asked for least.</p>
+  </main>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <script>
+    var names = ['Taxes', 'Roads', 'Parks', 'Pools', 'Buses', 'Rooms', 'Dogs', 'Snow', 'Trees', 'Clubs', 'Water', 'Maps', 'Jobs', 'Bins', 'Fees', 'Halls'];
+    for (var r = 0; r < 14; r++) {
+      var row = document.createElement('ul');
+      row.className = 'row';
+      row.innerHTML = [0, 1, 2, 3].map(function (c) { return '<li><a href="#' + r + c + '">' + names[(r * 4 + c) % 16] + ' ' + (r + 1) + '</a></li>'; }).join('');
+      document.querySelector('main').append(row);
+    }
+  </script>
+</body>
+</html>

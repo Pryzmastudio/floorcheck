@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  SMALL LINKS THAT ARE ON THE PAGE TWICE, cases "report", "needs review" and "ok".
+
+  The lines of the footer are 20 pixels apart, too close for links that are 17 pixels high.
+  2.5.8 exempts a small target when another control on the page does the same and is no
+  failure itself.
+
+    Hours, Events    the menu at the top holds the same links, 48 pixels high
+    News             the other one is as small and stands all by itself
+    Contact, Rooms   the other ones are in a menu that is closed, and may be large enough there. It holds
+                     Rooms in full, only transparent
+    Privacy          is there only once
+    Imprint, Legal   are one link that is there twice, too small both times
+    Map              the other one lies under a picture, where no press gets to it
+    Share, Print,    the other ones are buttons made of links. Their address says nothing about what
+    Sign in          they do
+    Terms, Rules     are there once, in an embedded page
+
+  Expected: nothing for the first three. target-size for review for Contact and Rooms, and a violation (2.5.8)
+  for all others in the footer and for the two in the embedded page.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: small links that are there twice</title>
+  <style>
+    body { margin: 0; font: 16px/24px Arial, sans-serif; color: #111; background: #fff; }
+    header, main, footer { padding: 16px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    header ul { display: flex; flex-wrap: wrap; gap: 8px; }
+    header a { display: block; min-width: 36px; min-height: 24px; padding: 12px; color: #0b3d91; }
+    .closed { display: none; }
+    .faded { opacity: 0; }
+    .place { position: relative; width: 60px; }
+    .place svg { position: absolute; left: 0; top: 0; }
+    footer li, .alone { font-size: 14px; line-height: 20px; }
+    footer a, .alone a { color: #0b3d91; }
+    .alone { margin: 48px 0; }
+    iframe { display: block; width: 240px; height: 100px; border: 1px solid #555; }
+  </style>
+</head>
+<body>
+  <header>
+    <ul>
+      <li><a href="hours.html">Hours</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="#">Share</a></li>
+      <li><a href="javascript:void(0)">Print</a></li>
+      <li><a href="">Sign in</a></li>
+      <li class="closed"><a href="contact.html">Contact</a></li>
+      <li class="faded"><a href="rooms.html" tabindex="-1">Rooms</a></li>
+      <li class="place"><a href="map.html" aria-label="Map"></a><svg width="60" height="48" role="img" aria-label="The town from above"><rect width="60" height="48" fill="#7a4"/></svg></li>
+    </ul>
+  </header>
+  <main>
+    <h1>Millbrook Library</h1>
+    <p>The library is open from Monday to Saturday, from nine in the morning until six in the evening.</p>
+    <p class="alone"><a href="news.html">News</a></p>
+    <iframe title="Lending" srcdoc="<!doctype html><html lang='en'><head><title>Lending</title></head><body style='margin:0;padding:16px;font:14px/20px Arial;background:#fff'><main><h1 style='margin:0;font-size:16px'>Lending</h1><a id='terms' href='terms.html'>Terms</a><br><a id='rules' href='rules.html'>Rules</a></main></body></html>"></iframe>
+  </main>
+  <footer>
+    <ul>
+      <li><a class="hours" href="hours.html">Hours</a></li>
+      <li><a class="events" href="events.html">Events</a></li>
+      <li><a class="news" href="news.html">News</a></li>
+      <li><a class="privacy" href="privacy.html">Privacy</a></li>
+      <li><a class="imprint" href="imprint.html">Imprint</a></li>
+      <li><a class="imprint-too" href="imprint.html">Legal</a></li>
+      <li><a class="contact" href="contact.html">Contact</a></li>
+      <li><a class="rooms" href="rooms.html">Rooms</a></li>
+      <li><a class="map" href="map.html">Map</a></li>
+      <li><a class="share" href="#">Share</a></li>
+      <li><a class="print" href="javascript:void(0)">Print</a></li>
+      <li><a class="sign-in" href="">Sign in</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

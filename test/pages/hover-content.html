@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  CONTENT ON HOVER. Cases "needs review" and "must stay silent" on one page.
+
+  Listed:
+  - "Services": a panel shown by CSS :hover alone. Escape does nothing to it.
+  - "Permits": a panel that a script closes as soon as the pointer leaves the
+    link, so it is gone before the pointer reaches it.
+
+  Not listed:
+  - "Council": hover opens the panel, Escape closes it, and the pointer can
+    move onto it.
+  - "Contact": a panel that opens on click only. Hover reveals nothing.
+
+  Expected: hover-content as a flag for the Services and Permits links.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: hover content</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    nav ul { list-style: none; margin: 0; padding: 0; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bar > li { position: relative; }
+    .bar > li > a, .bar > li > button { display: block; padding: 8px 12px; font: inherit; color: #10233f; background: #fff; border: 1px solid #555; }
+    .panel { display: none; position: absolute; left: 0; top: 100%; width: 200px; background: #fff; border: 1px solid #555; padding: 8px; }
+    .panel a { color: #10233f; }
+    .css:hover > .panel, .css:focus-within > .panel { display: block; }
+    .open > .panel { display: block; }
+    .far > .panel { top: calc(100% + 24px); }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <ul class="bar">
+      <li class="css"><a href="#services">Services</a>
+        <ul class="panel"><li><a href="#waste">Waste</a></li><li><a href="#water">Water</a></li></ul>
+      </li>
+      <li class="js far" id="permits-item"><a href="#permits">Permits</a>
+        <ul class="panel"><li><a href="#building">Building</a></li><li><a href="#parking">Parking</a></li></ul>
+      </li>
+      <li class="js" id="council-item"><a href="#council">Council</a>
+        <ul class="panel"><li><a href="#agendas">Agendas</a></li><li><a href="#minutes">Minutes</a></li></ul>
+      </li>
+      <li id="contact-item"><button type="button" aria-expanded="false">Contact</button>
+        <ul class="panel"><li><a href="#phone">Phone</a></li><li><a href="#email">Email</a></li></ul>
+      </li>
+    </ul>
+  </nav>
+  <main>
+    <h1 id="services">Services</h1>
+    <p id="waste">Waste collection runs every week.</p>
+    <p id="water">Water bills are sent every two months.</p>
+    <h2 id="permits">Permits</h2>
+    <p id="building">Building permits are issued by the planning office.</p>
+    <p id="parking">Parking permits are sold at city hall.</p>
+    <h2 id="council">Council</h2>
+    <p id="agendas">Agendas are published on Thursday.</p>
+    <p id="minutes">Minutes are published within two weeks.</p>
+    <h2 id="phone">Contact</h2>
+    <p id="email">Write to the clerk.</p>
+  </main>
+  <script>
+    var permits = document.getElementById('permits-item');
+    var permitsLink = permits.querySelector('a');
+    permitsLink.addEventListener('mouseenter', function () { permits.classList.add('open'); });
+    permitsLink.addEventListener('mouseleave', function () { permits.classList.remove('open'); });
+
+    var council = document.getElementById('council-item');
+    council.addEventListener('mouseenter', function () { council.classList.add('open'); });
+    council.addEventListener('mouseleave', function () { council.classList.remove('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') council.classList.remove('open'); });
+
+    var contact = document.getElementById('contact-item');
+    contact.querySelector('button').addEventListener('click', function () {
+      var open = contact.classList.toggle('open');
+      this.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>

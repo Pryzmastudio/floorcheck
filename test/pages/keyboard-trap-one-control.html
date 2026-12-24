@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  KEYBOARD TRAP at a single control, case "report".
+
+  The plan of the building takes focus as a whole and answers every key by
+  itself, Tab and Shift+Tab too. Nothing else on the page looks like it, so the
+  mark of its focus is measured right before the key that shows the trap. The
+  picture is taken without focus, and a walk that goes on from there walks past.
+
+  Expected: keyboard-trap (2.1.2), a conformance violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a control that keeps the keyboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; display: inline-block; min-height: 24px; }
+    a:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .plan { border: 1px solid #555; padding: 16px; margin: 16px 0; max-width: 480px; }
+    .plan:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Rooms for rent</h1>
+    <p><a href="#prices">Prices</a> <a href="#rules">House rules</a></p>
+    <div class="plan" id="plan" role="group" aria-label="Plan of the ground floor" tabindex="0">Room 1 of 4: the hall, 60 seats</div>
+    <p><a href="#book">Book a room</a> <a href="#ask">Ask the caretaker</a></p>
+  </main>
+  <script>
+    (function () {
+      var rooms = ['the hall, 60 seats', 'the kitchen', 'the workshop', 'the garden room, 12 seats'];
+      var at = 0;
+      var plan = document.getElementById('plan');
+      plan.addEventListener('keydown', function (e) {
+        e.preventDefault();
+        if (e.key === 'ArrowRight') at = (at + 1) % rooms.length;
+        if (e.key === 'ArrowLeft') at = (at + rooms.length - 1) % rooms.length;
+        plan.textContent = 'Room ' + (at + 1) + ' of 4: ' + rooms[at];
+      });
+    })();
+  </script>
+</body>
+</html>

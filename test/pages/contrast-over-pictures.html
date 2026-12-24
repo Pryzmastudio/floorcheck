@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  CONTRAST RE-VERIFICATION where axe-core cannot decide: the text stands on a
+  gradient or a picture. Each letter is measured against what is behind it.
+
+  Expected:
+  - .clear   dark text on a light gradient: passes everywhere, so it is cleared;
+  - .pale    pale text on a light gradient: fails everywhere, a violation;
+  - .mixed   pale text on a gradient from dark to light: passes at one end and
+             fails at the other, so a person has to look.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: text on gradients</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    p { padding: 16px; font-size: 16px; max-width: 280px; }
+    .clear { color: #1b1b1b; background: linear-gradient(90deg, #ffffff, #dfeaf2); }
+    .pale { color: #a9b4bb; background: linear-gradient(90deg, #ffffff, #eef4f8); }
+    .mixed { color: #f4f4f4; background: linear-gradient(90deg, #12324a, #e9f1f6); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Text on gradients</h1>
+    <p class="clear">The council meets on the first Monday of the month.</p>
+    <p class="pale">The minutes are published within two weeks.</p>
+    <p class="mixed">Register to speak at a meeting before noon on Friday.</p>
+  </main>
+</body>
+</html>

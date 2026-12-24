@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  CONTRAST OF TEXT THAT IS NOT DRAWN NOW, because something else lies in front.
+
+  - #a a slide that lies under another one;
+  - #b the back of a card that turns over.
+  Both are white on orange, 2.67:1, and what is drawn at their place is white on dark
+  blue. The colours in front say nothing about them.
+
+  Expected: #a is a question, because something lies over it. #b is a violation by its
+  own colours, from the styles alone: nothing says that it cannot be seen. Neither is
+  ever "cleared", no number comes from the colours in front, and there is nothing for
+  the words there.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: the slide behind and the back of a card</title>
+  <style>
+    body { font: 18px/1.5 Arial, sans-serif; margin: 0; padding: 16px; color: #222; background: #fff; }
+    .slides, .card { position: relative; width: 280px; height: 200px; margin: 0 0 24px; }
+    .slide, .side { position: absolute; inset: 0; padding: 16px; box-sizing: border-box; color: #fff; background: #1d3557; }
+    .slide { z-index: 2; }
+    .slide p, .side p { margin: 0; }
+    .slide.next { z-index: 1; background: #e08a3c; }
+    .card { transform-style: preserve-3d; transition: transform .6s; }
+    .card:hover, .card:focus { transform: rotateY(180deg); }
+    .card:focus { outline: 3px solid #1d3557; }
+    .side { backface-visibility: hidden; }
+    .side.back { background: #e08a3c; transform: rotateY(180deg); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>River tours</h1>
+    <div class="slides">
+      <div class="slide"><p>Two hours on the river, for beginners too. Boats and vests are part of it.</p></div>
+      <div class="slide next"><p id="a">In winter we walk along the bank and warm up in the boat house.</p></div>
+    </div>
+    <div class="card" tabindex="0" role="group" aria-label="Kayak tour">
+      <div class="side"><p>Two hours on the river by kayak, for beginners too.</p></div>
+      <div class="side back"><p id="b">Starts at nine at the old bridge. Bring a towel and shoes.</p></div>
+    </div>
+  </main>
+</body>
+</html>

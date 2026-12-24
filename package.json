@@ -1,7 +1,7 @@
 {
   "name": "floorcheck",
-  "version": "1.3.0",
-  "description": "WCAG 2.2 scanner built on axe-core that keeps conformance failures, needs-review items and advice apart, checks reflow at 320px, and refuses to call an error or bot-challenge page clean.",
+  "version": "2.0.0",
+  "description": "WCAG 2.2 A/AA scanner built on axe-core. Measures contrast on the screen, walks the page with the keyboard, checks reflow at 320px, and never calls a page clean that it did not see.",
   "type": "module",
   "bin": {
     "floorcheck": "bin/floorcheck.mjs"
@@ -13,13 +13,16 @@
     "bin",
     "src",
     "test/fixtures",
+    "docs",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/unit.test.mjs test/integration.test.mjs",
-    "self-test": "node bin/floorcheck.mjs --self-test",
+    "test": "node bin/floorcheck.mjs --self-test && node --test --test-concurrency=1 test/unit.test.mjs test/integration.test.mjs test/command.test.mjs",
     "test:unit": "node --test test/unit.test.mjs",
+    "self-test": "node bin/floorcheck.mjs --self-test",
+    "verify": "node test/verify/run.mjs",
     "act-report": "node scripts/act-report.mjs"
   },
   "engines": {

@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  MOTION THAT STARTS BY ITSELF, case "needs review": a video.
+
+  It plays without sound, without an end and without controls. A script draws it,
+  so that no file has to lie next to this page. A second one has controls, and its
+  visitors can stop it.
+
+  Expected: auto-motion as a flag for #harbour. For #pier only the question about
+  captions, which has nothing to do with motion.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a video that plays by itself</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    video { display: block; background: #10233f; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>The harbour today</h1>
+    <p><video id="harbour" muted autoplay loop playsinline width="200" height="120" aria-label="Waves in the harbour"></video></p>
+    <p><video id="pier" muted autoplay loop playsinline controls width="280" height="120" aria-label="Waves at the pier"></video></p>
+    <p>Both pictures are sent from the roof of the customs house, which looks over the old harbour and the north pier. They show how high the waves are, and whether the ferry is at its berth. In the dark there is nothing to see on them.</p>
+    <p>The ferry leaves every hour from six in the morning until ten in the evening.</p>
+  </main>
+  <script>
+    const sea = document.createElement('canvas');
+    sea.width = 200; sea.height = 120;
+    const pen = sea.getContext('2d');
+    let t = 0;
+    setInterval(() => {
+      t += 1;
+      pen.fillStyle = '#10233f'; pen.fillRect(0, 0, 200, 120);
+      pen.fillStyle = '#7fb2d9'; pen.fillRect(0, 60 + Math.round(20 * Math.sin(t / 6)), 200, 8);
+    }, 50);
+    for (const video of document.querySelectorAll('video')) { video.srcObject = sea.captureStream(20); video.play(); }
+  </script>
+</body>
+</html>

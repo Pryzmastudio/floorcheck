@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+  A HEADER THAT COMES BACK, cases "report" and "ok".
+
+  It leaves when the page goes down and is back when it goes up. The script looks only four
+  times a second. While the header is there, the page keeps room for it above the link that
+  gets the focus. So a link is covered only where the header was away when the focus came and
+  the page had just come to stand with the link at its upper edge, and which one that is
+  depends on the height of the window. Keys that come faster than the script looks lead to
+  another one.
+
+  Expected: focus-obscured (2.4.11) for number 10 at 1280 px, for number 13 at 320 px and
+  for none at 390 px. That is what a person meets who goes back with Shift+Tab.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a header that comes back</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 80px; }
+    html:has(.bar.away) { scroll-padding-top: 8px; }
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #111; background: #fff; }
+    .bar { position: fixed; left: 0; right: 0; top: 0; height: 72px; padding: 22px 16px; background: #fff; border-bottom: 1px solid #767676; }
+    .bar.away { top: -72px; }
+    main { padding: 96px 16px 24px; }
+    h1 { height: 48px; margin: 21px 0; font-size: 28px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { height: 130px; }
+    a { display: inline-block; height: 24px; color: #0b3d91; }
+    a:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="bar"><a href="#home">The town</a></header>
+  <main>
+    <h1>Services</h1>
+    <ul>
+      <li><a href="#s1">Taxes and fees</a></li>
+      <li><a href="#s2">Waste and recycling</a></li>
+      <li><a href="#s3">Water supply</a></li>
+      <li><a href="#s4">Roads and snow</a></li>
+      <li><a href="#s5">Parks and trails</a></li>
+      <li><a href="#s6">Pools and arenas</a></li>
+      <li><a href="#s7">Libraries</a></li>
+      <li><a href="#s8">Building permits</a></li>
+      <li><a href="#s9">Marriage licences</a></li>
+      <li><a href="#s10">Dog tags</a></li>
+      <li><a href="#s11">Parking permits</a></li>
+      <li><a href="#s12">Bus passes</a></li>
+      <li><a href="#s13">Rooms to rent</a></li>
+      <li><a href="#s14">Farm markets</a></li>
+      <li><a href="#s15">Jobs in town</a></li>
+      <li><a href="#s16">Council meetings</a></li>
+    </ul>
+  </main>
+  <script>
+    const bar = document.querySelector('.bar');
+    let last = 0;
+    setInterval(() => {
+      if (scrollY === last) return;
+      bar.classList.toggle('away', scrollY > last && scrollY > 72);
+      last = scrollY;
+    }, 250);
+  </script>
+</body>
+</html>

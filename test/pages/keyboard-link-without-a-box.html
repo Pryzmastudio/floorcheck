@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  KEYBOARD, links whose picture is seen and that have no box of their own.
+
+  The picture inside floats, or is placed, and the link around it is 0 x 0 px large. The
+  page says what its focus looks like, an outline. Around a picture that floats the
+  browser draws it, around one that is placed it draws nothing. So the focus cannot be
+  seen, and still the link is no hidden one: it stands there in plain view, and whoever
+  takes it out of the tab order takes the way home away.
+
+  - #a the logo, floating, with the ring of the page around it: silent;
+  - #b and #c two seals that are placed: reported, with that reason;
+  - #d a seal that is placed and has a mark of its own: silent;
+  - #e and #f two pictures that float in a row where the page takes the ring away:
+    reported, and the missing box is no reason there;
+  - #g a link that holds nothing to see;
+  - #h an empty link that its ::after spreads over a card. The card is seen and can be clicked, and around it the
+    browser draws nothing: reported like the seals;
+  - #i the same with a ring around the card: silent;
+  - #j the same in a card that is not there to be seen.
+  The cards stand first, so that #h is one of the two of its kind that get a picture.
+
+  Expected: focus-indicator-missing for #b, #c, #e, #f and #h, tab-stop-hidden for #g and #j.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: pictures that float out of their links</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    a:focus { outline: 3px solid #b3005e; }
+    .row { position: relative; height: 90px; }
+    #a img, #e img, #f img { float: left; margin: 0 16px 0 0; }
+    .seal { position: absolute; left: 0; top: 0; }
+    #c .seal { left: 100px; }
+    #d .seal { left: 200px; }
+    #d:focus .seal { outline: 3px solid #b3005e; outline-offset: 2px; }
+    #e:focus, #f:focus, #g:focus { outline: none; }
+    #g span { float: left; width: 0; height: 0; overflow: hidden; }
+    .card { position: relative; width: 240px; margin: 16px 0; padding: 12px; border: 1px solid #555; }
+    .card p { margin: 0; }
+    .card a::after { content: ""; position: absolute; inset: 0; }
+    #i:focus::after { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .gone { opacity: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Town of Elm</h1>
+    <p>Elm lies on the river, an hour from the city. The hall is open from Monday to Friday, and most papers can be asked for by post as well.</p>
+    <div class="card"><p>The rink is open every day from nine to nine.</p><a id="h" href="#skating" aria-label="Skating"></a></div>
+    <div class="card"><p>The pool is closed on Mondays.</p><a id="i" href="#swimming" aria-label="Swimming"></a></div>
+    <div class="card gone"><p>The hall can be hired.</p><a id="j" href="#hall" aria-label="Hall"></a></div>
+    <div class="row"><a id="a" href="#home"><img width="180" height="48" alt="Town of Elm, first page" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='48'%3E%3Crect width='180' height='48' fill='%2310233f'/%3E%3C/svg%3E"></a></div>
+    <div class="row">
+      <a id="b" href="#seal"><img class="seal" width="64" height="64" alt="The seal of the town" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b3005e'/%3E%3C/svg%3E"></a>
+      <a id="c" href="#county"><img class="seal" width="64" height="64" alt="The seal of the county" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b3d91'/%3E%3C/svg%3E"></a>
+      <a id="d" href="#province"><img class="seal" width="64" height="64" alt="The seal of the province" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%234b6a14'/%3E%3C/svg%3E"></a>
+    </div>
+    <div class="row">
+      <a id="e" href="#flag"><img width="64" height="40" alt="The flag of the town" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40'%3E%3Crect width='64' height='40' fill='%234b6a14'/%3E%3C/svg%3E"></a>
+      <a id="f" href="#banner"><img width="64" height="40" alt="The banner of the county" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40'%3E%3Crect width='64' height='40' fill='%238a3b12'/%3E%3C/svg%3E"></a>
+    </div>
+    <p><a id="g" href="#archive"><span>Archive</span></a></p>
+    <p><a href="#news">All news</a></p>
+  </main>
+</body>
+</html>

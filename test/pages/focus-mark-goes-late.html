@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  MARKS THAT STAY FOR A MOMENT after the focus has gone. A script puts a class on the item that
+  focus is in, and takes it off again 800 ms after focus has left: that is how many menus wait
+  before they close. Right after the focus has gone, the window looks as it did with focus.
+
+  - Town hall and Living here open a menu and turn dark, and so do the links in it: nothing;
+  - Sports and Culture turn a pale blue: focus-mark-faint for both;
+  - Parks and Pools: the row they stand in gets a dark bar, the link itself does not change:
+    nothing. What is known of the first has to be asked for the second as well;
+  - Minutes and Agendas have no mark at all: focus-indicator-missing for both;
+  - News: no mark either, and the line beside it changes half a second after the focus has
+    left, the first time somebody came with Tab. It does not come back with the focus, so it
+    is none: focus-indicator-missing.
+
+  Expected: focus-mark-faint twice, focus-indicator-missing three times.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: marks that go late</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    a { display: inline-block; min-height: 24px; padding: 4px 8px; color: #10233f; background: #fff; text-decoration: none; }
+    a:focus { outline: none; }
+    .menu { display: flex; gap: 12px; height: 120px; }
+    .menu li { position: relative; }
+    .menu ul { display: none; position: absolute; left: 0; top: 100%; width: 130px; border: 1px solid #10233f; background: #fff; }
+    .menu .open ul { display: block; }
+    .menu li.open > a, .menu a:focus { background: #10233f; color: #fff; }
+    .pale .open a { background: #cfdce8; }
+    .rows li { margin: 8px 0; padding-left: 12px; }
+    .rows .open { box-shadow: inset 6px 0 0 #10233f; }
+    section { margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <ul class="menu late">
+      <li><a href="#t">Town hall</a><ul><li><a href="#council">Council</a></li><li><a href="#jobs">Jobs</a></li></ul></li>
+      <li><a href="#l">Living here</a><ul><li><a href="#waste">Waste</a></li><li><a href="#water">Water</a></li></ul></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Town of Northfield</h1>
+    <section><ul class="pale late"><li><a href="#sports">Sports</a></li><li><a href="#culture">Culture</a></li></ul></section>
+    <section><ul class="rows late"><li><a href="#parks">Parks</a></li><li><a href="#pools">Pools</a></li></ul></section>
+    <section><p><a href="#minutes">Minutes</a></p><p><a href="#agendas">Agendas</a></p></section>
+    <section><p class="news"><a id="news" href="#news">News</a> <span>Out on Friday</span></p></section>
+  </main>
+  <script>
+    document.querySelectorAll('.late > li').forEach(function (item) {
+      var timer = null;
+      item.addEventListener('focusin', function () {
+        clearTimeout(timer);
+        Array.from(item.parentNode.children).forEach(function (one) { if (one !== item) one.classList.remove('open'); });
+        item.classList.add('open');
+      });
+      item.addEventListener('focusout', function () { clearTimeout(timer); timer = setTimeout(function () { item.classList.remove('open'); }, 800); });
+    });
+    var line = document.querySelector('#news + span');
+    var news = document.getElementById('news');
+    var tabbed = false;
+    document.querySelector('[href="#agendas"]').addEventListener('keydown', function (e) { tabbed = tabbed || (e.key === 'Tab' && !e.shiftKey); });
+    news.addEventListener('focusout', function () { if (tabbed) setTimeout(function () { line.textContent = 'Closed today'; }, 500); });
+  </script>
+</body>
+</html>

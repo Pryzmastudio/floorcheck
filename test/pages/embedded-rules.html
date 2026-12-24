@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  RULES INSIDE AN EMBEDDED PAGE AND INSIDE A SHADOW ROOT.
+  The page itself has nothing wrong. The frame and the component each hold one image without a text alternative,
+  one field without a label and one line of weak text.
+
+  Expected: image-alt, label, color-contrast as violations, each with a node inside the frame and a node inside the
+  component; the contrast re-check confirms both (2.85). If the frame half disappears, axe no longer enters frames.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: rules inside a frame and a component</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    iframe { display: block; border: 1px solid #555; width: 100%; height: 220px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Book a room</h1>
+    <iframe title="Booking form" srcdoc="<!doctype html><html lang='en'><head><title>Form</title></head><body style='font:16px/1.5 Arial;background:#fff;color:#111'><main><h1>Form</h1><img id='f-img' src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' width='40' height='40'><p><input id='f-in' type='text'></p><p id='f-weak' style='color:#999'>Rooms are free on weekdays.</p></main></body></html>"></iframe>
+    <x-hours></x-hours>
+  </main>
+  <script>
+    customElements.define('x-hours', class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = '<div style="background:#fff"><img id="s-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="40" height="40">'
+          + '<p><input id="s-in" type="text"></p><p id="s-weak" style="color:#999">Open from nine to five.</p></div>';
+      }
+    });
+  </script>
+</body>
+</html>

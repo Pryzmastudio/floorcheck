@@ -1,0 +1,15 @@
+<!doctype html>
+<!--
+  CHARACTER KEY SHORTCUT, case "must fire" (flag, 2.1.4).
+  Three page-wide key handlers react to a single character: a letter by name, the key left of "1" by number, a key by
+  position inside a switch. One finding with three elements.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>floorcheck fixture: single key shortcuts</title>
+<style>body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 16px; } a { color: #0645ad; }</style></head>
+<body><main><h1>Reading list</h1><p>Press a key and something happens. <a href="#more">More about this list</a></p><p id="more">Nothing here yet.</p></main>
+<script>
+  const say = (t) => { document.getElementById('more').textContent = t; };
+  document.addEventListener('keydown', (event) => { if (event.key === 's') say('Search opened'); });
+  window.addEventListener('keyup', function (e) { if (e.keyCode === 192) say('Back office opened'); });
+  document.addEventListener('keydown', (e) => { switch (e.code) { case 'KeyJ': say('Next'); break; case 'Escape': say(''); break; } });
+</script></body></html>

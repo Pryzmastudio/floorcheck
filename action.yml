@@ -1,5 +1,5 @@
 name: floorcheck WCAG scan
-description: WCAG 2.2 A/AA scan with axe-core and a 320px reflow check. Points failures at file:line for code scanning.
+description: WCAG 2.2 A/AA scan in a real browser with axe-core, keyboard, contrast and reflow checks. Failures at file:line.
 author: Vayle
 branding:
   icon: check-square
@@ -26,6 +26,10 @@ inputs:
     description: Lowest impact that fails the step (critical, serious, moderate, minor, none). A page that could not be scanned always fails it.
     required: false
     default: minor
+  allow-doubts:
+    description: true to pass when nothing was found but a page is in doubt, e.g. because a stylesheet did not load. Doubts are shown as warnings either way.
+    required: false
+    default: 'false'
   locale:
     description: Language of the axe messages, e.g. en, pl, de.
     required: false
@@ -35,7 +39,7 @@ inputs:
     required: false
     default: floorcheck.sarif
   report-dir:
-    description: Where findings.md, findings.json and summary.md go.
+    description: Where report.html, findings.md, findings.json and summary.md go.
     required: false
     default: floorcheck-report
   args:
@@ -47,6 +51,9 @@ outputs:
   failures:
     description: Number of WCAG A/AA failures.
     value: ${{ steps.scan.outputs.failures }}
+  doubts:
+    description: Number of pages that may have looked different to the scanner than to visitors.
+    value: ${{ steps.scan.outputs.doubts }}
   not-scanned:
     description: Number of pages that could not be scanned.
     value: ${{ steps.scan.outputs.not-scanned }}
@@ -74,6 +81,7 @@ runs:
         FC_PROJECT: ${{ inputs.project }}
         FC_FAIL_ON: ${{ inputs.fail-on }}
         FC_LOCALE: ${{ inputs.locale }}
+        FC_ALLOW_DOUBTS: ${{ inputs.allow-doubts }}
         FC_SARIF: ${{ inputs.sarif-file }}
         FC_REPORT_DIR: ${{ inputs.report-dir }}
         FC_ARGS: ${{ inputs.args }}

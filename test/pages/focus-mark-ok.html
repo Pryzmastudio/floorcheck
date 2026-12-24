@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  FOCUS MARK, case "must stay silent".
+
+  - #a a ring of 5:1 on white;
+  - #b a pale ring, and the text turns dark on focus: the text is the mark;
+  - #c an underline appears, a few strong pixels;
+  - #d the browser's own ring, exempt whatever its contrast;
+  - #e a pale ring next to the control and a second, dark one around it;
+  - #f a button that turns from grey to dark;
+  - #g a field with a dark border that turns pale yellow inside: the border is what
+    the yellow lies next to;
+  - #h a dark blue button that turns dark red. Two states need not stand out from
+    each other, only from the page;
+  - #i the browser's own ring again, on a blue that leaves it below 3:1;
+  - #j the mark is a bar at the other end of the row, far from the link;
+  - #k a link under another box. Nobody sees it, with focus or without, and that
+    is not a mark that is missing: it is counted as not judged;
+  - #l, #m and #n fields without a mark of their own, their type written as on old pages:
+    in capitals, or a word that no browser knows. All three are text fields, and the caret
+    stands in them as in any other;
+  - #r a date without a mark of its own: the browser lights up the day, the month or the year,
+    whichever the next key would change;
+  - #o, #p and #q a pale ground and a dark line under the words. Under the long one it is
+    plain to see, and so it is under the short ones.
+
+  Expected: no focus-mark-faint, no focus-mark-cut, no focus-indicator-missing.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus marks that can be made out</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 24px; }
+    p { margin: 28px 0; }
+    a { color: #0b3d91; padding: 6px 10px; display: inline-block; text-decoration: none; border: 1px solid #767676; }
+    #a:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+    #b { color: #6b6b6b; }
+    #b:focus-visible { outline: 2px solid #dddddd; background: #111; color: #fff; }
+    #c:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 3px; box-shadow: 0 0 0 1px #fafafa; }
+    #e:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 5px #10233f; }
+    #f { font: inherit; padding: 8px 14px; background: #e6e6e6; border: 1px solid #767676; color: #111; }
+    #f:focus-visible { outline: none; background: #10233f; color: #fff; }
+    #g { font: inherit; padding: 8px; border: 1px solid #555; background: #fff; color: #111; }
+    #g:focus-visible { outline: none; background: #fff6d6; }
+    #h { font: inherit; padding: 8px 14px; border: 0; background: #0b3d91; color: #fff; }
+    #h:focus-visible { outline: none; background: #911020; }
+    .blue { background: #7fa8e8; padding: 12px; }
+    .blue a { color: #10233f; border: 0; }
+    .row { position: relative; padding-left: 90px; }
+    .row:focus-within::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: #b3005e; }
+    #j:focus-visible { outline: none; }
+    .stack { position: relative; }
+    .stack div { position: absolute; inset: -4px 0; background: #eef2f7; padding: 10px; }
+    #k:focus-visible, .old:focus-visible { outline: none; }
+    .lined { padding: 14px 24px; border: 0; }
+    .lined:focus-visible { outline: none; background: #eef2f8; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>City services</h1>
+    <p><a id="a" href="#one">Pay a parking ticket</a></p>
+    <p><a id="b" href="#two">Book a facility</a></p>
+    <p><a id="c" href="#three">Report a problem</a></p>
+    <p><a id="d" href="#four">Council meets on Monday</a></p>
+    <p><a id="e" href="#five">Garbage collection calendar</a></p>
+    <p><button id="f" type="button">Search</button></p>
+    <p><label for="g">Street</label> <input id="g" type="text" value="Dunlop Street"></p>
+    <p><button id="h" type="button">Report a problem on this street</button></p>
+    <p class="blue"><a id="i" href="#six">Winter parking rules</a></p>
+    <p class="row"><a id="j" href="#seven">Swimming lessons</a></p>
+    <p><label for="l">Name</label> <INPUT ID="l" CLASS="old" TYPE="TEXT"></p>
+    <p><label for="m">E-mail</label> <input id="m" class="old" type="Email"></p>
+    <p><label for="n">Telephone</label> <input id="n" class="old" type="phone"></p>
+    <p><label for="r">First day</label> <input id="r" class="old" type="date"></p>
+    <p><a id="o" class="lined" href="#nine">FAQ</a> <a id="p" class="lined" href="#ten">Map</a> <a id="q" class="lined" href="#eleven">Council and committees</a></p>
+    <div class="stack"><a id="k" href="#eight">Last year</a><div>The pool opens at nine.</div></div>
+  </main>
+</body>
+</html>

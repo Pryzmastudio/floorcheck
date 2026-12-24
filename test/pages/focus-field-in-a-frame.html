@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  A CONTROL IS MORE THAN ITS OWN BOX, cases "report" and "ok".
+
+  A panel about cookies lies over most of a page that never scrolls. Nothing of these
+  controls is painted by the element that takes the focus, or no more than a word of it:
+
+    a search field         transparent, and the box around it draws the frame
+    a field for a name     the frame is drawn by an element that lies beside it
+    a street, a town       words of their own; the street stands at the foot of a frame
+                           that reaches above the panel, the town has no frame at all
+    two boxes to tick      hidden, and their labels show whether they are ticked
+    three cards            the link spreads over the whole card by a pseudo-element, and
+                           of the first card the upper half is to be seen
+    one more link          a pseudo-element of its own stands beside it and spreads over
+                           nothing
+
+  Expected: focus-obscured (2.4.11) for all of them but the street and the first card.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a field in a frame</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/20px Arial, sans-serif; color: #111; background: #fff; }
+    main { position: relative; height: 490px; background: #fff; }
+    h1 { margin: 0; padding: 12px 16px; font-size: 20px; }
+    form > *, .card { position: absolute; width: 136px; }
+    form > * { left: 16px; }
+    .card { left: 168px; }
+    .frame { height: 44px; padding: 8px 10px; border: 2px solid #333; border-radius: 6px; }
+    .base { height: 44px; padding: 8px 10px; }
+    .base fieldset { position: absolute; inset: 0; margin: 0; border: 1px solid #333; border-radius: 6px; pointer-events: none; }
+    form input[type="text"] { width: 100%; height: 24px; padding: 0; border: 0; background: transparent; font: inherit; color: #111; outline: 0; }
+    form input::placeholder { color: #444; opacity: 1; }
+    .frame:focus-within, .base:focus-within { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .tick { padding: 6px 12px; border: 1px solid #333; border-radius: 16px; }
+    .tick input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .tick:focus-within { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .card { height: 74px; padding: 12px; border: 1px solid #333; border-radius: 6px; }
+    .card a { color: #0b3d91; }
+    .card a::after { content: ""; position: absolute; inset: 0; }
+    .card a:focus-visible { outline: none; }
+    .card a:focus-visible::after { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .more { margin: 380px 0 0 168px; }
+    .more a { color: #0b3d91; }
+    .more a:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .more a::after { content: ""; position: absolute; left: 260px; top: 440px; width: 10px; height: 2px; background: #0b3d91; }
+    .cookies { position: fixed; left: 0; right: 0; top: 150px; height: 330px; padding: 16px; background: #fff; border-top: 1px solid #333; }
+    .cookies p { margin: 0 0 230px; }
+    .cookies button { font: inherit; padding: 8px 16px; background: #0b3d91; color: #fff; border: 0; }
+    .cookies button:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Town library</h1>
+    <form action="#">
+      <div class="frame" style="top: 112px; height: 72px; padding-top: 42px"><input type="text" aria-label="Street" placeholder="Street" autocomplete="street-address"></div>
+      <div class="frame" style="top: 200px"><input type="text" aria-label="Search our website"></div>
+      <div class="base" style="top: 260px"><input type="text" aria-label="Your name" autocomplete="name"><fieldset aria-hidden="true"></fieldset></div>
+      <div style="top: 320px"><input type="text" aria-label="Town" placeholder="Town" autocomplete="address-level2"></div>
+      <label class="tick" style="top: 360px"><input type="checkbox" name="gift">Wrap it up</label>
+      <label class="tick" style="top: 404px"><input type="checkbox" name="post">Send it by post</label>
+    </form>
+    <div class="card" style="top: 80px; height: 110px; padding-top: 78px"><a href="#new">New books</a></div>
+    <div class="card" style="top: 206px"><a href="#hours">Opening hours</a></div>
+    <div class="card" style="top: 296px"><a href="#cards">Library cards</a></div>
+    <p class="more"><a href="#all">All services</a></p>
+  </main>
+  <div class="cookies"><p>This site counts its visitors with a cookie.</p><button type="button">Close this message</button></div>
+</body>
+</html>

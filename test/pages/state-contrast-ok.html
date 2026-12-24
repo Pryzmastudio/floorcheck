@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  COLOURS UNDER THE POINTER AND WITH FOCUS, case "must stay silent".
+
+  - #a  words and button swap their colours, and half way through they are alike;
+  - #b  only an underline comes;
+  - #c  a pseudo-element slides in behind the words and their colour follows;
+  - #d  disabled, so nobody is asked to read it;
+  - #e  a menu opens over the next links;
+  - #f  one label fades and another takes its place;
+  - #g  the label rolls out of its box and its twin rolls in, white on dark;
+  - #h  large words, for which 3:1 is enough;
+  - #i  a script sets the right colour when the pointer comes: the style alone fails;
+  - #j  the words go away on purpose and an arrow stays;
+  - #k  too weak at rest as well: color-contrast says so, once;
+  - #l  an empty box comes up behind the words, and they stand out from it too.
+
+  Expected: nothing but color-contrast for k.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: words that stay readable under the pointer</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 24px; background: #fff; color: #111; }
+    section { margin: 0 0 28px; }
+    a, button { font: 16px Arial, Helvetica, sans-serif; }
+    #a { background: #0b1f26; color: #fff; border: 1px solid #0b1f26; padding: 12px 20px; transition: color .6s, background .6s; }
+    #a:hover { background: #fff; color: #0b1f26; }
+    #b { color: #0b1f26; text-decoration: none; }
+    #b:hover { text-decoration: underline; }
+    #c { position: relative; display: inline-block; padding: 12px 20px; background: #0b1f26; color: #fff; overflow: hidden; z-index: 0; transition: color .4s; text-decoration: none; }
+    #c::before { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transition: transform .4s; z-index: -1; }
+    #c:hover { color: #0b1f26; }
+    #c:hover::before { transform: scaleX(1); }
+    #d { background: #0b1f26; color: #fff; border: 0; padding: 12px 20px; }
+    #d:hover { background: #fff; }
+    .nav { list-style: none; padding: 0; display: flex; gap: 16px; }
+    .nav > li { position: relative; }
+    .nav a { color: #0b1f26; }
+    .nav ul { display: none; position: absolute; top: 100%; left: 0; background: #0b1f26; padding: 12px; margin: 0; list-style: none; width: 200px; z-index: 5; }
+    .nav ul a { color: #fff; }
+    .nav > li:hover > ul, .nav > li:focus-within > ul { display: block; }
+    #f { position: relative; display: inline-block; width: 180px; height: 44px; background: #0b1f26; color: #fff; overflow: hidden; }
+    #f span { position: absolute; inset: 0; padding: 10px 20px; transition: opacity .3s; }
+    #f .on, #f:hover .off { opacity: 0; }
+    #f:hover .on { opacity: 1; }
+    #g { display: inline-block; height: 40px; overflow: hidden; background: #0b1f26; color: #fff; line-height: 40px; padding: 0 20px; text-decoration: none; }
+    #g span { display: block; transition: transform .3s; }
+    #g:hover span { transform: translateY(-40px); }
+    #h { font-size: 28px; color: #0b1f26; }
+    #h:hover { color: #808080; }
+    #i { color: #0b1f26; }
+    #i:hover { color: #ddd; }
+    #j { position: relative; display: inline-block; padding: 12px 40px 12px 20px; background: #0b1f26; color: #fff; }
+    #j::after { content: "\2192"; position: absolute; right: 14px; }
+    #j span { transition: opacity .2s; }
+    #j:hover span { opacity: 0; }
+    #l { position: relative; display: inline-block; padding: 12px 20px; background: #0078ae; color: #fff; z-index: 0; }
+    #l span { position: absolute; inset: 0; z-index: -1; background: #0b1f26; opacity: 0; transition: opacity .2s; }
+    #l:hover span { opacity: 1; }
+    #k { color: #9a9a9a; }
+    #k:hover { color: #a6a6a6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>City services</h1>
+    <section><button id="a" type="button">Get a quote</button></section>
+    <section><a id="b" href="#b">Garbage and recycling</a></section>
+    <section><a id="c" href="#c">Read the report</a></section>
+    <section><button id="d" type="button" disabled>Send</button></section>
+    <section><ul class="nav"><li><a id="e" href="#e">Residents</a><ul><li><a href="#e1">Waste</a></li><li><a href="#e2">Water</a></li></ul></li><li><a href="#e3">Business</a></li></ul></section>
+    <section><a id="f" href="#f"><span class="off">Pay a ticket</span><span class="on" aria-hidden="true">Pay it now</span></a></section>
+    <section><a id="g" href="#g"><span>Contact the city</span><span aria-hidden="true">Contact the city</span></a></section>
+    <section><a id="h" href="#h">Council meeting</a></section>
+    <section><a id="i" href="#i">Budget of this year</a></section>
+    <section><a id="j" href="#j"><span>All news</span></a></section>
+    <section><a id="l" href="#l"><span></span>View the activities guide</a></section>
+    <section><a id="k" href="#k">Terms of use</a></section>
+  </main>
+  <script>
+    document.getElementById('i').addEventListener('mouseenter', (e) => e.currentTarget.style.setProperty('color', '#0b3d91'));
+    document.getElementById('i').addEventListener('mouseleave', (e) => e.currentTarget.style.removeProperty('color'));
+  </script>
+</body>
+</html>

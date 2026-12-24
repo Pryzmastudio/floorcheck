@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  TEXT SPACING, one box for each of the four values, case "report".
+
+  In every box three of the values are switched off, and there is room for a
+  little more than half of what the fourth one adds. So each box cuts its text
+  only while its own value is applied in full.
+
+  Expected: text-spacing-clipped (1.4.12) for .lines, .letters, .words and
+  .paragraphs.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: each of the four spacings</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .box { overflow: hidden; margin-bottom: 24px; line-height: 16px; background: #eee; }
+    .box p { margin: 0; }
+    .lines { height: 164px; }
+    .letters, .words { white-space: nowrap; }
+    .paragraphs { height: 50px; }
+    .box:not(.lines), .box:not(.lines) * { line-height: 16px !important; }
+    .box:not(.letters), .box:not(.letters) * { letter-spacing: 0 !important; }
+    .box:not(.words), .box:not(.words) * { word-spacing: 0 !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>One box for each spacing</h1>
+    <div class="box lines">Snow<br>routes<br>are<br>in<br>effect<br>from<br>Friday<br>on</div>
+    <div class="box letters"><span>Kindergartenanmeldung</span></div>
+    <div class="box words"><span>a b c d e f g h i j k l m n o p q r s</span></div>
+    <div class="box paragraphs"><p>Water</p><p>Roads</p></div>
+  </main>
+  <script>
+    // How wide a text is depends on the machine. The width goes into a style sheet: in a style attribute it would look like the work of a slider.
+    const spare = { letters: 21 * 0.12 * 16 * 0.6, words: 18 * 0.16 * 16 * 0.6 };
+    const own = document.createElement('style');
+    own.textContent = Object.entries(spare).map(([name, more]) => {
+      const text = document.querySelector(`.${name} span`).getBoundingClientRect().width;
+      return `.${name} { width: ${Math.ceil(text + more)}px; }`;
+    }).join('\n');
+    document.head.append(own);
+  </script>
+</body>
+</html>

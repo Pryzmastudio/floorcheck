@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  THE RING OF THE BROWSER, AND WHAT A SITE MAKES OF IT. A browser marks the focus by
+  itself, and that ring is exempt from 1.4.11. Many sites only give it another colour,
+  and from then on it is theirs.
+
+  - #a and #b: the colour alone, pale orange on white, 1.43:1;
+  - #c: the same with the style "auto" written out and a distance of 3 px;
+  - #d: the colour alone, dark blue: nothing to say;
+  - #e and #f: the browser's own ring on an orange band, 2.4:1. The buttons have a shadow
+    all the time, and it does not change with the focus: exempt;
+  - #g: the browser's own ring in a part with a dark colour scheme, where it is pale blue,
+    on a ground on which it is hard to see: exempt;
+  - #h and #i: the same pale orange on stripes. All that changes is the ring, and it lies
+    where the browser draws one, so the stripes leave no doubt.
+
+  Expected: focus-mark-faint for #a, #b, #c, #h and #i, and nothing else about focus.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: the ring of the browser in a colour of the site</title>
+  <style>
+    body { margin: 0; padding: 16px; font: 16px/1.5 Arial, sans-serif; color: #222; background: #fff; }
+    a { color: #0b3d91; display: inline-block; margin: 8px; padding: 6px; }
+    #a:focus, #b:focus, #h:focus, #i:focus { outline-color: #ffd08a; }
+    #c:focus { outline: 5px auto #ffd08a; outline-offset: 3px; }
+    #d:focus { outline-color: #0b3d91; }
+    .band { background: #f08a24; padding: 24px; }
+    button { font: inherit; background: #0b2f5b; color: #fff; border: 0; padding: 12px 20px; margin: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+    .night { color-scheme: dark; background: #6a8fc0; padding: 24px; }
+    .night a { color: #000; }
+    .stripes { background: repeating-linear-gradient(90deg, #fff 0 10px, #dfe9f5 10px 20px); padding: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sailing school</h1>
+    <p>Courses for beginners start in May, and those who know the ropes can take a boat out from April on. Bring warm clothes, shoes with a light sole and something to eat. The boats leave at nine in the morning and come back in the afternoon. When the wind is too strong we sail on the next day, and we ring you up the evening before.</p>
+    <p><a id="a" href="#one">First course</a> <a id="b" href="#two">Second course</a> <a id="c" href="#boats">The boats</a> <a id="d" href="#harbour">Way to the harbour</a></p>
+    <div class="band"><button id="e" type="button">Book a place</button> <button id="f" type="button">Ask a question</button></div>
+    <div class="night"><a id="g" href="#evening">Sailing in the evening</a></div>
+    <div class="stripes"><a id="h" href="#crew">Find a crew</a> <a id="i" href="#gear">Lend the gear</a></div>
+  </main>
+</body>
+</html>

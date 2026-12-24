@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  TAB GOES ROUND ONE BLOCK, SHIFT+TAB LEADS OUT.
+  A script sends Tab from the last field of the filter back to its first field. The block is no dialog and no layer.
+  Expected: focus-loop as an item for review, naming the three fields. No keyboard-trap: there is a way out.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus loop</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    label { display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Search events</h1>
+    <p><a href="#one">All events</a> <a href="#two">This week</a></p>
+    <div id="filter">
+      <label>Place <input id="f1" type="text"></label>
+      <label>Day <input id="f2" type="text"></label>
+      <label>Price <input id="f3" type="text"></label>
+    </div>
+    <p><a href="#three">Results</a></p>
+  </main>
+  <script>
+    document.getElementById('f3').addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); document.getElementById('f1').focus(); }
+    });
+  </script>
+</body>
+</html>

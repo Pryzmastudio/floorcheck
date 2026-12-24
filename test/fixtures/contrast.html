@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  Contrast that computed styles do not settle, so that it has to be measured on the screen.
+
+  Planted:
+  - .pale    on a gradient, too pale everywhere: axe-core leaves it open (1.4.3);
+  - .mixed   on a gradient, readable at one end only: a person has to look;
+  - .button  loses its words under the pointer (1.4.3);
+  - .note    is lost in the dark theme (1.4.3).
+  Not a problem, though axe-core leaves it open as well: .clear.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library news</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+    p { padding: 16px; max-width: 280px; box-sizing: border-box; }
+    .clear { color: #1b1b1b; background: linear-gradient(90deg, #fff, #dfeaf2); }
+    .pale { color: #a9b4bb; background: linear-gradient(90deg, #fff, #eef4f8); }
+    .mixed { color: #f4f4f4; background: linear-gradient(90deg, #12324a, #e9f1f6); }
+    .button { display: inline-block; padding: 10px 16px; background: #0b3d91; color: #fff; }
+    .button:hover { background: #cfdcf3; }
+    .button:focus-visible { outline: 3px solid #b3005e; outline-offset: 3px; }
+    .note { color: #4a4a4a; }
+    @media (prefers-color-scheme: dark) { body { background: #121212; color: #eee; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Library news</h1>
+    <p class="clear">The reading room opens at nine from Monday to Friday.</p>
+    <p class="pale">New films are on the shelf from the first of the month.</p>
+    <p class="mixed">Bring your card when you come to borrow a tablet for the weekend.</p>
+    <p>Story hour is on Saturday at ten, in the room next to the entrance.</p>
+    <p>Whoever wants to print something asks at the desk for a code.</p>
+    <p class="note">On public holidays all branches stay closed.</p>
+    <p><a class="button" href="#renew">Renew your loans</a></p>
+  </main>
+</body>
+</html>

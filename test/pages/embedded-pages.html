@@ -1,0 +1,29 @@
+<!doctype html>
+<!--
+  EMBEDDED PAGES.
+
+  A form or a calendar in a frame is part of the page for the person who uses it,
+  whoever serves it. The first frame here belongs to the page, the second one has
+  an origin of its own, as a page of another site does.
+
+  Expected: the unnamed field in each of them is reported, with the frame it is in.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: embedded pages</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    iframe { width: 280px; height: 120px; border: 1px solid #555; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Book a room</h1>
+    <p><a href="#rules">Rules for the use of rooms</a></p>
+    <iframe title="Booking form" srcdoc="&lt;!doctype html&gt;&lt;html lang='en'&gt;&lt;title&gt;Booking form&lt;/title&gt;&lt;body&gt;&lt;p&gt;Your name:&lt;/p&gt;&lt;input name='name'&gt;"></iframe>
+    <iframe title="Newsletter" src="data:text/html,%3C!doctype%20html%3E%3Chtml%20lang='en'%3E%3Ctitle%3ENewsletter%3C/title%3E%3Cbody%3E%3Cp%3EYour%20address:%3C/p%3E%3Cinput%20name='address'%3E"></iframe>
+  </main>
+</body>
+</html>

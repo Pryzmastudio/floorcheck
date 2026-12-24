@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+  REFLOW (1.4.10), picture links with a name in words that nobody sees, on a page that cannot be moved sideways
+  (overflow-x: hidden on the body), at 320 px.
+
+  The rows do not wrap, so the last two links of each stand wholly outside the window, and nobody can get there.
+  - .pixel    the words are in a box a pixel wide (.sr-only);
+  - .indent   the words are moved away with text-indent: -9999px, the old way to put a picture in the place of words;
+  - .tip      the words are a hint that shows only under the pointer (visibility: hidden);
+  - .tiny     the words have font-size: 0.
+
+  Expected: reflow-content-cut for review, on the last two entries of every row, whatever hides the words.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: picture links out of reach</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; overflow-x: hidden; }
+    ul { display: flex; list-style: none; margin: 16px 0; padding: 0; }
+    li { flex: 0 0 108px; }
+    a { display: block; position: relative; width: 44px; height: 44px; background: #0b3d91; color: #fff; }
+    .indent a { text-indent: -9999px; overflow: hidden; }
+    .tip span { visibility: hidden; position: absolute; left: 0; top: 44px; color: #111; }
+    .tip a:hover span, .tip a:focus span { visibility: visible; }
+    .tiny a { font-size: 0; }
+    .pixel span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Town hall</h1>
+    <p>Both offices are closed on public holidays. Bring the letter you were sent and a document with a photograph. The lift is beside the main door.</p>
+    <ul class="pixel"><li><a href="#d1"><span>Photographs</span></a></li><li><a href="#d2"><span>Films</span></a></li><li><a href="#d3"><span>Letters</span></a></li><li><a href="#d4"><span>Calendar</span></a></li><li><a href="#d5"><span>Map</span></a></li></ul>
+    <ul class="indent"><li><a href="#a1">Photographs</a></li><li><a href="#a2">Films</a></li><li><a href="#a3">Letters</a></li><li><a href="#a4">Calendar</a></li><li><a href="#a5">Map</a></li></ul>
+    <ul class="tip"><li><a href="#b1" aria-label="Photos"><span aria-hidden="true">Photos</span></a></li><li><a href="#b2" aria-label="Films"><span aria-hidden="true">Films</span></a></li><li><a href="#b3" aria-label="Mail"><span aria-hidden="true">Mail</span></a></li><li><a href="#b4" aria-label="Dates"><span aria-hidden="true">Dates</span></a></li><li><a href="#b5" aria-label="Map"><span aria-hidden="true">Map</span></a></li></ul>
+    <ul class="tiny"><li><a href="#c1">Photographs</a></li><li><a href="#c2">Films</a></li><li><a href="#c3">Letters</a></li><li><a href="#c4">Calendar</a></li><li><a href="#c5">Map</a></li></ul>
+  </main>
+</body>
+</html>

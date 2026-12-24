@@ -1,0 +1,29 @@
+<!doctype html>
+<!--
+  CONTRAST OF TEXT ON A PICTURE that is too weak in part on a wide window, and
+  everywhere on a narrow one.
+
+  The left third of the picture is light, the rest is dark. At 1280 px the first
+  words lie on the light part, at 390 px and below all of them do.
+
+  Expected: a question for each of the two states, with its own numbers. One entry for
+  all widths would say "a third of the text" and nothing about the phone.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a picture that is light on the left</title>
+  <style>
+    body { font: 18px/1.5 Arial, sans-serif; margin: 0; background: #fff; color: #222; }
+    header { position: relative; background: #112233; overflow: hidden; }
+    header img { position: absolute; left: 0; top: 0; width: 1280px; height: 100%; }
+    header p { position: relative; margin: 0; padding: 30px 20px; font-size: 32px; line-height: 40px; color: #fff; }
+    main { padding: 20px; }
+  </style>
+</head>
+<body>
+  <header><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='200' preserveAspectRatio='none' viewBox='0 0 1280 200'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%237f9fb0'/%3E%3Cstop offset='.3' stop-color='%23a5c5d5'/%3E%3Cstop offset='.34' stop-color='%23112233'/%3E%3Cstop offset='1' stop-color='%23112233'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='200' fill='url(%23g)'/%3E%3C/svg%3E" alt=""><p id="a">Between the river and the hills of the north, open the whole year</p></header>
+  <main><h1>News</h1><p>The library opens on Sundays from March on.</p></main>
+</body>
+</html>

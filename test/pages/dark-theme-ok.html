@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  DARK THEME, case "must stay silent": every colour follows the theme.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a dark theme in which everything can be read</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 24px; background: #fff; color: #111; transition: background-color .3s, color .3s; }
+    a { color: #0b3d91; }
+    .note { color: #4a4a4a; transition: color .3s; }
+    .card { background: linear-gradient(90deg, #f4f4f4, #fff); padding: 12px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #121212; color: #eee; }
+      a { color: #9cc4ff; }
+      .note { color: #b0b0b0; }
+      .card { background: linear-gradient(90deg, #1c1c1c, #262626); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Library hours</h1>
+    <p>The library is open from Tuesday to Saturday. <a href="#hours">See all hours</a></p>
+    <p class="note">On public holidays all branches stay closed.</p>
+    <p class="card">Books can be returned at any time through the slot next to the door.</p>
+  </main>
+</body>
+</html>

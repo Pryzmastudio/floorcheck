@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  MOTION DRAWN ON A CANVAS.
+
+  - #waves is drawn anew on every frame and never stops. No attribute changes
+    and the page lists no animation for it; only the picture tells.
+  - #chart draws itself in during the first second and a half and then stands still.
+
+  Expected: auto-motion as a flag for #waves only. No violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: motion on a canvas</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    canvas { display: block; border: 1px solid #555; margin: 0 0 16px; max-width: 100%; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Harbour today</h1>
+    <canvas id="waves" width="280" height="90" aria-hidden="true"></canvas>
+    <p>High water is at ten past four in the afternoon. The small boats leave from the inner quay.</p>
+    <canvas id="chart" width="280" height="90" role="img" aria-label="Water level: rising until ten past four"></canvas>
+  </main>
+  <script>
+    var waves = document.getElementById('waves').getContext('2d');
+    var chart = document.getElementById('chart').getContext('2d');
+    var start = performance.now();
+    function frame(now) {
+      waves.clearRect(0, 0, 280, 90);
+      waves.fillStyle = '#10233f';
+      for (var x = 0; x < 280; x += 4) waves.fillRect(x, 45 + 24 * Math.sin(x / 22 + now / 240), 4, 60);
+      var part = Math.min(1, (now - start) / 1500);
+      if (part < 1 || !chart.done) {
+        chart.clearRect(0, 0, 280, 90);
+        chart.fillStyle = '#7a1f1f';
+        chart.fillRect(0, 70, 280 * part, 8);
+        chart.done = part === 1;
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

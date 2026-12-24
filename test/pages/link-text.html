@@ -1,0 +1,25 @@
+<!doctype html>
+<!--
+  LINK TEXT THAT SAYS NOTHING, case "must fire" (flag, 2.4.4).
+  1. A card whose title only looks like a heading; the last real heading belongs to the list of news above it.
+  2. "Here" alone in its own paragraph, no heading before it that is its own.
+  3. A logo without an alternative in a link: its whole name is the title "Link will open in a new window/tab".
+  4. "Here" on a map of the wards. The address of a link in a drawing is an object and no text. The two wards beside it
+     and "Sign in" have a name that says where they lead.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>floorcheck fixture: link text that says nothing</title>
+<style>body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 16px; } a { color: #0645ad; } li { line-height: 2; } .title { font-size: 24px; font-weight: 700; }</style></head>
+<body><main><h1>Town news</h1><h2>News</h2>
+<ul><li><a href="roads.html">Winter work on the main road</a></li><li><a href="fees.html">New library fees from January</a></li></ul>
+<div class="card"><p class="title">Holiday season</p><p>From the parade to the lights, there is something for everyone.</p><p><a href="holiday.html">Learn more</a></p></div>
+<p>Garbage is collected on Monday.</p><p><a href="garbage.html">Here</a></p>
+<h2>Partners</h2>
+<div><a href="https://example.org/" target="_blank" title="Link will open in a new window/tab"><img src="logo.png" alt="" width="120" height="60"></a></div>
+<h2>Wards</h2>
+<svg width="280" height="120" viewBox="0 0 280 120" role="group" aria-label="Map of the wards">
+<a href="ward-1.html" aria-label="East ward"><path d="M0 0h90v70H0z" fill="#cfe0f5" stroke="#5a6b80"/></a>
+<a href="ward-2.html" aria-label="West ward"><path d="M95 0h90v70H95z" fill="#cfe0f5" stroke="#5a6b80"/></a>
+<a href="ward-3.html"><text x="200" y="40" fill="#0645ad">Here</text></a>
+<a href="account.html"><text x="0" y="105" fill="#0645ad">Sign in</text></a>
+</svg>
+</main></body></html>

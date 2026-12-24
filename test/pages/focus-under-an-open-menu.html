@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  A MENU THAT STAYS. It opens when the focus comes in, and nothing shuts it when the
+  focus goes on. It hangs from a sticky header and covers what lies under it from then on.
+  Only for #c, right beside #a, does it step aside, half a second later or as soon as
+  nobody has changed its looks for a fifth of a second, and it is back when the focus goes on.
+
+  Expected: focus-obscured for #a and for #b. Nothing about #c.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a menu that stays open</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #222; background: #fff; }
+    a { color: #0b3d91; }
+    a:focus-visible { outline: 3px solid #222; outline-offset: 2px; }
+    header { position: sticky; top: 0; z-index: 5; height: 56px; background: #fff; border-bottom: 1px solid #767676; }
+    header ul { list-style: none; margin: 0; padding: 0; }
+    nav > ul { display: flex; gap: 8px; padding: 10px 16px; }
+    header a { display: inline-block; padding: 6px 8px; }
+    .sub { display: none; position: absolute; left: 0; right: 0; top: 56px; height: 60vh; padding: 16px; background: #eee; }
+    .open .sub { display: block; }
+    main, footer { padding: 24px 16px; }
+    .button { display: inline-block; padding: 10px 18px; background: #0b3d91; color: #fff; }
+    .long { height: 1500px; }
+    footer { height: calc(100vh - 80px); background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <header><nav aria-label="Main"><ul><li><a href="#home">Home</a></li><li id="services"><a href="#services">Services</a><ul class="sub"><li><a href="#water">Water</a></li><li><a href="#waste">Waste</a></li><li><a href="#roads">Roads</a></li></ul></li></ul></nav></header>
+  <main>
+    <p><a class="button" id="a" href="#book">Book a visit</a> <a class="button" id="c" href="#call">Call us</a></p>
+    <h1>Town hall</h1>
+    <p>The town hall is open from Monday to Friday between nine and five. Bring a proof of address when you come for a parking permit, a dog licence or a library card. Most of the papers can also be sent in by post, and the answer comes within ten working days. Water and tax bills are sent out twice a year.</p>
+    <div class="long"></div>
+  </main>
+  <footer><a class="button" id="b" href="#letter">Our letter by mail</a></footer>
+  <script>
+    const menu = document.getElementById('services');
+    menu.addEventListener('focusin', () => { menu.className = 'open'; });
+    const call = document.getElementById('c');
+    let leaves = 0;
+    const leave = (ms) => {
+      clearTimeout(leaves);
+      if (document.activeElement === call) leaves = setTimeout(() => { menu.className = ''; }, ms);
+    };
+    call.addEventListener('focus', () => leave(500));
+    new MutationObserver(() => leave(220)).observe(document.querySelector('header'), { attributeFilter: ['style'], subtree: true });
+    call.addEventListener('blur', () => { clearTimeout(leaves); menu.className = 'open'; });
+  </script>
+</body>
+</html>

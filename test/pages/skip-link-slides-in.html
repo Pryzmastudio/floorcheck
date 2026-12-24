@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  FOCUS VISIBLE (2.4.7), case "must stay silent".
+
+  The skip link slides in from above for a second and a half after it takes
+  focus. A capture right after the key press shows nothing; a person who waits a
+  moment sees it. A check that does not wait reports a defect that is not there.
+
+  Expected: nothing.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: skip link that slides in</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .skip { position: absolute; top: -80px; left: 16px; padding: 12px; background: #111; color: #fff; transition: top 1.5s ease; }
+    .skip:focus { top: 16px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the content</a>
+  <main id="content" tabindex="-1">
+    <h1>Garbage and recycling</h1>
+    <p><a href="#calendar">Collection calendar</a></p>
+    <p><a href="#sorting">What goes where</a></p>
+  </main>
+</body>
+</html>

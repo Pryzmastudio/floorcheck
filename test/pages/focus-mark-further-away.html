@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  A MARK FURTHER AWAY, ON A PAGE THAT NEVER RESTS. The number at the top runs on all the
+  time, so that the scanner looks closely only at what lies around the link. The ring of
+  each link is pale, 1.43:1. That is all there is of the mark for #c. The card around #a
+  gets a dark ring of its own, and beside the line of #b stands a dark arrow: whoever
+  looks at the whole window sees where the focus is.
+
+  Expected: focus-mark-faint for #c. A question for #a and #b, never a violation. At 320
+  the number is out of sight by then, the window rests, and both are seen for what they are.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a mark further away on a page that moves</title>
+  <style>
+    body { margin: 0; padding: 0; font: 16px/1.5 Arial, sans-serif; color: #222; background: #fff; }
+    #run { height: 40px; padding: 8px 16px; background: #222; color: #fff; font: 20px/40px monospace; }
+    main { padding: 16px 16px 16px 72px; }
+    a { color: #0b3d91; display: inline-block; padding: 6px; }
+    a:focus-visible { outline: 2px solid #ffd08a; }
+    .card { box-sizing: border-box; max-width: 420px; margin: 0 0 32px; padding: 48px 40px; border: 1px solid #767676; }
+    .card:focus-within { box-shadow: 0 0 0 5px #0b2f5b; }
+    .line { position: relative; margin: 32px 0; }
+    .line:focus-within::before { content: ""; position: absolute; left: -60px; top: 4px; border: 14px solid transparent; border-left: 22px solid #0b2f5b; }
+  </style>
+</head>
+<body>
+  <div id="run">0</div>
+  <main>
+    <h1>Harbour office</h1>
+    <p>The number above counts the tons that went over the quay since New Year. Moorings are let by the month, and the fee is due on the first day of it. The lock is open from six in the morning until ten at night. Boats without a radio wait at the pier until the light turns green.</p>
+    <div class="card"><p>The bridge at the mill opens again on Monday after three months of work.</p><a id="a" href="#bridge">Read about the bridge</a></div>
+    <p class="line"><a id="b" href="#tides">Tide tables for the week</a></p>
+    <p style="margin: 64px 0"><a id="c" href="#weather">Weather at the pier</a></p>
+  </main>
+  <script>
+    const run = document.getElementById('run');
+    let tons = 0;
+    setInterval(() => { tons += 7; run.textContent = String(tons).padStart(12, '0'); }, 40);
+  </script>
+</body>
+</html>

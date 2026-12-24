@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  REFLOW (1.4.10), case "needs review": lines of text cut off at the lower edge.
+
+  In a narrow window the same text takes more lines, and two boxes keep their height
+  and hide what does not fit: the last lines of the opening of the page, and in a card
+  the end of one paragraph and all of the next.
+
+  Expected: text-box-cut-off for review at 390 and 320 pixels, on both boxes. With
+  wider spacing more is lost, and that is no second question.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: lines below the lower edge</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; background: #fff; color: #111; }
+    .hero { height: 150px; overflow: hidden; padding: 16px; background: #16324f; color: #fff; }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+    p { margin: 0 0 12px; }
+    main { padding: 16px; }
+    .card { max-height: 120px; overflow: hidden; padding: 12px; border: 1px solid #555; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Town of Ashford</h1>
+    <p>The town hall is open from Monday to Friday, from nine to four. On the last Saturday of the month the counter for passports is open as well, but only for people who have made an appointment. Without one you are turned away at the door.</p>
+  </header>
+  <main>
+    <h2>Notices</h2>
+    <div class="card" id="water">
+      <p>The water is turned off in the whole town on Tuesday night, from ten in the evening until six in the morning. Fill a bucket before you go to bed, and do not start a machine at that time.</p>
+      <p>The tank at the fire station stays open.</p>
+    </div>
+  </main>
+</body>
+</html>

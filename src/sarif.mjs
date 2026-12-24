@@ -100,6 +100,7 @@ function messageText(f, url) {
   const parts = [f.message || f.id];
   if (f.selector) parts.push(`Element: ${f.selector}`);
   if (url) parts.push(`Page: ${url}`);
-  if (f.detail) parts.push(String(f.detail).split('\n')[0].slice(0, 300));
+  const said = f.note || f.detail;
+  if (said) parts.push(String(said).split('\n')[0].slice(0, 300));
   return `${parts.map((p) => p.trim().replace(/\.+$/, '')).join('. ')}.`;
 }

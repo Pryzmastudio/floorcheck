@@ -1,0 +1,16 @@
+<!doctype html>
+<!--
+  TEXT ONLY IN A PICTURE, case "must fire" (review, 1.1.1 and 1.4.5).
+  1. Two notices marked as decoration with alt="": nobody who cannot see them learns that the pool and the bridge are closed.
+  2. A notice whose alternative says what it is and not what it says.
+  The line one pixel high is a background that crashes the recogniser when it is handed over.
+  Expected: three items, two decorative, one described.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>floorcheck fixture: text only in a picture</title>
+<style>body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 16px; } img { max-width: 100%; height: auto; } .rule { height: 24px; background: url("hairline.png") repeat-y; }</style></head>
+<body><main><h1>City news</h1><p>What happens this week in town.</p>
+<img src="notice.png" alt="" width="640" height="320">
+<img src="notice-3.png" alt="" width="640" height="320">
+<div class="rule"></div>
+<img src="notice-2.png" alt="Announcement" width="640" height="320">
+</main></body></html>

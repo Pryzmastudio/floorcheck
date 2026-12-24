@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  CONTRAST OF TEXT THAT SOMETHING SEE-THROUGH LIES ON.
+
+  A question is open and a dark sheet lies over the page behind it. The sheet makes
+  weak text look stronger and strong text weaker.
+
+  - #a white on grey, 2.85:1, and #b white on green, 3.54:1. Under the sheet both
+    seem to pass;
+  - #c nearly black on nearly white, over a gradient. Under the sheet it seems to
+    fail;
+  - #d and #e dark words with a white veil over them, one of a pseudo-element, one of
+    an empty box: sold out. The words are drawn in a grey of 2.2:1, and their style
+    says #333. The veil is part of the page and does not go away.
+
+  Expected: a violation for #a and #b, #c cleared, a question for #d and #e.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: text behind a sheet</title>
+  <style>
+    body { font: 18px/27px Arial, sans-serif; margin: 0; padding: 16px; color: #111; background: #fff; }
+    main { max-width: 720px; }
+    main p { margin: 0 0 16px; padding: 16px; }
+    #a { background: #999; color: #fff; }
+    #b { background: #4b9a15; color: #fff; }
+    #c { background: linear-gradient(#fff, #f4f6f8); color: #222; }
+    .sold { position: relative; color: #333; }
+    #d::after, .veil { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .6); }
+    .sheet { position: fixed; inset: 0; background: rgba(0, 0, 0, .5); }
+    .ask { position: fixed; right: 8px; bottom: 8px; width: 220px; box-sizing: border-box; background: #fff; color: #111; padding: 12px; }
+    .ask p { margin: 0 0 8px; }
+    .ask button { font: inherit; min-height: 44px; padding: 4px 16px; background: #003a70; color: #fff; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Oak workshop</h1>
+    <p id="a">Closed on Friday</p>
+    <p id="b">Read about our wood</p>
+    <p id="c">Tables, chairs and shelves for the kitchen</p>
+    <p id="d" class="sold">Long table for ten people</p>
+    <div class="sold"><p id="e">Round table for four people</p><div class="veil"></div></div>
+  </main>
+  <div class="sheet"></div>
+  <div class="ask" role="dialog" aria-label="Cookies"><p>May we count visits?</p><button type="button">Yes</button></div>
+</body>
+</html>

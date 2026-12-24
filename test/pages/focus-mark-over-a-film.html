@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  FOCUS MARKS OVER A FILM, cases "flag" and "ok".
+
+  A script draws a film behind six links, each with a ground of its own. The film shows
+  around them, so no two pictures of that place are the same.
+
+    Plans     with focus an outline that nobody can see: transparent
+    Shops     a ring made of a shadow
+    Stage     a pale outline, and a ground one shade darker
+    Trams     a dark outline and a new ground. The outline is enough
+    Parking   a dark outline
+    Press     the ring of the browser itself
+
+  Expected: focus-indicator-unconfirmed (2.4.7) for plans, shops and stage: no picture tells whether
+  they are marked. Nothing for the other three.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus marks over a film</title>
+  <style>
+    body { margin: 0; font: 16px/24px Arial, sans-serif; color: #111; background: #fff; }
+    .hero { position: relative; height: 480px; overflow: hidden; }
+    .film { position: absolute; left: 0; top: 0; }
+    .words { position: relative; padding: 16px 40px; }
+    h1 { margin: 0; font-size: 24px; line-height: 32px; background: #fff; }
+    p { margin: 0; }
+    .words p { margin: 36px 0 0; }
+    .words a { display: inline-block; padding: 4px 12px; color: #111; background: #fff; }
+    #plans:focus { outline: 2px solid transparent; }
+    #shops:focus { outline: none; box-shadow: 0 0 0 3px #e9c9a0; }
+    #stage:focus { outline: 3px solid #e9c9a0; background: #f3ede4; }
+    #trams:focus { outline: 3px solid #111; background: #f3ede4; }
+    #parking:focus { outline: 3px solid #111; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <canvas class="film" width="1408" height="480" aria-hidden="true"></canvas>
+      <div class="words">
+        <h1>The market square</h1>
+        <p><a id="plans" href="#one">Plans</a></p>
+        <p><a id="shops" href="#two">Shops</a></p>
+        <p><a id="stage" href="#three">Stage</a></p>
+        <p><a id="trams" href="#four">Trams</a></p>
+        <p><a id="parking" href="#five">Parking</a></p>
+        <p><a id="press" href="#six">Press</a></p>
+      </div>
+    </div>
+  </main>
+  <script>
+    // Narrow stripes of many widths that move on with every frame: no part of the film ever looks the same twice.
+    const film = document.querySelector('.film').getContext('2d');
+    const stripes = [];
+    for (let x = 0, n = 1; x < 9000;) {
+      n = (n * 75 + 74) % 65537;
+      stripes.push([x, 5 + n % 8]);
+      x += 10 + n % 16;
+    }
+    let frame = 0;
+    (function draw() {
+      const from = ++frame * 2 % 7000;
+      film.fillStyle = '#faf7f2';
+      film.fillRect(0, 0, 1408, 480);
+      film.fillStyle = '#eedcc6';
+      for (const [x, width] of stripes) if (x + width > from && x < from + 1408) film.fillRect(x - from, 0, width, 480);
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>

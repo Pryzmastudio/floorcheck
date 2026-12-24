@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  REFLOW (1.4.10), case "must be reported".
+
+  At 320 CSS px the two notices keep their width of 600 px, so every line runs past
+  the edge of the window and has to be read by scrolling sideways.
+
+  Expected: reflow-horizontal-overflow, on both.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: text wider than a narrow window</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .notice { width: 600px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Winter parking</h1>
+    <div class="notice">
+      <p>From 1 December to 31 March no vehicle may stand on a street between midnight and six in the
+        morning, so that the ploughs can clear it. Vehicles in the way are towed at the owner's cost.</p>
+    </div>
+    <div class="notice">
+      <p>Residents with a permit may leave the car in the yard on Harbour Street. The yard opens at eight in
+        the evening and closes at seven in the morning.</p>
+    </div>
+  </main>
+</body>
+</html>

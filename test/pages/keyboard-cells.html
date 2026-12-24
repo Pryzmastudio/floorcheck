@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  TAB GOES FROM CELL TO CELL, case "must stay silent".
+
+  Two tables drawn by a script. Each is one tab stop as a whole; Tab marks the
+  next cell and leaves the table behind the last one, Shift+Tab goes back the same
+  way. The first one names the marked cell in aria-activedescendant, the second one
+  only colours it. Focus stays on one element for 40 and for 36 presses, and every
+  one of them shows something new.
+
+  Expected: no keyboard-trap, and a walk that comes round.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: tables one can walk through</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    a:focus-visible, .table:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .table { display: inline-block; margin: 12px 0; }
+    td { border: 1px solid #555; padding: 4px 8px; }
+    td.on { background: #0b3d91; color: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Rooms for rent</h1>
+    <p><a href="#rules">House rules</a></p>
+    <div class="table" id="prices" role="grid" tabindex="0" aria-label="Prices in dollars"></div>
+    <p><a href="#hall">About the hall</a></p>
+    <div class="table" id="hours" role="grid" tabindex="0" aria-label="Free hours"></div>
+    <p><a href="#book">Book a room</a></p>
+  </main>
+  <script>
+    function draw(id, rows, columns, named) {
+      var table = document.getElementById(id);
+      var html = '<table role="presentation">';
+      for (var r = 0; r < rows; r++) {
+        html += '<tr role="row">';
+        for (var c = 0; c < columns; c++) html += '<td role="gridcell" id="' + id + (r * columns + c) + '">' + (20 + r + 3 * c) + '</td>';
+        html += '</tr>';
+      }
+      table.innerHTML = html + '</table>';
+      var cells = table.querySelectorAll('td');
+      var at = 0;
+      function show(i) {
+        cells[at].className = '';
+        at = i;
+        cells[at].className = 'on';
+        if (named) table.setAttribute('aria-activedescendant', cells[at].id);
+      }
+      show(0);
+      table.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var to = at + (e.shiftKey ? -1 : 1);
+        if (to < 0 || to >= cells.length) return;
+        e.preventDefault();
+        show(to);
+      });
+    }
+    draw('prices', 8, 5, true);
+    draw('hours', 9, 4, false);
+  </script>
+</body>
+</html>

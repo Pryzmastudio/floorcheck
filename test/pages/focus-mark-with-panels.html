@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  A POOR FOCUS MARK, and panels that open with the focus.
+
+  Every link has the same pale ring, 1.5:1. In the menu a panel opens with it, dark
+  words on white right below the link, and that is plain to see. It is no mark of the
+  links further down, which look like the ones in the menu and open nothing.
+
+  Expected: focus-mark-faint for #news, #jobs and #map.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a pale ring beside panels</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .bar { display: flex; gap: 8px; }
+    .bar > li { position: relative; }
+    .bar a { display: block; padding: 8px 10px; }
+    a { color: #0b3d91; }
+    a:focus-visible { outline: 2px solid #cfd6de; }
+    .panel { display: none; position: absolute; top: 100%; left: 0; width: 170px; background: #fff; border: 1px solid #555; }
+    .bar > li:focus-within > .panel { display: block; }
+    main { padding-top: 150px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <ul class="bar">
+      <li><a href="#services">Services</a><ul class="panel"><li><a href="#waste">Waste</a></li><li><a href="#water">Water and sewer</a></li></ul></li>
+      <li><a href="#council">Council</a><ul class="panel"><li><a href="#agendas">Agendas</a></li><li><a href="#members">Members</a></li></ul></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Town of Elm</h1>
+    <p><a id="news" href="#all-news">All news of this week</a></p>
+    <p><a id="jobs" href="#open-jobs">Jobs with the town</a></p>
+    <p><a id="map" href="#offices">Map of all offices</a></p>
+  </main>
+</body>
+</html>

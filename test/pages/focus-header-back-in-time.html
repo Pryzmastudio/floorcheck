@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  A HEADER THAT IS BACK IN TIME, case "ok".
+
+  Like focus-header-comes-back.html: the header leaves on the way down and is back on the way
+  up, its script looks four times a second, and while the header is there the page keeps room
+  for it. On the way back the page first scrolls to a link in the middle of the window. By the
+  time anybody presses the next key the header is there, and the link above comes to stand
+  under it, in plain view. Keys that come faster than the script looks bring that link to the
+  upper edge, and then the header slides over it.
+
+  Expected: nothing.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a header that is back in time</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 80px; }
+    html:has(.bar.away) { scroll-padding-top: 8px; }
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #111; background: #fff; }
+    .bar { position: fixed; left: 0; right: 0; top: 0; height: 72px; padding: 22px 16px; background: #fff; border-bottom: 1px solid #767676; z-index: 1; }
+    .bar.away { top: -72px; }
+    main { position: relative; height: 330vh; padding: 88px 16px 0; }
+    h1 { height: 48px; margin: 0; font-size: 28px; }
+    a { display: inline-block; height: 24px; color: #0b3d91; }
+    a:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    main p { position: absolute; margin: 0; height: 24px; }
+    .halls { top: 150vh; }
+    .stage { top: 200vh; }
+    .press { top: 320vh; }
+  </style>
+</head>
+<body>
+  <header class="bar"><a href="#home">The fair</a></header>
+  <main>
+    <h1>Three days in June</h1>
+    <p><a href="#tickets">Tickets</a></p>
+    <p class="halls"><a href="#halls">Halls and stands</a></p>
+    <p class="stage"><a href="#stage">On the stage</a></p>
+    <p class="press"><a href="#press">For the press</a></p>
+  </main>
+  <script>
+    const bar = document.querySelector('.bar');
+    let last = 0;
+    setInterval(() => {
+      if (scrollY === last) return;
+      bar.classList.toggle('away', scrollY > last && scrollY > 72);
+      last = scrollY;
+    }, 250);
+  </script>
+</body>
+</html>

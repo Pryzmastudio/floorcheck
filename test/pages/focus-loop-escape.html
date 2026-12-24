@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  TAB GOES ROUND ONE BLOCK UNTIL ESCAPE IS PRESSED, case "must stay silent".
+
+  A date picker without a dialog role keeps Tab and Shift+Tab inside while it is
+  open. Escape closes it and lets go: that is the way out a keyboard user knows.
+
+  Expected: no keyboard-trap, no focus-loop. The walk says what held focus.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a loop that Escape ends</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+    button { font: inherit; min-height: 44px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Book a room</h1>
+    <p><a href="#rooms">Rooms</a> <a href="#prices">Prices</a></p>
+    <div id="picker">
+      <button type="button">Previous month</button>
+      <button type="button">Next month</button>
+      <button type="button">Choose</button>
+    </div>
+    <p><a href="#rules">House rules</a></p>
+  </main>
+  <script>
+    const picker = document.getElementById('picker');
+    const buttons = [...picker.querySelectorAll('button')];
+    let open = true;
+    picker.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { open = false; return; }
+      if (e.key !== 'Tab' || !open) return;
+      e.preventDefault();
+      const at = buttons.indexOf(document.activeElement);
+      buttons[(at + (e.shiftKey ? buttons.length - 1 : 1)) % buttons.length].focus();
+    });
+  </script>
+</body>
+</html>

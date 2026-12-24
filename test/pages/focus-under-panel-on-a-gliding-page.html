@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  UNDER A PANEL ON A PAGE THAT GLIDES, case "report".
+
+  The page scrolls smoothly, and the panel about cookies stays where it is whatever the page
+  does. Before a link on such a page is called hidden it is reached once more with the
+  scrolling of the page itself, from the last stop at which the page stood elsewhere. Here
+  that makes no difference:
+
+    first window   nothing has scrolled yet when the focus comes to its links
+    second part    the page glides to the first link of a long list and stands still for the
+                   others, the last of them more than eight stops further on
+
+  Expected: focus-obscured (2.4.11) for the links that lie under the panel, in both parts.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a panel on a page that glides</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 14px/20px Arial, sans-serif; color: #111; background: #fff; }
+    main { height: 330vh; position: relative; }
+    h1 { margin: 0; padding: 10px 16px; font-size: 20px; line-height: 24px; }
+    p { margin: 0; padding: 0 16px; }
+    a { display: block; width: 160px; height: 24px; line-height: 24px; color: #0b3d91; }
+    a:focus-visible { outline: 2px solid #b3005e; outline-offset: -2px; }
+    .low { position: absolute; left: 0; top: calc(100vh - 70px); }
+    .list { position: absolute; left: 0; top: 200vh; }
+    .cookies { position: fixed; left: 0; right: 0; bottom: 0; height: calc(50vh - 30px); box-sizing: border-box; padding: 16px; background: #fff; border-top: 1px solid #333; }
+    .cookies button { font: inherit; padding: 8px 16px; background: #0b3d91; color: #fff; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>A year in the garden</h1>
+    <p><a href="#start">Where to begin</a></p>
+    <p class="low"><a href="#tools">Tools to have</a><a href="#soil">Know your soil</a></p>
+    <p class="list">
+      <a href="#m1">January</a><a href="#m2">February</a><a href="#m3">March</a><a href="#m4">April</a>
+      <a href="#m5">May</a><a href="#m6">June</a><a href="#m7">July</a><a href="#m8">August</a>
+      <a href="#m9">September</a><a href="#m10">October</a>
+    </p>
+  </main>
+  <div class="cookies" role="region" aria-label="Cookies"><p>This site counts its visitors with a cookie.</p><button type="button">Close this message</button></div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  A FIELD BEHIND ITS LABEL, UNDER A PANEL, cases "report" and "ok".
+
+  Three boxes to tick, each hidden behind a label that shows whether it is ticked. In the
+  first window a panel about cookies lies over all three; a little further down the page
+  they stand in plain view.
+
+    the first two   nothing changes when they take the focus, wherever they stand
+    the third       its label draws a ring, so only the panel is to blame
+
+  Expected: tab-stop-hidden (2.4.7) for the first two, focus-obscured (2.4.11) for all three.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a label under a panel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #111; background: #fff; }
+    main { position: relative; height: 220vh; padding: 16px; }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    a { color: #0b3d91; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    label { position: absolute; left: 16px; top: calc(100vh - 180px); padding: 4px 14px; border: 1px solid #333; border-radius: 18px; }
+    label:nth-of-type(2) { top: calc(100vh - 126px); }
+    label:nth-of-type(3) { top: calc(100vh - 72px); }
+    label:has(:checked) { background: #0b3d91; color: #fff; }
+    label:nth-of-type(3):focus-within { outline: 3px solid #b3005e; outline-offset: 2px; }
+    input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .cookies { position: fixed; left: 0; right: 0; bottom: 0; height: 200px; padding: 16px; background: #fff; border-top: 1px solid #333; }
+    .cookies button { font: inherit; padding: 8px 16px; background: #0b3d91; color: #fff; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Order a book</h1>
+    <p><a href="#shelves">What stands on our shelves</a></p>
+    <label><input type="checkbox" name="gift">Wrap it up</label>
+    <label><input type="checkbox" name="post">Send it by post</label>
+    <label><input type="checkbox" name="news">Tell me about new books</label>
+  </main>
+  <div class="cookies"><p>This site counts its visitors with a cookie.</p><button type="button">Close this message</button></div>
+</body>
+</html>

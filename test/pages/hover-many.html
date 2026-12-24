@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  HOVER CONTENT: more panels than the scanner tries. Seven menus that open under
+  the pointer and on focus alike, so there is nothing to report. The report must
+  say that four of the seven were tried.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>floorcheck fixture: seven menus</title>
+<style>
+body { font: 16px/1.5 Arial, sans-serif; margin: 24px; color: #111; background: #fff }
+a { color: #003a8c; display: inline-block; min-height: 24px }
+ul { list-style: none; margin: 0; padding: 0 }
+nav > ul > li { display: inline-block; position: relative; padding: 8px 14px 8px 0 }
+nav li ul { display: none; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #333; padding: 8px; width: 200px; z-index: 2 }
+nav li:hover > ul, nav li:focus-within > ul { display: block }
+.shut nav li ul { display: none }
+</style>
+</head>
+<body>
+<header><nav aria-label="Main"><ul>
+<li><a href="#a">Water</a><ul><li><a href="#a1">Water bills</a></li><li><a href="#a2">Water quality</a></li></ul></li>
+<li class="two"><a href="#b">Waste</a><ul><li><a href="#b1">Garbage days</a></li><li><a href="#b2">Yard waste</a></li><li><a href="#b3">Hazardous waste</a></li></ul></li>
+<li class="three"><a href="#c">Roads</a><ul><li><a href="#c1">Potholes</a></li></ul></li>
+<li class="four"><a href="#d">Parks</a><ul><li><a href="#d1">Trails</a></li><li><a href="#d2">Playgrounds</a></li><li><a href="#d3">Picnic places</a></li><li><a href="#d4">Dog parks</a></li></ul></li>
+<li class="five"><a href="#e">Council</a><ul><li><a href="#e1">The mayor</a></li><li><a href="#e2">Agendas</a></li></ul></li>
+<li class="six"><a href="#f">Taxes</a><ul><li><a href="#f1">Property tax</a></li></ul></li>
+<li class="seven"><a href="#g">Jobs</a><ul><li><a href="#g1">Open positions</a></li><li><a href="#g2">Summer jobs</a></li></ul></li>
+</ul></nav></header>
+<main>
+<h1>City services</h1>
+<p>Residents can pay, register and report a problem on this site or at the counter of the town hall, which is open on weekdays from nine to four.</p>
+</main>
+<script>
+// A visitor closes a menu with Escape and the pointer can move into it, so nothing about them is to be reported.
+addEventListener('keydown', (e) => { if (e.key === 'Escape') document.body.classList.add('shut'); });
+addEventListener('pointermove', () => document.body.classList.remove('shut'));
+addEventListener('focusin', () => document.body.classList.remove('shut'));
+</script>
+</body>
+</html>

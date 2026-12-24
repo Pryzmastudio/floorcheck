@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  FOCUS UNDER A BAR, case "must stay silent" on a page that glides.
+
+  The page scrolls smoothly, and the bar at the bottom goes out of the way as soon
+  as it does. The Tab walk jumps instead of gliding, and after a jump the bar still
+  stands over the link. So the link has to be reached once more with the scrolling
+  of the page itself before anything is said about it. Under two of the trails a second
+  link follows in the same window: the page glides to the first and stands still for the
+  second, so this one has to be reached from two stops before.
+
+  Expected: no focus-obscured.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a bar that leaves when the page glides</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; display: inline-block; padding: 8px 0; }
+    a:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    p { margin: 0 0 1100px; }
+    p a + a { display: block; margin-top: 70px; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 60vh; box-sizing: border-box; padding: 16px; background: #eef2f7; border-top: 2px solid #111; }
+    .bar[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Trails along the river</h1>
+    <p>Three trails begin at the old mill and are open all year round. <a href="#north">The north trail</a></p>
+    <p>It climbs to the lookout and comes back along the railway, four kilometres in all. <a href="#south">The south trail</a> <a href="#south-map">Map of the south trail</a></p>
+    <p>It stays by the water and is wide enough for a wheelchair. <a href="#east">The east trail</a> <a href="#east-map">Map of the east trail</a></p>
+  </main>
+  <div class="bar">The bridge at the mill is closed until Friday.</div>
+  <script>
+    let last = 0;
+    addEventListener('scroll', () => {
+      document.querySelector('.bar').hidden = Math.abs(scrollY - last) < 400;
+      last = scrollY;
+    });
+  </script>
+</body>
+</html>

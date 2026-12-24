@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  MORE THINGS IN MOTION THAN A LIST HOLDS.
+
+  - seven boards, each with a text that changes every two seconds by a timer of its own
+    (six are listed);
+  - seven marks that turn without end (six).
+
+  Expected: one entry for review with twelve places that says "The first 12 of 14 are
+  listed".
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: many things in motion</title>
+  <style>
+    body { margin: 0; padding: 8px; font: 16px/1.5 Arial, sans-serif; color: #222; background: #fff; }
+    .board { width: 200px; height: 60px; margin: 0 0 24px; padding: 8px; border: 1px solid #222; }
+    .mark { width: 24px; height: 24px; margin: 0 0 24px; background: #246; animation: turn 3s linear infinite; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bus station</h1>
+    <p>Buses to the villages leave from the platforms on the north side, and the buses to the city from the south side. Tickets are sold at the counter from six in the morning and by the driver all day. Children up to four years travel free. Bicycles can be taken along outside the rush hour, as long as there is room for them at the back of the bus.</p>
+    <div id="boards"></div>
+    <h2>Lifts</h2>
+    <div id="marks"></div>
+  </main>
+  <script>
+    var boards = document.getElementById('boards');
+    for (var i = 1; i <= 7; i++) (function (n) {
+      var board = document.createElement('section');
+      board.className = 'board';
+      board.innerHTML = '<p>Line ' + n + '</p>';
+      boards.appendChild(board);
+      var text = board.firstChild;
+      setTimeout(function () {
+        setInterval(function () { text.textContent = /soon/.test(text.textContent) ? 'Line ' + n : 'Line ' + n + ' soon'; }, 2000);
+      }, n * 90);
+    })(i);
+    for (var k = 0; k < 7; k++) document.getElementById('marks').insertAdjacentHTML('beforeend', '<div class="mark"></div>');
+  </script>
+</body>
+</html>

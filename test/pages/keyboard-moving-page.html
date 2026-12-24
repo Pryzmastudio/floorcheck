@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  KEYBOARD, case "must go to needs-review".
+
+  Two links stay invisible when focused, exactly as in
+  keyboard-hidden-tab-stops.html. But a ticker on this page repaints itself
+  several times a second and cannot be paused from outside, so no two captures
+  of the page are ever the same and the comparison that would confirm the
+  defect cannot be made.
+
+  Two other links have no focus ring. That can be told all the same: with focus on
+  them and without it the window differs in the ticker alone, and that moves by itself.
+
+  Expected: tab-stop-hidden-unconfirmed twice in needs-review, focus-indicator-missing
+  twice in conformance.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: hidden tab stop on a page that never rests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    header, main { padding: 16px; }
+    a { color: #0b3d91; }
+    .ticker { width: 240px; height: 40px; border: 2px solid #111; }
+    .hidden-panel { opacity: 0; }
+    .bare:focus, .bare:focus-visible { outline: none; }
+    .hidden-panel a { display: inline-block; padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <header><h1>Hidden tab stop on a page that never rests</h1></header>
+  <main>
+    <canvas class="ticker" id="ticker" width="240" height="40" role="img" aria-label="Activity ticker"></canvas>
+    <p><a href="#visible">A link that can be seen</a></p>
+    <p><a class="bare" href="#ringless">A link without a ring</a></p>
+    <p><a class="bare" href="#ringless-too">Another link without a ring</a></p>
+    <div class="hidden-panel"><a href="#archive">Archive</a></div>
+    <div class="hidden-panel"><a href="#old">Older years</a></div>
+  </main>
+  <script>
+    (function () {
+      var ctx = document.getElementById('ticker').getContext('2d');
+      var n = 0;
+      setInterval(function () {
+        n = (n + 7) % 240;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 240, 40);
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(n, 0, 12, 40);
+      }, 40);
+    })();
+  </script>
+</body>
+</html>

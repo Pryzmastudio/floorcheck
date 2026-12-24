@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  TEXT AXE-CORE PASSES OVER, case "must fire".
+
+  - #q     the hint in the empty field is 2:1. axe-core reads the colour a value
+           would have, which is black;
+  - #card  the line is longer than the blue box it stands in and runs out over the
+           white page, in white. axe-core takes the blue for the background of all of it.
+
+  Expected: color-contrast, a violation for #q and a question about #card.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: weak text axe-core does not name</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 24px; background: #fff; color: #111; }
+    input { font: inherit; width: 260px; padding: 10px; border: 1px solid #555; color: #111; }
+    #q::placeholder { color: #b5b5b5; opacity: 1; }
+    .box { width: 150px; height: 48px; box-sizing: border-box; padding: 10px; background: #015590; color: #fff; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Recreation guide</h1>
+    <p>Programs for the winter start on the second Monday in January, and places are given in the order of registration.</p>
+    <p><label for="q">Find a program</label><br><input id="q" type="text" placeholder="Swimming, skating"></p>
+    <div class="box"><span id="card">Programs for everyone</span></div>
+  </main>
+</body>
+</html>

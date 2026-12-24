@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  HIDDEN SLIDES (4.1.2), case "must be reported".
+
+  Four shows of two notices each. Every four seconds a show takes one of them out of
+  the page for screen readers and leaves its link in the Tab order, so at any time
+  one link in each show can be reached with Tab and says nothing. The shows are a
+  second apart: whenever one looks twice, one of the shows has moved on in between,
+  and the notice that was hidden the first time is not the one that is hidden now.
+  Both notices can be seen all the time, so nothing else hangs on the moment.
+
+  Expected: aria-hidden-focus, a violation, in each of the four shows.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: shows of two slides</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+    .show { border: 1px solid #555; padding: 8px; margin: 0 0 12px; }
+    a { display: inline-block; min-height: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>What is on</h1>
+    <div class="show" id="one"><div><p>Winter market at the harbour.</p><a href="#market">Hours of the market</a></div><div aria-hidden="true"><p>Public skating at the arena.</p><a href="#skating">Times for skating</a></div></div>
+    <div class="show" id="two"><div><p>Story hour at the library.</p><a href="#stories">Books for the hour</a></div><div aria-hidden="true"><p>Lunch for seniors on Thursday.</p><a href="#lunch">What is for lunch</a></div></div>
+    <div class="show" id="three"><div><p>Choir concert at the hall.</p><a href="#concert">Tickets for the concert</a></div><div aria-hidden="true"><p>Walk on snowshoes on Sunday.</p><a href="#walk">Way of the walk</a></div></div>
+    <div class="show" id="four"><div><p>Road works on King Street.</p><a href="#works">Map of the works</a></div><div aria-hidden="true"><p>Tax bills are due in February.</p><a href="#bills">Ways to pay a bill</a></div></div>
+  </main>
+  <script>
+    document.querySelectorAll('.show').forEach(function (show, i) {
+      function moveOn() {
+        [].forEach.call(show.children, function (slide) {
+          if (slide.getAttribute('aria-hidden')) slide.removeAttribute('aria-hidden');
+          else slide.setAttribute('aria-hidden', 'true');
+        });
+      }
+      setTimeout(function () { moveOn(); setInterval(moveOn, 4000); }, 1000 * i);
+    });
+  </script>
+</body>
+</html>

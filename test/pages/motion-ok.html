@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  MOTION, case "must stay silent".
+
+  - A panel that is filled in once, three seconds after the page loads. One
+    late change is not a series.
+  - An entrance animation that runs for two seconds and stops.
+  - A menu that changes only when its button is pressed.
+  - An icon whose class and hidden state a script writes again every second,
+    with the value that is already there. Nothing on screen changes.
+  - A status line that a script replaces every second with an identical copy.
+  - A counter for screen readers, moved off screen, that changes every second.
+    Nobody sees it move.
+  - A picture that gets its address three seconds after the page has loaded, and
+    a mark that it is there a second later. It loads, and does not change again.
+  - A drawing on a canvas that stands still, and two fields. The scan compares
+    pictures of the drawing, and taking them must not count as a change of the
+    fields.
+
+  Expected: nothing from the motion check.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: motion ok</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    #late { min-height: 48px; border: 1px solid #555; padding: 8px; }
+    #intro { animation: arrive 2s ease-out 1 both; }
+    @keyframes arrive { from { opacity: 0.4; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    #menu[hidden] { display: none; }
+    .icon { display: inline-block; width: 16px; height: 16px; background: #1a4d8f; }
+    .sr-only { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    button, input { font: inherit; padding: 6px 12px; }
+    canvas { display: block; border: 1px solid #555; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="intro">Service updates</h1>
+    <div id="late" class="waiting">Loading the latest update.</div>
+    <p><button type="button" id="toggle" aria-expanded="false" aria-controls="menu">More services</button></p>
+    <ul id="menu" hidden>
+      <li><a href="#permits">Permits</a></li>
+      <li><a href="#taxes">Taxes</a></li>
+    </ul>
+    <h2 id="permits"><span id="icon" class="icon solid" aria-hidden="true"></span> Permits</h2>
+    <p>Apply for a building permit online.</p>
+    <p id="status"><span>Counter open until 4:30 pm.</span></p>
+    <div class="sr-only" aria-live="polite">Slide <span id="count">1</span> of 5</div>
+    <img id="counter" class="lazy" width="120" height="40" alt="The counter for permits, next to the stairs" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+    <h2 id="taxes">Taxes</h2>
+    <p>Pay your property tax bill online.</p>
+    <canvas id="plan" width="240" height="80" role="img" aria-label="Four counters, all open"></canvas>
+    <p><label>Roll number <input type="text" name="roll"></label></p>
+    <p><label>Name on the bill <input type="text" name="payer"></label></p>
+  </main>
+  <script>
+    setTimeout(function () {
+      var late = document.getElementById('late');
+      late.className = 'ready';
+      late.textContent = 'All services are running as usual.';
+    }, 3000);
+    setTimeout(function () {
+      var picture = document.getElementById('counter');
+      picture.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Crect width='120' height='40' fill='%23dbe9f4'/%3E%3C/svg%3E";
+      setTimeout(function () { picture.className = 'loaded'; }, 1000);
+    }, 3000);
+    var pen = document.getElementById('plan').getContext('2d');
+    pen.fillStyle = '#1a4d8f';
+    for (var i = 0; i < 4; i++) pen.fillRect(16 + i * 56, 20, 40, 40);
+    var turn = 1;
+    setInterval(function () {
+      var icon = document.getElementById('icon');
+      icon.className = 'icon solid';
+      icon.setAttribute('aria-hidden', 'true');
+      var status = document.getElementById('status');
+      status.replaceChild(status.firstChild.cloneNode(true), status.firstChild);
+      turn = turn % 5 + 1;
+      document.getElementById('count').textContent = String(turn);
+    }, 1000);
+    document.getElementById('toggle').addEventListener('click', function () {
+      var menu = document.getElementById('menu');
+      menu.hidden = !menu.hidden;
+      this.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+  </script>
+</body>
+</html>

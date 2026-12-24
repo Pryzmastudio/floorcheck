@@ -1,0 +1,19 @@
+<!doctype html>
+<!--
+  CHARACTER KEY SHORTCUT, case "must stay silent".
+  1. A letter together with Ctrl or Meta.
+  2. Escape and the arrows on the whole page.
+  3. A letter inside a list box, which works only while the list has focus: 2.1.4 allows that.
+  4. A handler that leaves everything typed with a modifier alone and otherwise only knows Tab.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>floorcheck fixture: shortcuts that are fine</title>
+<style>body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 16px; } a { color: #0645ad; } [role="listbox"]:focus { outline: 3px solid #0645ad; }</style></head>
+<body><main><h1>Reading list</h1><p>Shortcuts that harm nobody. <a href="#more">More about this list</a></p><p id="more">Nothing here yet.</p>
+<div role="listbox" tabindex="0" aria-label="Town" id="town"><div role="option" aria-selected="true">Ashwick</div><div role="option" aria-selected="false">Brookfield</div></div></main>
+<script>
+  const say = (t) => { document.getElementById('more').textContent = t; };
+  document.addEventListener('keydown', (event) => { if ((event.ctrlKey || event.metaKey) && event.key === 'k') say('Search opened'); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') say(''); if (e.keyCode === 39) say('Next'); });
+  document.getElementById('town').addEventListener('keydown', (e) => { if (e.key === 'b') say('Brookfield'); });
+  document.addEventListener('keydown', (e) => { if (!e.ctrlKey && !e.altKey && e.key === 'Tab') document.body.classList.add('keys'); });
+</script></body></html>

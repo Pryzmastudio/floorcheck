@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  CARDS WITH A PART OF THEM UNDER A PANEL, cases "report" and "ok".
+
+  Seven cards that are links, higher than half the window, and a cookie panel over the lower half
+  of it, which takes three seconds to fade. The title stands at the foot of a card, and so under the
+  panel. In the panel are two links, each with a number over its corner.
+
+    Library      with focus its title is underlined, plain to see as soon as the panel is gone
+    Museum       nothing marks it, with the panel or without. The strip of pictures below it goes on by
+                 one whenever the focus leaves a card, and that is no mark
+    Archive      its title is underlined, and it gets a ring that is too pale
+    School       it gets the same ring, and nothing else
+    Pool, Rink,  their titles are underlined. What the window shows is a line under the heading
+    Gym          above them, and that stays while the focus goes from one to the next
+    Kinds, Firms the words above them are underlined, and nothing tells which of the two has the
+                 focus. What lies over their corners is a part of the panel, as they are
+
+  Expected: focus-indicator-missing (2.4.7) for the museum and the two links in the panel, focus-mark-faint
+  (1.4.11) for the school. Nothing for the library, the archive, the pool, the rink and the gym: the
+  report counts these five as not judged.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: cards partly under a panel</title>
+  <style>
+    body { margin: 0; font: 16px/24px Arial, sans-serif; color: #111; background: #fff; }
+    main { padding: 16px 16px 60vh; }
+    h1 { margin: 0 0 24px; font-size: 24px; line-height: 32px; }
+    .card { position: relative; display: block; height: 80vh; margin-bottom: 100vh; color: #fff; background: #015590; text-decoration: none; }
+    .card:focus { outline: none; }
+    .card h2, .card h3 { position: absolute; left: 24px; bottom: 16px; margin: 0; font-size: 20px; line-height: 28px; }
+    .card:not(#museum, #school):focus :is(h2, h3) { text-decoration: underline 3px; }
+    #archive:focus, #school:focus { outline: 3px solid #cfe3f0; }
+    #strip { height: 24px; margin: -100vh 0 calc(100vh - 24px); background: #1a7f37; }
+    .three { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 16px; }
+    .three > h2 { grid-column: 1 / 4; margin: 0 0 40px; font-size: 20px; line-height: 28px; }
+    .three:focus-within > h2 { text-decoration: underline 3px; }
+    .three .card { height: 60vh; }
+    .three h3 { left: 8px; }
+    .panel { position: fixed; left: 0; right: 0; bottom: 0; height: 50vh; box-sizing: border-box; padding: 16px; background: #fff; transition: opacity 3s; }
+    .panel p { margin: 0 0 40px; }
+    .panel:focus-within p { text-decoration: underline 3px; }
+    .panel span { position: relative; display: inline-block; margin-right: 16px; }
+    .panel a { display: block; padding: 8px 40px 8px 12px; color: #fff; background: #333; }
+    .panel a:focus { outline: none; }
+    .panel b { position: absolute; top: -8px; right: -8px; min-width: 28px; line-height: 28px; text-align: center; color: #fff; background: #8a1c1c; border-radius: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Houses of the town</h1>
+    <a class="card" id="library" href="#one"><h2>Library</h2></a>
+    <a class="card" id="museum" href="#two"><h2>Museum</h2></a>
+    <div id="strip"></div>
+    <a class="card" id="archive" href="#three"><h2>Archive</h2></a>
+    <a class="card" id="school" href="#six"><h2>School</h2></a>
+    <div class="three">
+      <h2>Sport</h2>
+      <a class="card" id="pool" href="#four"><h3>Pool</h3></a>
+      <a class="card" id="rink" href="#five"><h3>Rink</h3></a>
+      <a class="card" id="gym" href="#seven"><h3>Gym</h3></a>
+    </div>
+  </main>
+  <div class="panel" role="region" aria-label="Cookies"><p>We count visits with cookies. Nothing is sent before you agree.</p>
+    <span><a id="kinds" href="#kinds-of-cookies">Kinds</a><b>4</b></span><span><a id="firms" href="#firms-we-ask">Firms</a><b>12</b></span></div>
+  <script>
+    const pictures = ['#1a7f37', '#8a4b08', '#5b2a86'];
+    addEventListener('focusout', () => { pictures.push(pictures.shift()); document.getElementById('strip').style.background = pictures[0]; });
+  </script>
+</body>
+</html>

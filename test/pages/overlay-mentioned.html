@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  ACCESSIBILITY WIDGETS, case "only written about".
+
+  An article links to the makers of widgets and shows the code to install one.
+  Nothing of it runs here, and the owner must not be told that it does. The text
+  stands in inline code and in a data attribute as well, as frameworks put it there.
+
+  Expected: the context note accessibility-overlay-mentioned, never -detected.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: article about accessibility widgets</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+  <script type="application/ld+json">{"@type": "Article", "articleBody": "How cdn.userway.org is loaded"}</script>
+  <script>self.pageData = self.pageData || []; self.pageData.push([1, "\u003cscript src=\"https://cdn.userway.org/widget.js\"\u003e, or window.interdeal = {}"]);</script>
+</head>
+<body>
+  <main data-page="{&quot;body&quot;: &quot;https://cdn.userway.org/widget.js&quot;}">
+    <h1>Do accessibility widgets help?</h1>
+    <p>Several companies sell them, among them <a href="https://www.equalweb.com/">EqualWeb</a>. The code looks like this:</p>
+    <pre><code>&lt;script src="https://cdn.userway.org/widget.js"&gt;&lt;/script&gt;</code></pre>
+  </main>
+</body>
+</html>

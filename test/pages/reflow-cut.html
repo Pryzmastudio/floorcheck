@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  REFLOW, case "report".
+
+  A grid column that will not go under 420px holds plain text. overflow-x: hidden
+  on the body keeps the page from scrolling, so on a narrow screen the ends of
+  the lines are gone. A skip link and a text for screen readers are parked off
+  the left edge: they widen nothing and must not be named.
+
+  Expected: reflow-content-cut (1.4.10), a conformance violation, at 320 pixels.
+  The two paragraphs are named, and nothing else.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: text cut off at 320 pixels</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; overflow-x: hidden; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; }
+    .away { position: absolute; left: -5000px; width: 300px; }
+    .cards { display: grid; grid-template-columns: minmax(420px, 1fr); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <main id="main">
+    <h1>Winter parking <span class="away">for residents and visitors</span></h1>
+    <div class="cards">
+      <p>Cars left on a snow route after a snow emergency has been declared are towed to the yard on Harbour Street, and the owner pays for the tow and for each day of storage.</p>
+      <p>On all other days the street is free from six in the evening until eight in the morning, and nobody needs a ticket for that time.</p>
+    </div>
+  </main>
+</body>
+</html>

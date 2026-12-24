@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  FOCUS MARKS drawn late. A script draws the ring a quarter of a second after the focus
+  has come. That is slow, and it is a mark all the same.
+
+  - four links that never show anything, one after the other: focus-indicator-missing for
+    all four, and that is no reason to ask no longer whether a mark comes late;
+  - four links with such a ring: nothing, also for the last of them;
+  - one more link that never shows anything: focus-indicator-missing;
+  - a link with a note beside it, and the note goes away for good once the link has had the
+    focus for a while. A mark goes with the focus, and this stays as it is:
+    focus-indicator-missing;
+  - a menu with a line under the item that opens it as long as the focus is in there. The
+    ring of the first link comes late, the other two never show anything. With focus on the
+    first and on the second the window looks the same for a moment, and that is no reason to
+    blame both: focus-indicator-missing for the second and the third.
+
+  Expected: focus-indicator-missing eight times.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: the ring comes late</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { display: inline-block; min-height: 24px; color: #0b3d91; }
+    a:focus { outline: none; }
+    a.ring { outline: 3px solid #0b3d91; outline-offset: 2px; }
+    nav > a { padding-bottom: 4px; border-bottom: 4px solid transparent; }
+    nav:focus-within > a { border-bottom-color: #0b3d91; }
+    nav ul { list-style: none; margin: 40px 0 0; padding: 0; }
+    nav li { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Library</h1>
+    <p><a id="news" href="#a">News</a></p>
+    <p><a id="events" href="#b">Events</a></p>
+    <p><a id="photos" href="#c">Photos</a></p>
+    <p><a id="maps" href="#d">Maps</a></p>
+    <p><a class="late" href="#hours">Opening hours</a></p>
+    <p><a class="late" href="#cards">Library cards</a></p>
+    <p><a class="late" href="#rooms">Rooms to rent</a></p>
+    <p><a id="clubs" href="#e">Clubs</a></p>
+    <p><a class="late" href="#lost">Lost property</a></p>
+    <p><a id="notices" href="#f">Notices</a> <span id="unread">2 new</span></p>
+    <nav aria-label="Branches"><a href="#branches">Branches</a>
+      <ul><li><a class="late" href="#north">North</a></li><li><a id="south" href="#south">South</a></li><li><a id="east" href="#east">East</a></li></ul></nav>
+    <p>The library is closed on Sunday.</p>
+  </main>
+  <script>
+    document.querySelectorAll('.late').forEach(function (link) {
+      var timer = null;
+      link.addEventListener('focus', function () { timer = setTimeout(function () { link.classList.add('ring'); }, 250); });
+      link.addEventListener('blur', function () { clearTimeout(timer); link.classList.remove('ring'); });
+    });
+    var notices = document.getElementById('notices');
+    var soon = null;
+    notices.addEventListener('focus', function () { soon = setTimeout(function () { document.getElementById('unread').textContent = ''; }, 350); });
+    notices.addEventListener('blur', function () { clearTimeout(soon); });
+  </script>
+</body>
+</html>

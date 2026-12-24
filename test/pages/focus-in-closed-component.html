@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  A LONG RUN OF CONTROLS IN A CLOSED COMPONENT, case "must stay silent".
+
+  A component with a closed shadow root holds forty buttons. For a script of the page focus never seems to leave the
+  element while Tab goes through them. The scanner sees into it, and the walk counts every one.
+
+  Expected: nothing about focus, and a walk that comes round after 42 stops.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: many controls in a closed component</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a { color: #0b3d91; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Seat plan</h1>
+    <p><a href="#one">Prices</a></p>
+    <x-seats></x-seats>
+    <p><a href="#two">Checkout</a></p>
+  </main>
+  <script>
+    customElements.define('x-seats', class extends HTMLElement {
+      constructor() {
+        super();
+        let seats = '';
+        for (let i = 1; i <= 40; i++) seats += `<button style="min-width:44px;min-height:44px">${i}</button>`;
+        this.attachShadow({ mode: 'closed' }).innerHTML = seats;
+      }
+    });
+  </script>
+</body>
+</html>

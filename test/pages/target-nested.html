@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  TARGET SIZE, case "needs review, never a violation".
+
+  A link of 230 by 55 pixels holds a picture that is marked up as a button and is
+  a Tab stop of its own. A press on either lands in the link and opens the same
+  chat. axe-core takes the picture away from the link, finds a strip a few pixels
+  high and calls the link too small.
+
+  A menu item opens on hover. The button in it, 20 pixels wide and right next to
+  the link, lies behind the item (z-index: -1): no press ever reaches it, so it is
+  not a target. Whether it works from the keyboard is another question.
+
+  Expected: target-size for review. No target-size violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a control inside a link</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    a:focus-visible, img:focus-visible, button:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .chat { display: block; width: 230px; height: 55px; background: #10233f; }
+    .bar { list-style: none; margin: 0; padding: 0; }
+    .bar li { position: relative; width: 190px; height: 55px; }
+    .bar a { position: absolute; left: 0; top: 0; width: 160px; height: 55px; line-height: 55px; color: #0b3d91; }
+    .bar button { position: absolute; left: 160px; top: 0; width: 20px; height: 55px; border: 0; background: none; z-index: -1; }
+    .chat img { display: block; width: 226px; height: 41px; margin: 0 0 0 2px; padding: 7px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Contact the city</h1>
+    <p>The counter is open on weekdays until 4:30 pm.</p>
+    <a class="chat" href="#chat"><img role="button" tabindex="0" alt="Start a chat" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='226' height='41'%3E%3Crect width='226' height='41' fill='%231a4d8f'/%3E%3C/svg%3E"></a>
+    <ul class="bar"><li><a href="#hours">Home and property</a><button type="button" aria-label="Expand Home and property"></button></li></ul>
+    <h2 id="hours">Hours</h2>
+    <p>Closed on public holidays.</p>
+    <h2 id="chat">Chat</h2>
+    <p>Somebody answers within a few minutes.</p>
+  </main>
+</body>
+</html>

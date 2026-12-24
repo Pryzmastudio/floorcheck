@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  CONTROLS OUT OF REACH, 2.1.1: seen, pressed with the mouse, passed by with Tab.
+  Must be a violation: 1. a link with display: contents around a card; 2. one that holds words only.
+  To look at: 3. a button with display: contents; 4. one like 1 whose address stands in a closed menu as well; 5. one with a
+  button in it; 6. one that opens a part of the same page; 7. a link with tabindex="-1"; 8. the eye button of a password field;
+  9. words with the role of a button and nothing that takes the focus, in a main part with tabindex="-1"; 10. a link without a
+  box that a script answers to; 11. and 12. a link with tabindex="-1" and a picture to click, far down in a part the browser
+  lays out only when it comes near.
+  Must stay silent: a picture link beside a title link to the same address, with a box and without; a tab that the arrow keys
+  lead to; a wrapper with display: contents that is no control; links without a box that hold nothing to be seen; an arrow
+  with aria-disabled; the link to the page itself.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>floorcheck fixture: controls out of reach</title>
+<style>
+  body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 16px; }
+  .bare { display: contents; }
+  .card { display: block; box-sizing: border-box; width: 260px; padding: 14px; margin: 8px 0; border: 2px solid #345; }
+  button, input { min-height: 32px; font: inherit; }
+  a { color: #00408a; }
+  .menu[hidden] { display: none; }
+  .late { content-visibility: auto; contain-intrinsic-size: auto 300px; margin-top: 1800px; }
+  .plan { width: 200px; height: 90px; background: #cfe3d4; cursor: pointer; }
+</style></head>
+<body><header><a href="controls-out-of-reach.html" tabindex="-1" class="logo">Maple Hall</a>
+<button type="button" aria-expanded="false" aria-controls="more" id="open">More</button>
+<ul class="menu" id="more" hidden><li><a href="history.html">History of the hall</a></li></ul></header>
+<main id="main" tabindex="-1"><h1>Maple Hall</h1>
+<h2>What you can do here</h2>
+<a class="bare" href="rent.html"><span class="card">Rent a room</span></a>
+<p>We also have <a class="bare" href="boats.html">boats for hire</a> from May to September.</p>
+<button type="button" class="bare" id="map"><span class="card">Show the map</span></button><p id="where" hidden>12 Lake Road</p>
+<a class="bare" href="history.html"><span class="card">History</span></a>
+<a class="bare" href="choir.html"><span class="card">The choir <button type="button">Listen</button></span></a>
+<p><a class="bare" href="#week">This week in the hall</a></p>
+<p><a href="prices.html" tabindex="-1">Prices</a></p>
+<p><span role="button" id="call">Show the phone number</span> <span id="phone" hidden>555 0148</span></p>
+<p><label for="pass">Password</label> <input type="password" id="pass" autocomplete="current-password"> <button type="button" tabindex="-1" id="eye">Show</button></p>
+<h2>News</h2>
+<p><a href="news-1.html" tabindex="-1"><span class="card">Picture of the new floor</span></a> <a href="news-1.html">The new floor is in</a></p>
+<p><a href="news-2.html" class="bare"><span class="card">Picture of the choir</span></a> <a href="news-2.html">The choir sings on Sunday</a></p>
+<div role="tablist" aria-label="Weeks"><button role="tab" type="button" aria-selected="true" aria-controls="week">This week</button><button role="tab" type="button" tabindex="-1" aria-selected="false" aria-controls="week">Next week</button></div>
+<div role="tabpanel" id="week">Dancing on Friday</div>
+<div class="bare"><p>Open every day</p></div>
+<a class="bare" href="nothing.html"><span class="card" style="opacity: 0">Nothing to be seen</span></a>
+<a class="bare" href="nothing-2.html" style="visibility: hidden">Nothing here either</a>
+<p><a class="bare" href="javascript:void 0" id="hours">Opening hours</a> <span id="when" hidden>9 to 17</span></p>
+<button type="button" tabindex="-1" aria-disabled="true">Earlier</button>
+<section class="late"><h2>The house</h2><p><a href="floor.html" tabindex="-1">Plan of the first floor</a></p>
+<div class="plan" id="plan"></div><p id="floor" hidden>Three rooms and a kitchen</p></section>
+</main><script>
+const on = (id, what) => document.getElementById(id).addEventListener('click', () => { const el = document.getElementById(what); el.hidden = !el.hidden; });
+on('open', 'more'); on('map', 'where'); on('call', 'phone'); on('hours', 'when'); on('plan', 'floor');
+document.getElementById('eye').addEventListener('click', () => { const f = document.getElementById('pass'); f.type = f.type === 'text' ? 'password' : 'text'; });
+const tabs = [...document.querySelectorAll('[role=tab]')];
+tabs.forEach((t, i) => t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') tabs[1 - i].focus(); }));
+</script></body></html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  KEYBOARD, case "must be reported".
+
+  A menu that opens on click only. Its trigger is a <div>, so the keyboard
+  cannot open it, yet the menu's links stay in the tab order while the menu is
+  invisible (opacity 0). Tab walks through all of them and nothing on screen
+  shows where focus is.
+
+  Also here: a link pushed off the left edge that never comes back, three
+  visually-hidden links that stay hidden on focus (a box of one pixel, a clip
+  alone, a clip-path alone), and a link in a drawer that is folded up to a
+  height of nothing. And a second menu far off the left edge that the browser does
+  not lay out before it has to (content-visibility). While focus is in the first one
+  a speck of 4 x 4 pixels turns a shade darker, which nobody can see.
+
+  Expected: tab-stop-hidden in conformance (11 elements),
+            pointer-target-not-focusable in needs-review (the trigger).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: hidden tab stops</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    header, main { padding: 16px; }
+    a { color: #0b3d91; }
+    .want-btn { display: inline-block; padding: 12px 20px; background: #0b3d91; color: #fff; cursor: pointer; }
+    .want-sec { opacity: 0; pointer-events: none; padding: 16px; }
+    .want-sec.open { opacity: 1; pointer-events: auto; }
+    .want-sec a { display: inline-block; padding: 8px 12px 8px 0; }
+    main:has(.off-canvas:focus-within) { background: linear-gradient(#f0f0f0 0 0) 0 0 / 4px 4px no-repeat; }
+    .off-canvas { position: absolute; left: -400px; top: 0; width: 300px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .clipped { position: absolute; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .cut { position: absolute; clip-path: inset(50%); white-space: nowrap; }
+    .drawer { height: 0; overflow: hidden; }
+    .asleep { position: absolute; left: -9000px; top: 0; width: 300px; content-visibility: auto; contain-intrinsic-size: 300px 200px; }
+  </style>
+</head>
+<body>
+  <header><h1>Hidden tab stops</h1></header>
+  <main>
+    <p><a href="#visible">A link that can be seen</a></p>
+    <div class="want-btn" id="want-btn"><span>I Want To</span></div>
+    <section class="want-sec" id="want-sec" aria-label="I want to">
+      <a href="#pay">Pay a bill</a>
+      <a href="#report">Report a problem</a>
+      <a href="#apply">Apply for a permit</a>
+      <a href="#find">Find a facility</a>
+    </section>
+    <nav class="off-canvas" aria-label="Off-canvas"><a href="#contact">Contact us</a></nav>
+    <nav class="asleep" aria-label="Second menu"><a href="#jobs">Jobs</a> <a href="#maps">Maps</a></nav>
+    <a class="sr-only" href="#sitemap">Site map</a>
+    <a class="clipped" href="#council">Council</a>
+    <a class="cut" href="#events">Events</a>
+    <div class="drawer"><a href="#news">News</a></div>
+  </main>
+  <script>
+    document.getElementById('want-btn').addEventListener('click', function () {
+      document.getElementById('want-sec').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

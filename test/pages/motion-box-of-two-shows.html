@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  MOTION: a hidden show next to one that can be seen.
+
+  Both run. The one for phones is not shown at this width (display: none around it), the other
+  one is, in the same part of the page.
+
+  Expected: auto-motion for div#wide-show, and nothing else.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: two shows, one of them for phones only</title>
+  <style>
+    body { font: 16px/1.5 Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+    main { max-width: 70ch; }
+    .phone { display: none; }
+    @media (max-width: 600px) { .phone { display: block; } .wide { display: none; } }
+    .slides { height: 48px; border: 1px solid #555; margin: 0 0 16px; }
+    .slides p { display: none; margin: 0; padding: 8px; }
+    .slides p.on { display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hotel by the lake</h1>
+    <section id="news">
+      <div class="wide"><div class="slides" id="wide-show"><p class="on">Twelve rooms, breakfast until noon.</p><p>A boat for our guests.</p><p>The terrace has forty seats.</p></div></div>
+      <div class="phone"><div class="slides" id="phone-show"><p class="on">Twelve rooms.</p><p>A boat for guests.</p><p>Forty seats outside.</p></div></div>
+    <p>Bring a proof of address when you come for a parking permit, a dog licence or a library card. Most of the papers can also be sent in by post, and the answer comes within ten working days. Water and tax bills are sent out twice a year, in March and in September.</p>
+    <p>The council meets on the first Monday of the month at seven in the evening. The meetings are open to everybody, and the papers for them are on the shelf by the door of the town hall from the Thursday before.</p>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll('.slides').forEach(function (show) {
+      var slides = show.children, at = 0;
+      setInterval(function () {
+        slides[at].classList.remove('on');
+        at = (at + 1) % slides.length;
+        slides[at].classList.add('on');
+      }, 2500);
+    });
+  </script>
+</body>
+</html>

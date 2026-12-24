@@ -1,0 +1,42 @@
+<!doctype html>
+<!--
+  REFLOW (1.4.10), case "must stay silent".
+
+  Three things reach past the edge of a window 320 CSS px wide, and none of them
+  makes anybody scroll sideways to read:
+  - a table of data that scrolls in a box of its own (the criterion allows it);
+  - a skip link parked outside the window until it takes focus;
+  - text for screen readers only, clipped to one pixel at the end of a line.
+
+  Expected: nothing.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: wide content that is allowed</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .skip { position: absolute; left: -999px; background: #fff; padding: 8px; }
+    .skip:focus { left: 16px; }
+    .scroll { overflow-x: auto; }
+    table { width: 700px; border-collapse: collapse; }
+    th, td { text-align: left; padding: 4px 12px 4px 0; }
+    .right { text-align: right; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the content</a>
+  <main id="content" tabindex="-1">
+    <h1>Opening hours</h1>
+    <div class="scroll" role="region" aria-label="Opening hours by library" tabindex="0">
+      <table>
+        <tr><th scope="col">Library</th><th scope="col">Weekdays</th><th scope="col">Saturday</th><th scope="col">Sunday</th></tr>
+        <tr><th scope="row">Downtown</th><td>9:00 to 21:00</td><td>10:00 to 17:00</td><td>12:00 to 17:00</td></tr>
+      </table>
+    </div>
+    <p class="right">Read more <span class="sr-only">about the opening hours of the libraries on public holidays</span></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  FOCUS MARKS beside a strip of pictures that runs on, and stands still while focus is in
+  the menu. Take the focus away to compare, and the window is never the same twice, so one
+  link alone gives no answer. Two do: focus goes from one to the other, the strip stands
+  still, and nothing changes.
+
+  - two links that show nothing: focus-indicator-missing for both, and no question;
+  - a link with a ring: nothing.
+
+  Expected: focus-indicator-missing twice, and a question about the strip itself
+  (auto-motion): it never stops, and there is no button for it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a strip that waits for the focus</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    nav a { display: inline-block; min-height: 24px; color: #0b3d91; }
+    nav a.bare:focus { outline: none; }
+    nav a.good:focus { outline: 3px solid #0b3d91; outline-offset: 2px; }
+    #strip { width: 192px; height: 60px; margin: 80px 0 0 16px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <p><a class="bare" href="#hours">Opening hours</a></p>
+    <p><a class="bare" href="#cards">Library cards</a></p>
+    <p><a class="good" href="#rooms">Rooms to rent</a></p>
+  </nav>
+  <main>
+    <h1>Library</h1>
+    <div id="strip"></div>
+    <p>The library is open from Monday to Saturday, from nine in the morning until six in the evening. It is closed on Sunday.</p>
+    <p>Library cards are free for everybody who lives in the town. Bring a letter with your name and address on it.</p>
+  </main>
+  <script>
+    // Another picture with every frame, and never the same one twice: the number of the frame in bars, anew in each 32 pixels.
+    var nav = document.querySelector('nav');
+    var strip = document.getElementById('strip');
+    var frame = 0;
+    function show(number) {
+      var bars = [];
+      for (var i = 0; i < 16; i++) bars.push((number >> i & 1 ? '#10233f ' : '#00c880 ') + i * 2 + 'px ' + (i + 1) * 2 + 'px');
+      strip.style.background = 'linear-gradient(90deg, ' + bars.join(', ') + ') 0 0 / 32px 100%';
+    }
+    (function run() {
+      if (!nav.matches(':focus-within')) show(++frame);
+      requestAnimationFrame(run);
+    })();
+    nav.addEventListener('focusin', function () { show(0); });
+    nav.addEventListener('focusout', function (e) { if (!nav.contains(e.relatedTarget)) show(++frame); });
+  </script>
+</body>
+</html>

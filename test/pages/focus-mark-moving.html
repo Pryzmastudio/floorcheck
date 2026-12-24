@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  FOCUS MARKS (1.4.11, 2.4.7) on a page that never rests: a script keeps a strip
+  moving, so no two pictures of the window are the same. What lies around an
+  element is looked at by itself.
+
+  Expected:
+  - #a pale outline: a violation, the moving strip has no part in it;
+  - #b pale background: for a person, what changed is no outline;
+  - #c strong outline: nothing;
+  - #d no mark at all: a violation (focus-indicator-missing), the strip alone moves;
+  - #e pale outline, on the strip itself: for a person.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus marks beside something that moves</title>
+  <style>
+    body { font: 16px/1.5 Arial, sans-serif; margin: 0; color: #111; background: #fff; }
+    main { padding: 24px; }
+    a { color: #003a8c; display: inline-block; padding: 8px 12px; min-height: 24px; }
+    a:focus { outline: none; }
+    #a:focus, #e:focus { outline: 3px solid #ffd08a; }
+    #b:focus { background: #f3f0e8; }
+    #c:focus { outline: 3px solid #1b1b1b; }
+    .strip { width: round(down, 100%, 32px); height: 64px; overflow: hidden; position: relative; background: #fff; }
+    .strip i { position: absolute; inset: 0 auto 0 0; width: 9000px; }
+    .strip a { position: absolute; left: 24px; top: 12px; background: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Harbour office</h1>
+    <p><a id="a" href="#moorings">Moorings and fees</a></p>
+    <p><a id="b" href="#tides">Tide tables for the week</a></p>
+    <p><a id="c" href="#weather">Weather at the pier</a></p>
+    <p><a id="d" href="#lost">Lost property</a></p>
+  </main>
+  <div class="strip"><i></i><a id="e" href="#notices">Notices to boats</a></div>
+  <script>
+    const wave = document.querySelector('.strip i');
+    // It moves on with every frame, and its stripes are narrow and of many widths: no part of it ever looks the same twice.
+    var stripes = [];
+    for (var x = 0, i = 0, n = 1; x < 9000; i++) {
+      n = (n * 75 + 74) % 65537;
+      var wide = 5 + n % 8;
+      stripes.push((i % 2 ? '#eef3f6 ' : '#ffffff ') + x + 'px ' + (x + wide) + 'px');
+      x += wide;
+    }
+    wave.style.background = `linear-gradient(90deg, ${stripes.join(', ')})`;
+    let frame = 0;
+    const run = () => { wave.style.left = `${-(++frame * 2 % 8000)}px`; requestAnimationFrame(run); };
+    run();
+  </script>
+</body>
+</html>

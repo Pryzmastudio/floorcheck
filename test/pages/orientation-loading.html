@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A loading screen after the turn is no lock</title>
+<!--
+  Must stay silent. The page is built anew when the width changes and shows its
+  loading screen for a second, then everything is back in both orientations.
+-->
+<style>
+  body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #111; background: #fff; }
+  main { padding: 16px; max-width: 40rem; }
+  .loading { position: fixed; inset: 0; background: #14213d; color: #fff; display: none; place-items: center; font-size: 2rem; }
+  .loading.on { display: grid; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Harbour timetable</h1>
+  <p>The ferry leaves the north pier every hour from six in the morning until ten in the evening. On Sundays the first boat leaves at eight. Tickets are sold on board, and bicycles travel free of charge.</p>
+  <p>In strong wind the crossing can be cancelled. The notice board at the pier is kept up to date, and the office answers the telephone until five.</p>
+  <p><a href="#stops">All stops</a></p>
+</main>
+<div class="loading" id="loading">Loading</div>
+<script>
+  var box = document.getElementById('loading');
+  matchMedia('(orientation: landscape)').addEventListener('change', function () {
+    box.classList.add('on');
+    setTimeout(function () { box.classList.remove('on'); }, 1000);
+  });
+</script>
+</body>
+</html>

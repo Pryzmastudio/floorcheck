@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  MENUS THAT ARE OPEN ONLY WHILE FOCUS IS IN THEM.
+
+  Taking the focus away for a picture closes the menu, and the link that had it is
+  gone. A walk that compares the two pictures anyway says "no mark" of a link with a
+  ring, and one that goes on from there leaves out the rest of the menu.
+
+  - Parks: five links that show nothing themselves, and the row each lies in turns blue.
+    Nothing, and three of them are enough to see how it goes on;
+  - Services: three links that show nothing when they have focus. Focus goes from
+    one to the next and nothing is to be seen of it: focus-indicator-missing for all three.
+    The second one has a ring in the colour of the panel. For the last one a speck of
+    4 x 4 pixels turns a shade darker, which nobody can see;
+  - Permits: a menu that fades slowly, and five links with a ring. Nothing about the marks,
+    but the last one opens a window as soon as it has focus, and only a walk through
+    the whole menu sees that: focus-changes-context;
+  - Council: a script puts its links in when focus comes and takes them out when it
+    leaves, so none of them is ever the same element twice. Nothing to report.
+
+  Expected: focus-indicator-missing for the three links of Services, focus-changes-context
+  once.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: menus that close without focus</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    nav { padding-bottom: 210px; }
+    nav ul { list-style: none; margin: 0; padding: 0; }
+    .bar { display: flex; gap: 8px; }
+    .bar > li { position: relative; }
+    .bar > li > a { display: block; padding: 8px 3px; color: #10233f; border: 1px solid #555; }
+    .panel { display: none; position: absolute; left: 0; top: 100%; width: 160px; background: #fff; border: 1px solid #555; padding: 8px; }
+    .bar > li:last-child .panel { left: auto; right: 0; }
+    .bar > li:focus-within > .panel, .panel.open { display: block; }
+    #permits { left: auto; right: 0; display: block; visibility: hidden; opacity: 0; transition: opacity 2s, visibility 0s 2s; }
+    .bar > li:focus-within > #permits { visibility: visible; opacity: 1; transition: opacity 0.3s; }
+    .panel a { color: #10233f; display: block; padding: 4px 6px; }
+    #parks a:focus, #services a:focus { outline: none; }
+    #parks li:focus-within { background: #9ec5e8; }
+    #services li:nth-child(2) a:focus { outline: 2px solid #fff; }
+    #services li:last-child:focus-within { background: linear-gradient(#f0f0f0 0 0) 0 0 / 4px 4px no-repeat; }
+    #permits a:focus, #council a:focus { outline: 3px solid #10233f; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main">
+    <ul class="bar">
+      <li><a href="#k">Parks</a>
+        <ul class="panel" id="parks"><li><a href="#trails">Trails</a></li><li><a href="#beach">Beach</a></li><li><a href="#rink">Rink</a></li><li><a href="#dogs">Dogs</a></li><li><a href="#trees">Trees</a></li></ul>
+      </li>
+      <li><a href="#s">Services</a>
+        <ul class="panel" id="services"><li><a href="#waste">Waste</a></li><li><a href="#water">Water</a></li><li><a href="#roads">Roads</a></li></ul>
+      </li>
+      <li><a href="#p">Permits</a>
+        <ul class="panel" id="permits"><li><a href="#build">Building</a></li><li><a href="#events">Events</a></li><li><a href="#pools">Pools</a></li><li><a href="#signs">Signs</a></li><li><a href="#parking" id="parking">Parking</a></li></ul>
+      </li>
+      <li id="last"><a href="#c">Council</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1 id="s">Services</h1>
+    <p id="waste">Waste collection runs every week.</p>
+    <p id="water">Water bills are sent every two months.</p>
+    <p id="roads">Roads are cleared after the first snow.</p>
+    <h2 id="p">Permits</h2>
+    <p id="build">A deck needs a permit.</p>
+    <p id="events">So does a street party.</p>
+    <p id="parking-text">Parking permits are sold online.</p>
+    <h2 id="c">Council</h2>
+    <p id="agenda">Agendas are published on Thursday.</p>
+    <p id="minutes">Minutes follow a week later.</p>
+    <p><a href="#s">Back to the top</a></p>
+  </main>
+  <script>
+    (function () {
+      document.getElementById('parking').addEventListener('focus', function () { window.open('about:blank', 'map', 'width=200,height=200'); });
+
+      var item = document.getElementById('last');
+      item.addEventListener('focusin', function () {
+        if (item.querySelector('ul')) return;
+        var list = document.createElement('ul');
+        list.className = 'panel open';
+        list.id = 'council';
+        [['#agenda', 'Agendas'], ['#minutes', 'Minutes']].forEach(function (x) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = x[0];
+          a.textContent = x[1];
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        item.appendChild(list);
+      });
+      item.addEventListener('focusout', function (e) {
+        if (!item.contains(e.relatedTarget)) item.querySelector('ul').remove();
+      });
+    })();
+  </script>
+</body>
+</html>

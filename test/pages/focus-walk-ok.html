@@ -1,0 +1,102 @@
+<!doctype html>
+<!--
+  TAB WALK, case "must stay silent".
+
+  Every pattern here looks like a finding to a check that reads the DOM, and is
+  fine for a keyboard user. None of them may be reported:
+
+  - an opaque fixed header on a page whose scroll-padding keeps focused
+    elements clear of it, in both directions;
+  - a fixed strip at the bottom that is see-through: links under it take focus
+    and can still be seen;
+  - a link whose focus ring is drawn by a pseudo-element, with no outline of
+    its own;
+  - a link whose focus is shown by its list item;
+  - a text field with no outline: the caret marks it;
+  - a date field, where Tab moves between its parts before it moves on;
+  - an embedded page and a component, each with controls of its own: the walk
+    goes through them one by one, also through a calendar of 31 days, where the
+    page around it sees focus stay in one place all the time.
+
+  Expected: no focus-obscured, no focus-indicator-missing, no keyboard-trap,
+  no focus-loop.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: tab walk with nothing to report</title>
+  <style>
+    html { scroll-padding-top: 88px; }
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 88px 16px 16px; }
+    a { color: #0b3d91; }
+    a:focus-visible, input:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .top { position: fixed; left: 0; right: 0; top: 0; height: 72px; background: #10233f; color: #fff; padding: 0 16px; line-height: 72px; }
+    .strip { position: fixed; left: 0; right: 0; bottom: 0; height: 72px; background: rgba(16, 35, 63, 0.3); }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { height: 36px; line-height: 36px; }
+
+    .ring a { position: relative; display: inline-block; padding: 8px; }
+    .ring a:focus-visible { outline: none; }
+    .ring a:focus-visible::after { content: ""; position: absolute; inset: 0; border: 3px solid #b3005e; }
+
+    .rows li { padding: 0 8px; }
+    .rows a:focus-visible { outline: none; }
+    .rows li:focus-within { background: #ffe08a; box-shadow: inset 6px 0 0 #7a1f00; }
+
+    .plain { font: inherit; min-height: 44px; padding: 0 8px; border: 1px solid #555; }
+    .plain:focus, .plain:focus-visible { outline: none; }
+    label { display: block; margin-top: 16px; }
+    iframe { display: block; border: 1px solid #555; width: 100%; height: 160px; margin-top: 16px; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <div class="top">Fixed header</div>
+  <main>
+    <h1>Tab walk with nothing to report</h1>
+
+    <p class="ring"><a href="#ring">Ring drawn by a pseudo-element</a></p>
+    <ul class="rows">
+      <li><a href="#row1">Shown by its list item, one</a></li>
+      <li><a href="#row2">Shown by its list item, two</a></li>
+    </ul>
+
+    <label for="name">Name</label>
+    <input class="plain" id="name" type="text" autocomplete="name">
+    <label for="day">Day</label>
+    <input id="day" type="date" style="font: inherit; min-height: 44px">
+
+    <iframe title="Opening hours" srcdoc="<!doctype html><html lang='en'><title>Opening hours</title><body style='font:16px/1.5 system-ui,sans-serif;color:#111;background:#fff'><p><a href='#w'>Weekdays</a></p><p><a href='#h'>Holidays</a></p><p><button>Ask</button></p><p id='days'></p><script>for (let d = 1; d <= 31; d++) days.insertAdjacentHTML('beforeend', `<a href='#d${d}' style='display:inline-block;min-width:32px;min-height:32px'>${d}</a> `)</script>"></iframe>
+    <x-rating></x-rating>
+
+    <h2>Sections</h2>
+    <ul>
+      <li><a href="#s1">Section 1</a></li><li><a href="#s2">Section 2</a></li><li><a href="#s3">Section 3</a></li>
+      <li><a href="#s4">Section 4</a></li><li><a href="#s5">Section 5</a></li><li><a href="#s6">Section 6</a></li>
+      <li><a href="#s7">Section 7</a></li><li><a href="#s8">Section 8</a></li><li><a href="#s9">Section 9</a></li>
+      <li><a href="#s10">Section 10</a></li><li><a href="#s11">Section 11</a></li><li><a href="#s12">Section 12</a></li>
+      <li><a href="#s13">Section 13</a></li><li><a href="#s14">Section 14</a></li><li><a href="#s15">Section 15</a></li>
+      <li><a href="#s16">Section 16</a></li><li><a href="#s17">Section 17</a></li><li><a href="#s18">Section 18</a></li>
+      <li><a href="#s19">Section 19</a></li><li><a href="#s20">Section 20</a></li><li><a href="#s21">Section 21</a></li>
+      <li><a href="#s22">Section 22</a></li><li><a href="#s23">Section 23</a></li><li><a href="#s24">Section 24</a></li>
+      <li><a href="#s25">Section 25</a></li><li><a href="#s26">Section 26</a></li><li><a href="#s27">Section 27</a></li>
+      <li><a href="#s28">Section 28</a></li><li><a href="#s29">Section 29</a></li><li><a href="#s30">Section 30</a></li>
+      <li><a href="#s31">Section 31</a></li><li><a href="#s32">Section 32</a></li><li><a href="#s33">Section 33</a></li>
+      <li><a href="#s34">Section 34</a></li><li><a href="#s35">Section 35</a></li><li><a href="#s36">Section 36</a></li>
+      <li><a href="#s37">Section 37</a></li><li><a href="#s38">Section 38</a></li><li><a href="#s39">Section 39</a></li>
+      <li><a href="#s40">Section 40</a></li><li><a href="#s41">Section 41</a></li><li><a href="#s42">Section 42</a></li>
+      
+    </ul>
+    <p style="padding-bottom: 16px">End of the list.</p>
+  </main>
+  <div class="strip"></div>
+  <script>
+    customElements.define('x-rating', class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = '<p>Was this page helpful?</p><button type="button">Yes</button> <button type="button">No</button>';
+      }
+    });
+  </script>
+</body>
+</html>

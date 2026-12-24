@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  FOCUS MARKS where something else in the window changes with the focus: the link that
+  opens a menu is underlined as long as focus is anywhere in the menu. That tells which
+  menu it is, and not which link.
+
+  - Services: the links have a ring in the colour of the panel, so focus goes from one to
+    the next and nothing is to be seen of it: focus-indicator-missing for all three;
+  - Permits: the same with a ring that can be seen: nothing;
+  - News: the same with a pale ring: focus-mark-faint for all three, the line above does
+    not make up for it;
+  - Weather: the links show nothing themselves, but a line high above them goes along
+    with the focus: nothing;
+  - Sports: the same, and the links have a pale ring as well. The line makes up for it: nothing;
+  - Museum: a frame around a wide card, and in it two links to one address. Whichever of
+    them has the focus, Enter does the same: nothing;
+  - Theatre: the same frame, and a group in it takes the focus as well as the button in
+    that group. The frame is around both: nothing.
+
+  Each part begins on a screen of its own, so that no link is reached by scrolling away
+  from the one before.
+
+  Expected: focus-indicator-missing for the three links of Services, focus-mark-faint for
+  the three links of News.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: the menu is marked, the link in it is not</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .part { min-height: 110vh; }
+    .top { display: inline-block; padding: 4px 8px; color: #10233f; text-decoration: none; border-bottom: 4px solid transparent; }
+    .top:focus { outline: 3px solid #10233f; }
+    .part:focus-within > .top { border-bottom-color: #10233f; }
+    .panel { margin-top: 40px; max-width: 280px; padding: 8px; background: #245681; }
+    .panel a { display: block; padding: 6px 12px; color: #fff; }
+    #services a:focus { outline: 2px dashed #24567f; outline-offset: -4px; }
+    #permits a:focus { outline: 2px solid #fff; outline-offset: -4px; }
+    #news a:focus { outline: 2px solid #3f6f98; outline-offset: -4px; }
+    .line { width: 60px; height: 4px; margin-bottom: 48px; background: #10233f; visibility: hidden; }
+    .days { display: flex; gap: 12px; }
+    .days a { width: 72px; min-height: 24px; color: #10233f; }
+    .days a:focus { outline: none; }
+    .weather:has(a:nth-child(1):focus) .line { visibility: visible; }
+    .weather:has(a:nth-child(2):focus) .line { visibility: visible; margin-left: 84px; }
+    .weather:has(a:nth-child(3):focus) .line { visibility: visible; margin-left: 168px; }
+    .weather .pale a:focus { outline: 2px solid #b8c4cc; outline-offset: 2px; }
+    .card { max-width: 180px; padding: 48px; border: 3px solid #fff; }
+    .card:focus-within { border-color: #10233f; }
+    .card a { display: block; min-height: 24px; color: #10233f; }
+    .card a:focus { outline: none; }
+    .card svg { display: block; }
+    .card div:focus, .card button:focus { outline: none; }
+    .card button { font: inherit; min-height: 32px; padding: 4px 12px; border: 1px solid #10233f; background: #fff; color: #10233f; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Town of Northfield</h1>
+    <div class="part"><a class="top" href="#s">Services</a>
+      <ul class="panel" id="services"><li><a href="#waste">Waste</a></li><li><a href="#water">Water</a></li><li><a href="#roads">Roads</a></li></ul>
+    </div>
+    <div class="part"><a class="top" href="#p">Permits</a>
+      <ul class="panel" id="permits"><li><a href="#build">Building</a></li><li><a href="#events">Events</a></li><li><a href="#parking">Parking</a></li></ul>
+    </div>
+    <div class="part"><a class="top" href="#n">News</a>
+      <ul class="panel" id="news"><li><a href="#council">Council</a></li><li><a href="#budget">Budget</a></li><li><a href="#snow">Snow</a></li></ul>
+    </div>
+    <div class="part weather">
+      <div class="line"></div>
+      <div class="days"><a id="today" href="#d1">Today</a><a id="tonight" href="#d2">Tonight</a><a id="sunday" href="#d3">Sunday</a></div>
+    </div>
+    <div class="part weather">
+      <div class="line"></div>
+      <div class="days pale"><a id="hockey" href="#t1">Hockey</a><a id="curling" href="#t2">Curling</a><a id="skating" href="#t3">Skating</a></div>
+    </div>
+    <div class="part">
+      <div class="card">
+        <a href="#museum"><svg width="80" height="48" role="img" aria-label="The old mill"><rect width="80" height="48" fill="#245681"/></svg></a>
+        <a href="#museum">Museum in the old mill</a>
+      </div>
+    </div>
+    <div class="part">
+      <div class="card"><div tabindex="0" role="group" aria-label="Theatre"><button type="button">Tickets</button></div></div>
+    </div>
+    <p>The office is open on weekdays.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  FOCUS MARKS beside a picture that moves on now and then. Two pictures of the window
+  taken one stop apart show another slide, whatever the focus does. As in the page
+  focus-mark-of-the-menu.html, only the link that opens each menu is marked, and the
+  links in it have a ring in the colour of the panel.
+
+  - Services: the slide moves on with every key. With focus on one link and on the next
+    one right after it, no key in between, nothing changes: focus-indicator-missing for
+    all three;
+  - Permits: the slide moves on each time one of the first four links takes the focus, and
+    it stays there when the focus goes back. So it is not their mark, and nothing is said
+    of the first three but a question (focus-indicator-unconfirmed). It is no reason to
+    leave out the last three either: focus-indicator-missing for them;
+  - Council: the first link shows nothing. A script draws a ring around the other two when a
+    key has brought the focus to them, and only then. Next to a slide that moves on with every
+    key this can be missed. Nothing is said of the two;
+  - Parks: the menu is open only while focus is in it, so the focus has to go straight from
+    one link to the next. The slide moves on with every key: focus-indicator-missing for the first
+    two. The third one has a ring that can be seen.
+
+  Expected: focus-indicator-missing eight times, focus-indicator-unconfirmed three times.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a slide that moves on</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .part { position: relative; min-height: 110vh; }
+    .top { display: inline-block; padding: 4px 8px; color: #10233f; text-decoration: none; border-bottom: 4px solid transparent; }
+    .top:focus { outline: 3px solid #10233f; }
+    .part:focus-within > .top { border-bottom-color: #10233f; }
+    .panel { margin-top: 40px; width: 130px; background: #245681; }
+    .panel a { display: block; min-height: 24px; padding: 0 12px; color: #fff; }
+    .panel a:focus { outline: 2px dashed #24567f; outline-offset: -2px; }
+    .panel a.by-key { box-shadow: inset 0 0 0 3px #fff; }
+    #parks { visibility: hidden; }
+    .part:focus-within > #parks { visibility: visible; }
+    #parks li:last-child a:focus { outline: 3px solid #fff; outline-offset: -3px; }
+    .slide { position: absolute; top: 0; right: 0; width: 80px; height: 60px; background: rgb(0, 200, 128); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Town of Northfield</h1>
+    <div class="part"><a class="top" href="#s">Services</a>
+      <ul class="panel"><li><a href="#waste">Waste</a></li><li><a href="#water">Water</a></li><li><a href="#roads">Roads</a></li></ul>
+      <div class="slide" id="by-key"></div>
+    </div>
+    <div class="part"><a class="top" href="#p">Permits</a>
+      <ul class="panel" id="permits"><li><a href="#build">Building</a></li><li><a href="#events">Events</a></li><li><a href="#parking">Parking</a></li>
+        <li><a href="#pools">Pools</a></li><li><a href="#fences">Fences</a></li><li><a href="#signs">Signs</a></li></ul>
+      <div class="slide" id="by-focus"></div>
+    </div>
+    <div class="part"><a class="top" href="#c">Council</a>
+      <ul class="panel" id="council"><li><a href="#agendas">Agendas</a></li><li><a href="#minutes">Minutes</a></li><li><a href="#members">Members</a></li></ul>
+      <div class="slide" id="by-key-too"></div>
+    </div>
+    <div class="part"><a class="top" href="#k">Parks</a>
+      <ul class="panel" id="parks"><li><a href="#trails">Trails</a></li><li><a href="#beach">Beach</a></li><li><a href="#rink">Rink</a></li></ul>
+      <div class="slide" id="by-key-again"></div>
+    </div>
+    <p>The office is open on weekdays.</p>
+  </main>
+  <script>
+    function mover(id) {
+      var slides = ['#c0392b', '#1f618d', '#b7950b', '#6c3483', '#1e8449'];
+      var step = 0;
+      return function () { document.getElementById(id).style.background = slides[step++ % 5]; };
+    }
+    document.addEventListener('keydown', mover('by-key'));
+    document.addEventListener('keydown', mover('by-key-too'));
+    document.addEventListener('keydown', mover('by-key-again'));
+    document.addEventListener('keyup', function () { if (document.activeElement.closest('#council li + li')) document.activeElement.classList.add('by-key'); });
+    document.addEventListener('focusout', function (e) { e.target.classList.remove('by-key'); });
+    var turn = mover('by-focus');
+    document.querySelectorAll('#permits a').forEach(function (link, i) { if (i < 4) link.addEventListener('focus', turn); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  FOCUS REMOVED, case "must stay silent".
+
+  Tab stops that Tab does not rest on, or that lose focus, without a failure:
+
+  - the members of a radio group other than the one Tab lands on;
+  - a list box that hands focus on to its current option;
+  - a plain field that is swapped for a date field when it receives focus;
+  - a grid in which a script turns Tab into its own movement and one cell is
+    left out: it can still hold focus.
+
+  Expected: no focus-removed.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus that moves for a reason</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 16px; }
+    a { color: #0b3d91; display: inline-block; min-height: 32px; }
+    input, button { font: inherit; min-height: 44px; }
+    input[type="radio"] { min-width: 24px; min-height: 24px; }
+    label { display: block; margin: 8px 0; }
+    :focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    [role="option"] { padding: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Focus that moves for a reason</h1>
+    <p><a href="#one">Ordinary link before</a></p>
+    <fieldset>
+      <legend>Size</legend>
+      <label><input type="radio" name="size" value="s"> Small</label>
+      <label><input type="radio" name="size" value="m" checked> Medium</label>
+      <label><input type="radio" name="size" value="l"> Large</label>
+    </fieldset>
+    <div id="list" role="listbox" aria-label="Colour" tabindex="0">
+      <div role="option" id="red" tabindex="-1" aria-selected="true">Red</div>
+      <div role="option" tabindex="-1" aria-selected="false">Blue</div>
+    </div>
+    <p id="slot"><label for="when">Date</label><input id="when" type="text" value="2026-12-22"></p>
+    <p><button id="cell-a" type="button">Cell A</button> <button id="cell-b" type="button">Cell B</button> <button id="cell-c" type="button">Cell C</button></p>
+    <p><a href="#two">Ordinary link after</a></p>
+  </main>
+  <script>
+    document.getElementById('list').addEventListener('focus', function () { document.getElementById('red').focus(); });
+    document.getElementById('list').addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' && e.shiftKey) { this.tabIndex = -1; var l = this; setTimeout(function () { l.tabIndex = 0; }, 0); }
+    });
+    document.getElementById('when').addEventListener('focus', function () {
+      var real = document.createElement('input');
+      real.type = 'date'; real.id = 'when'; real.value = this.value;
+      this.replaceWith(real); real.focus();
+    });
+    document.getElementById('cell-a').addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); document.getElementById('cell-c').focus(); }
+    });
+  </script>
+</body>
+</html>

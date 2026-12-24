@@ -1,5 +1,39 @@
 # Changelog
 
+## 2.0.0
+
+The engine was rebuilt. It looks at much more than axe-core's answers, so expect more findings on a page that hasn't changed, and a slower scan. The README has the times and says when to use `--no-probes`.
+
+**What can break a script or a pipeline**
+
+- New exit code 3: nothing to fail the run, but reason to doubt that this was the page, or all of it. For example a stylesheet that did not load, a dialog over everything, or an empty main part. `--allow-doubts` turns it into 0 and still prints the reason. The GitHub Action has an `allow-doubts` input and a `doubts` output
+- Failures inside another site's embedded frame (a map, a video) are reported and no longer fail the run
+- `report.html` is new, `findings.md` and `findings.json` are laid out differently. In `findings.json` every page now says in `target` where it ended up and what speaks against it, and `manifest.engine.axeCoverage` is gone
+- Rule names: `reflow-two-dimensional-content` is now `reflow-horizontal-overflow` in the review section, `looping-motion-no-reduced-motion` is now `reduced-motion-not-respected` (advice) and `auto-motion` (review), `focus-no-visible-change` gave way to the keyboard checks and only runs with `--no-probes` in full mode. A page that scrolls sideways at 320px is a failure only when text or a control lies past the edge; an empty box or a picture is for review. `reflow-scroll-container` now names a box only when a line of text in it is wider than the box, so rows of cards are no longer listed
+- `label-content-name-mismatch` from axe-core is always for review, because whether two texts mean the same is for a person to say
+- `--concurrency` defaults to 1 on machines with fewer than four cores, and is limited to 8. Each page gets a browser of its own, because a page in the background gets no keyboard focus
+- The GitHub Action is `Pryzmastudio/floorcheck@v2`. `@v1` stays on 1.3.0
+
+**New**
+
+- Contrast is measured again on the screen. Text over a picture, a gradient or a see-through layer is photographed with and without its letters, so most of what axe-core leaves undecided gets an answer. Full mode also looks at links and buttons under the pointer and with focus, and at the dark theme
+- A walk through the page with real Tab presses, forwards and backwards: keyboard traps, focus that a script takes away, focus hidden under a banner or a sticky header, no visible focus mark or one too faint to see, stops that nobody can see, and things that can be clicked but not reached
+- Text spacing (1.4.12) and orientation (1.3.4) are tried out on the page
+- Text and controls cut off at 320px, not only pages that scroll sideways
+- The language of the text against the language the page claims
+- Full mode: things that move by themselves, panels that open on hover, single-key shortcuts, words inside pictures (macOS), links and titles that say nothing, a comparison of navigation and help with two more pages of the site, and a table of all 55 WCAG 2.2 A and AA criteria that says what was looked at and what is left for a person
+- `report.html`: one file that opens anywhere, with pictures of the places in full mode
+- `--block HOST` loads nothing from a host, `--no-probes`, `--no-contrast-recheck` and `--sample-pages N` control how much is done
+- An address can be a host without `https://`, a local file or a folder with an `index.html`. A user name and password in an address are used to open the page and kept out of the reports
+- axe-core and the other checks run apart from the page's own scripts, the way a browser extension does
+- [docs/checks.md](docs/checks.md) says what each check looks at, when it stays silent and where it can be wrong
+- `npm run verify`: the long test of every check, on the pages in `test/pages`
+
+**Better at telling what loaded**
+
+- Sign-in pages, pages that never finish, pages the browser can't draw and files that are no web page are reported as not scanned
+- A bot check gets a few seconds to clear by itself before the page is given up. floorcheck still never tries to get past one
+
 ## 1.3.0
 
 - GitHub Action: `uses: Pryzmastudio/floorcheck@v1` scans your pages, writes a job summary, adds annotations and leaves a SARIF file

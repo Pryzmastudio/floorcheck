@@ -1,0 +1,19 @@
+<!doctype html>
+<!--
+  TABLE OF CRITERIA, a page that has one of each, most of it hidden or found only in the scripts: a recording made by a
+  script, a closed sign-in panel, a swipe handler, a handler on pressing down, a motion sensor, a page-wide key handler.
+  No line about them may say "nothing here to apply it to"; the baseline lists the few that may.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>floorcheck fixture: a page with one of each</title>
+<style>body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 16px; } a { color: #0645ad; } .panel[hidden] { display: none; } #strip { overflow: hidden; }</style></head>
+<body><main><h1>Town museum</h1><p>Look at the <a href="#strip">photos of the harbour</a>. They were taken between 1890 and 1930 by the owner of the pharmacy on the square, who gave the glass plates to the town.</p>
+<p>The museum is in the old customs house. Tours start at eleven and at two, and take about an hour. There is a lift to every floor, and the shop on the ground floor sells prints of all the plates.</p><div id="strip"><p>Harbour, 1901</p></div>
+<div class="panel" hidden><form><label>User name <input name="user" autocomplete="username"></label><label>Password <input type="password" name="pw" autocomplete="current-password"></label><button>Sign in</button></form></div></main>
+<script>
+  const strip = document.getElementById('strip'); let from = 0;
+  strip.addEventListener('touchstart', (e) => { from = e.touches[0].clientX; }, { passive: true });
+  strip.addEventListener('touchmove', (e) => { strip.scrollLeft += from - e.touches[0].clientX; }, { passive: true });
+  window.addEventListener('devicemotion', (e) => { if (e.acceleration && e.acceleration.x > 20) strip.scrollLeft = 0; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') strip.scrollLeft = 0; });
+  const talk = new Audio(); talk.preload = 'none'; document.querySelector('.panel').append(talk);
+</script></body></html>

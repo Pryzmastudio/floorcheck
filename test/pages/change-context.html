@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  CHANGE OF CONTEXT ON INPUT, read from the markup. Cases "needs review" and
+  "must stay silent" on one page.
+
+  Flagged:
+  - a list whose change handler sets the location;
+  - a list of addresses with no button next to it;
+  - a checkbox that submits its form when ticked.
+
+  Not flagged:
+  - a list of addresses with a Go button;
+  - a list of plain values with a change handler that only updates the page;
+  - a list of plain values with no handler.
+
+  Expected: change-may-switch-context as a flag for #jump, #district and
+  #agree. No violation. No field is changed by the scan.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: change of context</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; background: #fff; color: #111; margin: 0; padding: 16px; }
+    label, select, button { font: inherit; }
+    form, div.field { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Find a service</h1>
+    <div class="field">
+      <label for="jump">Go to a department</label>
+      <select id="jump" onchange="window.location.href = this.value">
+        <option value="">Choose</option>
+        <option value="keyboard-ok.html">Clerk</option>
+        <option value="negative-control.html">Finance</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="district">Your district</label>
+      <select id="district">
+        <option value="">Choose</option>
+        <option value="/districts/north">North</option>
+        <option value="/districts/south">South</option>
+        <option value="/districts/east">East</option>
+      </select>
+    </div>
+    <form action="#" method="get">
+      <input type="checkbox" id="agree" name="agree" onchange="this.form.submit()">
+      <label for="agree">Show closed facilities</label>
+    </form>
+
+    <form action="#" method="get">
+      <label for="ward">Your ward</label>
+      <select id="ward" name="ward">
+        <option value="/wards/1">Ward 1</option>
+        <option value="/wards/2">Ward 2</option>
+      </select>
+      <button type="submit">Go</button>
+    </form>
+    <div class="field">
+      <label for="sort">Sort by</label>
+      <select id="sort" onchange="document.getElementById('order').textContent = this.value">
+        <option value="name">Name</option>
+        <option value="date">Date</option>
+      </select>
+      <span id="order">name</span>
+    </div>
+    <div class="field">
+      <label for="size">Text size</label>
+      <select id="size">
+        <option value="normal">Normal</option>
+        <option value="large">Large</option>
+      </select>
+    </div>
+  </main>
+</body>
+</html>

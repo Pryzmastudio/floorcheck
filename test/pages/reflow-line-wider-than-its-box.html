@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>floorcheck fixture: lines that are wider than the box they scroll in</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; color: #111; background: #fff; }
+  main { padding: 16px; }
+  .scrolls { overflow-x: auto; border: 1px solid #555; margin: 16px 0; }
+  #rules p { min-width: 600px; margin: 8px; }
+  #cards { display: flex; gap: 12px; }
+  #cards article { flex: 0 0 200px; border: 1px solid #555; padding: 8px; }
+  #tabs { white-space: nowrap; padding: 8px; }
+  #tabs a { display: inline-block; padding: 8px; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #555; padding: 6px; white-space: nowrap; }
+  pre { margin: 8px; }
+</style>
+</head>
+<body>
+<!--
+WCAG 1.4.10 asks that text can be read at 320 px without scrolling in two
+directions. The page itself does not scroll sideways here, but the box #rules
+does, and every line in it is wider than the box: it has to be moved there and
+back for each line. Expected at 320 px: reflow-scroll-container on #rules, for
+review, and nothing else about reflow.
+
+None of the others is one: in #cards and #tabs each thing to read fits the box,
+#fees is a table of data, and #example is code, where a line may have to stay
+whole.
+-->
+<main>
+<h1>Harbour rules</h1>
+<p>The harbour office answers questions about berths, fees and the opening hours of the slipway. It is open from Monday to Friday, and on Saturday morning in summer.</p>
+<div class="scrolls" id="rules" tabindex="0" role="region" aria-label="Rules">
+<p>Boats longer than nine metres moor at the outer pier. The harbour office gives out the berths in the order in which people ask for them, and a berth that is not used for a week goes to the next in line.</p>
+</div>
+<div class="scrolls" id="cards" tabindex="0" role="region" aria-label="Berths">
+<article>Outer pier, from nine metres</article><article>Inner pier, up to nine metres</article><article>Slipway, for a day</article>
+</div>
+<nav class="scrolls" id="tabs" aria-label="Sections"><a href="#rules">Rules</a> <a href="#cards">Berths</a> <a href="#fees">Fees for the season</a> <a href="#example">Example of a request</a></nav>
+<div class="scrolls" id="fees" tabindex="0" role="region" aria-label="Fees">
+<table><tr><th>Length</th><th>Fee for a day in the summer season</th><th>Fee for the whole of the year, paid in advance</th></tr><tr><td>up to 9 m</td><td>12</td><td>900, and half of it for members of the club who live in the town</td></tr></table>
+</div>
+<div class="scrolls" id="example" tabindex="0" role="region" aria-label="Example">
+<pre>GET /berths?pier=outer&amp;length=11&amp;from=2027-05-01&amp;to=2027-09-30&amp;sort=price&amp;format=json</pre>
+</div>
+</main>
+</body>
+</html>

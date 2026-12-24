@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  FOCUS UNDER A PANEL THAT THE PAGE SHOWS BY ITSELF, case "report".
+
+  A panel about cookies lies at the bottom of the window, and the button of a chat on
+  top of it. The button is fixed inside a shadow tree; the element that holds the tree
+  is not. The cards underneath change slowly, by a transition of
+  their own, and throw a soft shadow that shows a little above the panel. All of them
+  have a ring of their own that can be made out well. The last two fill up when they
+  take the focus, step by step, by a script that needs most of a second for it, and a
+  dark bar runs across the panel in the meantime.
+
+  Expected: focus-obscured (2.4.11) for the cards that take focus while they lie under
+  the panel, at every size, also for one that lies partly under the button. No
+  focus-indicator-missing: the ring is there, only nobody can see it. A shadow is not
+  the card. What still moves under the panel, or on it, at the first look is looked at again.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: focus under a panel</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { margin: 0 0 14px; }
+    .card { display: block; height: 66px; padding: 10px 14px; box-sizing: border-box; border-radius: 6px; background: #fff; color: #0b3d91; box-shadow: 0 0 26px rgba(0, 0, 0, .05); transition: all .5s ease-in-out; }
+    .card:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+    .cookies { position: fixed; left: 0; right: 0; bottom: 0; height: 190px; box-sizing: border-box; padding: 18px; background: #fff; border-top: 1px solid #c9c9c9; }
+    .cookies i { position: absolute; left: 0; top: 0; width: 8px; height: 100%; background: #0b3d91; }
+    .cookies button { font: inherit; padding: 8px 16px; background: #0b3d91; color: #fff; border: 0; }
+    .cookies button:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Services of the town</h1>
+    <ul>
+      <li><a class="card" href="#s1">Pay a parking ticket</a></li>
+      <li><a class="card" href="#s2">Book a room in the library</a></li>
+      <li><a class="card" href="#s3">Report a pothole</a></li>
+      <li><a class="card" href="#s4">Agendas of the council</a></li>
+      <li><a class="card" href="#s5">Garbage and recycling</a></li>
+      <li><a class="card" href="#s6">Permits for building</a></li>
+      <li><a class="card" href="#s7">Swimming pools</a></li>
+      <li><a class="card" href="#s8">Buses and tickets</a></li>
+      <li><a class="card" href="#s9">Jobs with the town</a></li>
+      <li><a class="card" href="#s10">Dogs and cats</a></li>
+      <li><a class="card" href="#s11">Property taxes</a></li>
+      <li><a class="card" href="#s12">Snow in winter</a></li>
+      <li><a class="card fills" href="#s13">Parks and trails</a></li>
+      <li><a class="card fills" href="#s14">Weddings at the town hall</a></li>
+    </ul>
+  </main>
+  <div class="cookies">
+    <i></i>
+    <p>This site counts its visitors with a cookie.</p>
+    <button type="button">Close this message</button>
+  </div>
+  <div class="chat"></div>
+  <script>
+    document.querySelectorAll('.fills').forEach(function (card) {
+      card.addEventListener('focus', function () {
+        var from = performance.now();
+        (function step() {
+          var part = Math.min(1, (performance.now() - from) / 900);
+          card.style.backgroundImage = 'linear-gradient(90deg, #cfe0ff ' + part * 100 + '%, #fff ' + part * 100 + '%)';
+          document.querySelector('.cookies i').style.left = part % 1 * 100 + '%';
+          if (part < 1) requestAnimationFrame(step);
+        })();
+      });
+    });
+    document.querySelector('.chat').attachShadow({ mode: 'open' }).innerHTML = '<style>button { position: fixed; right: 16px; bottom: 16px; width: 72px; height: 72px; border: 0; border-radius: 36px; background: #10233f; color: #fff; font: inherit; } button:focus-visible { outline: 3px solid #b3005e; outline-offset: 2px; }</style><button type="button">Chat</button>';
+  </script>
+</body>
+</html>

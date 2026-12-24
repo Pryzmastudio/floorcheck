@@ -1,0 +1,26 @@
+<!doctype html>
+<!--
+  ACCESSIBILITY WIDGETS, case "installed".
+
+  The page loads the script of a known widget. The type keeps the browser from
+  fetching it; the check reads the address.
+
+  Expected: the context note accessibility-overlay-detected, and nothing to fix.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: page with an accessibility widget</title>
+  <style>body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }</style>
+  <script type="text/plain" src="https://cdn.userway.org/widget.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Library opening hours</h1>
+    <p>Open Monday to Friday, nine to five. The reading room is on the second floor and can be reached by the
+      lift next to the main entrance. Books can be returned at any hour through the opening in the wall on King
+      Street.</p>
+  </main>
+</body>
+</html>

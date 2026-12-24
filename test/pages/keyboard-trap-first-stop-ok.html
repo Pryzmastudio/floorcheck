@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: tab orders that look like a trap at the first stop and are none</title>
+<style>body { font: 16px/1.5 Arial, sans-serif; margin: 24px; color: #111; background: #fff } a { color: #003a8c; display: inline-block; min-height: 24px } textarea { display: block; width: 320px; max-width: 100%; box-sizing: border-box; height: 80px } label { display: inline-block; min-height: 28px } button { min-height: 32px }</style>
+</head>
+<body>
+<!-- Must report nothing about traps. The editor takes Tab and lets go after Escape, as its text says. The radio group and
+     the toolbar are one stop each, so most of their controls are never visited by Tab. -->
+<main>
+<h1>Leave a note</h1>
+<p id="help">Tab puts in a tab character. Press Escape, then Tab, to leave the editor.</p>
+<label for="editor">Note</label>
+<textarea id="editor" aria-describedby="help"></textarea>
+<fieldset><legend>Reply by</legend>
+<label><input type="radio" name="by" value="mail" checked> Mail</label>
+<label><input type="radio" name="by" value="phone"> Phone</label>
+<label><input type="radio" name="by" value="none"> No reply</label></fieldset>
+<div role="toolbar" aria-label="Format"><button type="button" tabindex="0">Bold</button><button type="button" tabindex="-1">Italic</button><button type="button" tabindex="-1">Underline</button></div>
+<p><a href="#a">Opening hours</a></p>
+<p><a href="#b">Contact the office</a></p>
+</main>
+<script>
+(function () {
+  var free = false;
+  var ed = document.getElementById('editor');
+  ed.addEventListener('focus', function () { free = false; });
+  ed.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { free = true; return; }
+    if (e.key === 'Tab' && !free) { e.preventDefault(); this.setRangeText('\t', this.selectionStart, this.selectionEnd, 'end'); }
+  });
+})();
+</script>
+</body>
+</html>

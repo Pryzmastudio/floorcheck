@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  CONTENT THAT COMES WITH SCROLLING.
+
+  The second half of the page is put in when the visitor gets near it. A scan
+  that never scrolls reads half a page and calls it clean.
+
+  Expected: the picture that comes late is reported.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: content that comes with scrolling</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
+    .filler { height: 2600px; }
+    #later { min-height: 80px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Community events</h1>
+    <p>Scroll down for the pictures of last summer.</p>
+    <div class="filler"></div>
+    <section id="later" aria-labelledby="later-title"><h2 id="later-title">Last summer</h2></section>
+  </main>
+  <script>
+    new IntersectionObserver(function (entries, watcher) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      watcher.disconnect();
+      var picture = document.createElement('img');
+      picture.width = 40; picture.height = 40;
+      picture.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40'/%3E%3C/svg%3E";
+      document.getElementById('later').append(picture);
+    }).observe(document.getElementById('later'));
+  </script>
+</body>
+</html>

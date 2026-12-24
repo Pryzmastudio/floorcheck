@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  REFLOW, case "must stay silent": boxes that hide lines on purpose.
+
+  - #teaser   ends after two lines, with three dots;
+  - #more     is closed, and the button under it opens it;
+  - #terms    can be scrolled;
+  - #ticker   shows one notice at a time, the next one waits below it;
+  - #filter   is closed: nothing of it is shown but the picture on its button;
+  - #title    keeps to one line, with three dots.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: lines that are hidden on purpose</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 16px/24px Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+    p { margin: 0; }
+    section { margin: 0 0 16px; }
+    #teaser { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    #more { height: 72px; overflow: hidden; }
+    #terms { height: 96px; overflow: auto; border: 1px solid #555; }
+    #ticker { height: 96px; overflow: hidden; }
+    #ticker p { height: 96px; }
+    #filter { height: 48px; overflow: hidden; }
+    #filter button { display: block; width: 48px; height: 48px; }
+    #title { height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    button { font: inherit; min-height: 44px; padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Notices</h1>
+    <section><h2>Library</h2><p id="teaser">The library opens on Sundays from March on. The rooms on the first floor stay closed until the lift is repaired, and the reading room moves to the ground floor for that time.</p></section>
+    <section><h2>Water</h2><div id="more"><p>The water is turned off in the whole town on Tuesday night, from ten in the evening until six in the morning. Fill a bucket before you go to bed. The tank at the fire station stays open, and the pool is closed for a week.</p></div><button type="button" aria-expanded="false">Read more</button></section>
+    <section><h2>Terms</h2><div id="terms" tabindex="0" role="region" aria-label="Terms"><p>A ticket is good for one day. It cannot be given to another person. Lost tickets are not replaced, and a ticket that was not used is not paid back. Children under six do not need one, and a dog goes free on a lead.</p></div></section>
+    <section><h2>This week</h2><div id="ticker"><p>On Monday the council meets at seven in the evening, in the small hall.</p><p>On Friday the market is on the square until two in the afternoon.</p></div></section>
+    <section><h2>Events</h2><div id="filter"><button type="button" id="open-filter" aria-label="Filter"></button><p>By date, by place and by the kind of event.</p></div></section>
+    <section><h2>Next week</h2><p id="title">Road works on Harbour Street from the station to the bridge, with a detour by way of Mill Lane</p></section>
+  </main>
+  <script>
+    document.querySelector('[aria-expanded]').addEventListener('click', function () {
+      this.setAttribute('aria-expanded', 'true');
+      document.getElementById('more').style.height = 'auto';
+    });
+    document.getElementById('open-filter').addEventListener('click', function () { document.getElementById('filter').style.height = 'auto'; });
+  </script>
+</body>
+</html>

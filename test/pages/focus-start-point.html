@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus is judged on the way from the top of the page</title>
+<!--
+  Must stay silent. Somebody who starts at the top and presses Tab sees every link:
+  the last one lies outside the window when focus gets there, so the page scrolls it
+  to the middle, clear of the notice at the bottom.
+  Whoever starts half way down, at "Opening hours", finds the last link already in
+  the window, under the notice. A check that focuses the hidden "Print" link before
+  the walk leaves the browser's starting point exactly there.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html { font: 16px/1.4 Arial, sans-serif; }
+  body { margin: 0; color: #111; background: #fff; }
+  main { position: relative; height: 700vh; }
+  h1 { margin: 0; padding: 4vh 16px 0; font-size: 1.4rem; }
+  p { position: absolute; left: 16px; margin: 0; }
+  a { color: #0645ad; display: inline-block; padding: 4px 0; }
+  a:focus { outline: 3px solid #b00020; outline-offset: 2px; }
+  .print { opacity: 0; }
+  .print:focus { opacity: 1; }
+  .notice { position: fixed; left: 0; right: 0; bottom: 0; height: 25vh; background: #14213d; color: #fff; padding: 12px 16px; overflow: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Town library</h1>
+  <p style="top: 20vh"><a href="#news">News</a></p>
+  <p style="top: 300vh"><a href="#visit" id="visit">Plan a visit</a></p>
+  <p style="top: 306vh"><a class="print" href="#print">Print this page</a></p>
+  <p style="top: 318vh"><a href="#hours">Opening hours</a></p>
+  <p style="top: 355vh"><a href="#rooms">Reading rooms</a></p>
+</main>
+<div class="notice" role="region" aria-label="Notice">The library closes at noon on 24 December.</div>
+</body>
+</html>

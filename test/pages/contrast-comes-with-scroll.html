@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  CONTRAST RE-VERIFICATION of text that comes up as one scrolls. It is pale at the
+  lower edge of the window and clear further up, where one reads it.
+
+  Expected:
+  - .opens   near the lower edge of the first screen, so the page opens with it
+             half faded in: cleared;
+  - .sign    beside it, and no word but a tick: cleared as well;
+  - .further the same far down the page: cleared;
+  - .never   comes up as well and stops half way: a violation;
+  - .last    the end of the page: it cannot be scrolled further up than this, so
+             it never gets clear: a violation.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: text that comes up with the scrolling</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fff; color: #111; margin: 0; }
+    h1 { margin: 0; padding: 16px; }
+    p { margin: 0; padding: 16px; font-size: 16px; line-height: 24px; max-width: 280px; color: #1b1b1b; background: linear-gradient(90deg, #ffffff, #eef4f8); }
+    #first { position: relative; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; align-items: start; }
+    .sign { position: absolute; right: 0; bottom: 0; padding: 16px 8px; }
+    .space { height: 130vh; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="first">
+      <h1>Ice rink</h1>
+      <p class="opens" data-most="1">Skates can be hired at the door.</p>
+      <p class="sign" data-most="1">✓</p>
+    </div>
+    <div class="space"></div>
+    <p class="further" data-most="1">Helmets are free for children.</p>
+    <div class="space"></div>
+    <p class="never" data-most="0.4">Music starts at seven.</p>
+    <div class="space"></div>
+    <p class="last" data-most="1">Closed on public holidays.</p>
+  </main>
+  <script>
+    const comes = document.querySelectorAll('[data-most]');
+    const fade = () => {
+      for (const p of comes) {
+        const way = (innerHeight - p.getBoundingClientRect().bottom) / (innerHeight * 0.4);
+        p.style.opacity = Math.min(1, 0.35 + Math.max(0, way) * 0.65) * p.dataset.most;
+      }
+    };
+    addEventListener('scroll', fade, { passive: true });
+    fade();
+  </script>
+</body>
+</html>

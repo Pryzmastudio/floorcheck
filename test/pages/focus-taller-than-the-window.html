@@ -1,0 +1,34 @@
+<!doctype html>
+<!--
+  CARDS THAT ARE TALLER THAN THE WINDOW. While such a card has the focus it fills the
+  window from edge to edge, and a ring around it lies outside on every side.
+
+  - #a and #b have a ring. Whoever scrolls to the end of the card sees it: a question;
+  - #c has none at all.
+
+  Expected: focus-indicator-unconfirmed for #a and #b, focus-indicator-missing for #c.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorcheck fixture: a card taller than the window</title>
+  <style>
+    body { margin: 0; font: 18px/1.6 Arial, sans-serif; color: #222; background: #fff; }
+    header, h1, footer { margin: 0; padding: 16px 24px; }
+    .card { display: block; box-sizing: border-box; min-height: 1100px; margin: 0 0 40px; padding: 60px 24px; background: #0b2f5b; color: #fff; text-decoration: none; }
+    a:focus-visible { outline: 4px solid #b3005e; }
+    #c:focus-visible { outline: none; }
+  </style>
+</head>
+<body>
+  <header><a href="#start">Museum of the town</a></header>
+  <main>
+    <h1>Three exhibitions</h1>
+    <a class="card" id="a" href="#harbour">The harbour in old photographs. An exhibition with two hundred pictures of ships, of the people who built them and of the streets behind the quay.</a>
+    <a class="card" id="b" href="#glass">Glass from three centuries. Bottles, windows and lamps from the works on the hill, with a film about the last furnace.</a>
+    <a class="card" id="c" href="#maps">Maps of the coast. How the line of the shore has moved since the first of them was drawn, and what became of the villages in the dunes.</a>
+  </main>
+  <footer><a href="#visit">Plan a visit</a></footer>
+</body>
+</html>
