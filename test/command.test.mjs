@@ -25,7 +25,7 @@ before(async () => {
 });
 after(async () => {
   site?.close();
-  if (folder) await rm(folder, { recursive: true, force: true });
+  if (folder) await rm(folder, { recursive: true, force: true, maxRetries: 10 });
 });
 
 const floorcheck = (...args) => node([BIN, ...args]);

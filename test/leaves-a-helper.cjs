@@ -8,7 +8,8 @@ const { spawn } = childProcess;
 
 if (require.main === module) {
   const [command, ...args] = process.argv.slice(2);
-  spawn(process.execPath, ['-e', 'setTimeout(() => {}, 90000)'], { detached: true, stdio: ['ignore', 'inherit', 'inherit'] }).unref();
+  // Not in the folder of the test: Windows removes no folder that a process sits in.
+  spawn(process.execPath, ['-e', 'setTimeout(() => {}, 90000)'], { cwd: __dirname, detached: true, stdio: ['ignore', 'inherit', 'inherit'] }).unref();
   spawn(command, args, { stdio: ['ignore', 'inherit', 'inherit', 3, 4] }).on('exit', (code) => process.exit(code ?? 1));
 } else {
   childProcess.spawn = (command, args, options) => (args?.includes('--remote-debugging-pipe')
