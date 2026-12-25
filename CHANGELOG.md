@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- A program that calls `scan()` could stay open forever after the scan, when a helper process of Chrome outlived the browser. The command and the GitHub Action were not affected
+
 ## 2.0.0
 
 The engine was rebuilt. It looks at much more than axe-core's answers, so expect more findings on a page that hasn't changed, and a slower scan. The README has the times and says when to use `--no-probes`.

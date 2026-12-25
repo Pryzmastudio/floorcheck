@@ -43,6 +43,10 @@ export function engineInfo() {
   };
 }
 
+/** The process behind each browser, for closeBrowser. Playwright gives no other way to it. */
+const processes = new WeakMap();
+const processOf = (browser) => browser._connection?.toImpl?.(browser)?.options?.browserProcess;
+
 export async function launchBrowser(chromium, { headless = true } = {}) {
   const tiers = [];
   if (process.env.FLOORCHECK_CHROME) {
@@ -58,6 +62,7 @@ export async function launchBrowser(chromium, { headless = true } = {}) {
   for (const tier of tiers) {
     try {
       const browser = await chromium.launch({ ...tier.opts, args: ARGS });
+      processes.set(browser, processOf(browser));
       return { browser, tier: tier.label, version: browser.version() };
     } catch (err) {
       failures.push(`  ${tier.label}: ${String(err.message).split('\n')[0]}`);
@@ -83,10 +88,18 @@ const CLOSE_WAIT_MS = 5000;
  * outlives it (its crash handler, the updater) keeps that pipe open: close()
  * then never settles and a finished scan would hang before writing anything.
  * By now every result is in memory, so a slow close is not worth the wait.
+ *
+ * What is left of the browser is then killed and our end of the pipes closed: a
+ * program that called scan() could not end as long as they are open.
  */
 export async function closeBrowser(browser) {
   let timer;
-  const gaveUp = new Promise((resolve) => { timer = setTimeout(resolve, CLOSE_WAIT_MS); });
-  await Promise.race([browser.close().catch(() => {}), gaveUp]);
+  const gaveUp = new Promise((resolve) => { timer = setTimeout(resolve, CLOSE_WAIT_MS, true); });
+  const tooLong = await Promise.race([browser.close().catch(() => {}), gaveUp]);
   clearTimeout(timer);
+  if (!tooLong) return;
+  const { process: child, kill } = processes.get(browser) ?? {};
+  kill?.().catch(() => {});
+  for (const pipe of child?.stdio ?? []) pipe?.destroy();
+  child?.unref();
 }
