@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { startSite } from './site.mjs';
 
 const BIN = fileURLToPath(new URL('../bin/floorcheck.mjs', import.meta.url));
+const LEAVES_A_HELPER = fileURLToPath(new URL('./leaves-a-helper.cjs', import.meta.url));
 const FAST = ['--viewports', '1280x800', '--no-probes'];
 
 let site;
@@ -24,11 +25,13 @@ before(async () => {
 });
 after(async () => {
   site?.close();
-  if (folder) await rm(folder, { recursive: true, force: true });
+  if (folder) await rm(folder, { recursive: true, force: true, maxRetries: 10 });
 });
 
-function floorcheck(...args) {
-  const child = spawn(process.execPath, [BIN, ...args], { cwd: folder });
+const floorcheck = (...args) => node([BIN, ...args]);
+
+function node(args, options) {
+  const child = spawn(process.execPath, args, { cwd: folder, ...options });
   let stdout = '';
   let stderr = '';
   child.stdout.on('data', (d) => { stdout += d; });
@@ -101,4 +104,21 @@ test('a run that is stopped keeps the pages that are done', { skip: process.plat
   assert.equal(manifest.run.finishedAt, null);
   assert.equal(results[0].ok, true);
   assert.match(results[1].error, /the run was stopped/);
+});
+
+describe('a helper that outlives the browser holds up nothing', { concurrency: 2 }, () => {
+  const atMost = { timeout: 60000, killSignal: 'SIGKILL' };
+
+  test('the command', async () => {
+    const run = await node(['--require', LEAVES_A_HELPER, BIN, `${base}/clean`, ...FAST, '--no-report'], atMost);
+    assert.equal(run.code, 0, run.stderr);
+  });
+
+  test('a program that calls scan()', async () => {
+    const program = `import { scan } from ${JSON.stringify(new URL('../src/index.mjs', import.meta.url))};
+      const { results } = await scan(['${base}/clean'], { viewports: [{ w: 1280, h: 800 }], probes: false });
+      console.log(results[0].ok);`;
+    const run = await node(['--require', LEAVES_A_HELPER, '--input-type=module', '-e', program], atMost);
+    assert.deepEqual([run.code, run.stdout], [0, 'true\n'], run.stderr);
+  });
 });

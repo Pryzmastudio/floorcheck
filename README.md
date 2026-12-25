@@ -295,7 +295,7 @@ process.exitCode = exitCode(report);
 
 ## How it is tested
 
-A scanner that is wrong is worse than no scanner, so a check only gets in with pages that prove it. [`test/pages`](test/pages) holds almost 200 small pages: some with a planted problem, and many that only look as if they had one. `npm run verify` scans them all and compares every answer with the expected one. It takes about twenty minutes, and it's run before each release. The expected answers come from a Mac. On Windows and Linux the letters have other widths, so a few pages answer a little differently there.
+A scanner that is wrong is worse than no scanner, so a check only gets in with pages that prove it. [`test/pages`](test/pages) holds almost 200 small pages: some with a planted problem, and many that only look as if they had one. `npm run verify` scans them all and compares every answer with the expected one. It takes about twenty minutes, and it's run before each release. Give it a computer with nothing else to do: on a busy one, a few pages about things that move or come late answer differently. The expected answers come from a Mac. On Windows and Linux the letters have other widths, so a few pages answer a little differently there.
 
 floorcheck can also be run against the W3C [ACT Rules](https://www.w3.org/WAI/standards-guidelines/act/) test cases, the shared test suite accessibility tools use to show how their results line up with WCAG:
 

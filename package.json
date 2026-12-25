@@ -1,6 +1,6 @@
 {
   "name": "floorcheck",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "WCAG 2.2 A/AA scanner built on axe-core. Measures contrast on the screen, walks the page with the keyboard, checks reflow at 320px, and never calls a page clean that it did not see.",
   "type": "module",
   "bin": {
